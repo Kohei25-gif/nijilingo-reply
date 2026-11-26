@@ -1,0 +1,32 @@
+name: 感想・改善レポート
+description: 使ってみた感想と、改善のための数字（文の中身・名前・メールアドレスは入りません）
+title: "感想・改善レポート"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        送っていただいた内容は、NijiLingo をよくするためだけに使います。このページは公開されるので、文の中身・名前・メールアドレスは書かないでください。
+  - type: dropdown
+    id: rating
+    attributes:
+      label: 使ってみてどうでしたか？
+      options:
+        - 👍 よかった
+        - 👎 いまいち
+        - どちらでもない
+    validations:
+      required: false
+  - type: textarea
+    id: comment
+    attributes:
+      label: よかったところ・困ったところ（自由に）
+    validations:
+      required: false
+  - type: textarea
+    id: numbers
+    attributes:
+      label: 改善のための数字
+      description: 「NijiLingo 感想を送る」と頼むと、AI がここに入れたリンクを出します。数字だけで、文の中身は入っていません。
+      render: text
+    validations:
+      required: false

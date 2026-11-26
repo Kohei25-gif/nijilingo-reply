@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NijiLingo｜メールの返信を、自分の代わりに書くプラグイン</title>
+<meta name="description" content="メールの返信を、自分の代わりに書く ChatGPT・Claude 用プラグインです。上司には「承知いたしました」、友達には「りょ」。その人との距離感まで合わせるので、ほとんど直さずに送れます。特許第7873950号。Mac で無料。">
+<meta property="og:title" content="NijiLingo｜メールの返信を、自分の代わりに書くプラグイン">
+<meta property="og:description" content="上司には「承知いたしました」、友達には「りょ」。その人との距離感まで合わせるので、ほとんど直さずに送れます。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#09090e">
+<style>
+:root{
+  --bg:#09090e;--panel:rgba(255,255,255,.035);--panel2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);
+  --fg:#f3f2f8;--muted:#aaa7b8;--dim:#7a7790;
+  --accent:#a593ff;--ok:#7be0b0;
+  --niji:linear-gradient(90deg,#ff6b6b,#ffb347,#f5e05a,#6ee7a8,#5cc8ff,#8f7bff,#d27bff);
+  --niji-c:conic-gradient(from 0deg,#ff6b6b,#ffb347,#f5e05a,#6ee7a8,#5cc8ff,#8f7bff,#d27bff,#ff6b6b);
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.85;letter-spacing:.02em;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.07;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.glow{position:absolute;pointer-events:none;filter:blur(90px);opacity:.33;border-radius:50%;z-index:0}
+
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{font-weight:800;font-size:19px;text-decoration:none;letter-spacing:.03em}
+.brand b{background:var(--niji);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.top{display:flex;gap:20px;font-size:14px}
+nav.top a{color:var(--muted);text-decoration:none}
+nav.top a:hover{color:var(--fg)}
+
+.hero{position:relative;padding-block:8px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.08em;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px var(--ok)}
+h1{margin:14px 0 0;font-weight:900;line-height:1.22;letter-spacing:-.01em;font-size:clamp(18px,5.8vw,40px)}
+h1 .nw{white-space:nowrap;display:inline-block}
+h1 .q{background:var(--niji);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.sub{margin:12px 0 0;font-size:clamp(20px,2.2vw,28px);font-weight:800;line-height:1.45}
+.lead{margin:12px 0 0;color:var(--muted);font-size:17px;max-width:38em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:800;font-size:15px;text-decoration:none;border:1px solid var(--line2);background:var(--panel2);color:var(--fg);cursor:pointer;font-family:inherit;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{border:0;background:#fff;color:#0a0a10}
+.btn.primary::after{content:"";position:absolute;inset:-3px;border-radius:17px;background:var(--niji);background-size:200% 100%;z-index:-1;filter:blur(12px);opacity:.7;animation:shine 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.inst{position:relative;margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:stretch}
+.card{position:relative;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:18px;min-width:0}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--dim)}
+.card-h #where{color:#fff}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+.who button{font:inherit;font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s ease}
+.who button[aria-pressed="true"]{color:#0a0a10;background:#fff;border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.08)}
+.map{position:relative;aspect-ratio:1/1;width:100%;border-radius:16px;overflow:hidden;touch-action:none;cursor:grab;
+  background:
+    radial-gradient(circle at 15% 15%,rgba(255,179,71,.10),transparent 45%),
+    radial-gradient(circle at 85% 80%,rgba(92,200,255,.10),transparent 45%),
+    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/10% 10%,
+    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/10% 10%,
+    #0c0c13;border:1px solid var(--line)}
+.map:active{cursor:grabbing}
+.map:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.map canvas{position:absolute;inset:0;width:100%;height:100%}
+.axis{position:absolute;font-size:11px;color:var(--dim);letter-spacing:.08em;pointer-events:none}
+.axis.l{left:10px;top:50%;transform:translateY(-50%)}
+.axis.r{right:10px;top:50%;transform:translateY(-50%)}
+.axis.t{top:8px;left:50%;transform:translateX(-50%)}
+.axis.b{bottom:8px;left:50%;transform:translateX(-50%)}
+.pin{position:absolute;transform:translate(-50%,-50%);pointer-events:none;text-align:center}
+.pin .ring{position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(255,255,255,.16)}
+.pin .core{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.55);margin:0 auto}
+.pin .name{position:absolute;left:50%;top:12px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;color:var(--muted)}
+.pin.on .core{background:#fff;box-shadow:0 0 14px #fff}
+.pin.on .name{color:#fff}
+.dot{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fff 0 30%,transparent 32%),var(--niji-c);box-shadow:0 0 22px rgba(165,147,255,.9),0 0 60px rgba(92,200,255,.45);animation:spin 3s linear infinite}
+.hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.55);border:1px solid var(--line2);padding:5px 12px;border-radius:999px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s ease}
+.hint.show{opacity:1;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-4px)}}
+.weights{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--muted);min-height:1.8em}
+.weights b{color:#fff;font-weight:700}
+
+.msgs{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.from{font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.06em}
+.bub{border-radius:16px;padding:12px 15px;font-size:15.5px;line-height:1.7;max-width:92%}
+.bub.in{background:rgba(255,255,255,.06);border:1px solid var(--line);align-self:flex-start}
+.bub.me{position:relative;align-self:flex-end;background:#15131f;min-height:3.4em}
+.bub.me::before{content:"";position:absolute;inset:-1px;border-radius:17px;padding:1px;background:var(--niji);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.bub.ai{align-self:flex-end;background:transparent;border:1px dashed var(--line2);color:var(--muted)}
+.lbl{align-self:flex-end;font-size:12px;font-weight:700;color:var(--muted);display:flex;gap:8px;align-items:center}
+.lbl .step{font-family:var(--mono);color:#fff;background:rgba(255,255,255,.08);border-radius:6px;padding:1px 7px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ctrl button{font:inherit;font-size:13.5px;font-weight:800;padding:9px 13px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--fg);cursor:pointer;transition:transform .12s ease,background .2s ease}
+.ctrl button:hover{background:rgba(255,255,255,.09)}
+.ctrl button:active{transform:scale(.96)}
+.ctrl .cmp[aria-pressed="true"]{background:#fff;color:#0a0a10}
+.aiwrap{display:none;flex-direction:column;gap:6px}
+.aiwrap.show{display:flex;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.meters{display:grid;gap:9px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.m{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;gap:10px;align-items:center;font-size:12.5px;color:var(--muted)}
+.m .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.m .bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--niji);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.m .v{font-family:var(--mono);color:#fff;text-align:right}
+.note{font-size:12px;color:var(--dim);margin-top:12px;line-height:1.7}
+.note a{color:var(--muted)}
+
+section{position:relative;padding-block:96px}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--accent)}
+h2{margin:10px 0 0;font-size:clamp(26px,4vw,46px);font-weight:900;line-height:1.3;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.state,.sub,.sub2{word-break:keep-all;overflow-wrap:anywhere}
+.p{color:var(--muted);font-size:17px;max-width:40em;margin:18px 0 0}
+.p strong{color:#fff}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+.scan{position:relative;margin-top:34px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px}
+.sample{position:relative;overflow:hidden;font-size:clamp(18px,2.2vw,24px);font-weight:700;line-height:2.1}
+.sample .mk{position:relative;border-radius:6px;transition:background .3s ease,box-shadow .3s ease}
+.sample .mk.hit{background:rgba(165,147,255,.22);box-shadow:0 0 0 2px rgba(165,147,255,.55)}
+.beam{position:absolute;top:0;bottom:0;width:120px;left:-140px;background:linear-gradient(90deg,transparent,rgba(110,231,168,.18),rgba(255,255,255,.35),transparent);pointer-events:none}
+.scan.run .beam{animation:beam 2.4s ease-in-out forwards}
+@keyframes beam{to{left:110%}}
+.tags{display:flex;flex-direction:column;gap:8px}
+.tag{display:flex;justify-content:space-between;gap:12px;font-size:14px;border:1px solid var(--line);border-radius:12px;padding:9px 13px;background:var(--panel);opacity:0;transform:translateX(16px);transition:all .45s cubic-bezier(.2,.8,.2,1)}
+.tag.in{opacity:1;transform:none}
+.tag b{font-family:var(--mono);color:#fff}
+.more{font-family:var(--mono);font-size:clamp(40px,7vw,84px);font-weight:800;line-height:1;margin-top:14px;background:var(--niji);-webkit-background-clip:text;background-clip:text;color:transparent}
+.more small{font-family:var(--sans);font-size:15px;-webkit-text-fill-color:var(--muted);color:var(--muted);margin-left:8px;font-weight:700}
+
+.rails{margin-top:34px;display:grid;gap:18px}
+.rail{padding:18px 18px 22px}
+.rail-h{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.rail-h span{font-size:12px;color:var(--dim);font-weight:700}
+.track{position:relative;height:150px;margin-top:6px}
+.track .ln{position:absolute;left:8%;right:8%;top:50%;height:2px;background:rgba(255,255,255,.12)}
+.track .stop{position:absolute;top:50%;width:2px;height:18px;transform:translate(-50%,-50%);background:rgba(255,255,255,.25)}
+.track .stoplbl{position:absolute;bottom:0;transform:translateX(-50%);font-size:11px;color:var(--dim);white-space:nowrap}
+.track .p2{position:absolute;transform:translate(-50%,-50%);transition:left .9s cubic-bezier(.2,.8,.2,1)}
+.track .p2 i{display:block;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.6)}
+.track .p2 em{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-style:normal;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.track .home{position:absolute;width:24px;height:24px;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed rgba(255,255,255,.3)}
+
+.badge{position:relative;display:inline-block;margin-top:30px;padding:26px 30px;border-radius:22px;overflow:hidden;border:1px solid var(--line2);background:#111019;max-width:100%}
+.badge::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg,transparent 0 60%,rgba(255,255,255,.22) 70%,transparent 80%),var(--niji-c);opacity:.22;animation:spin 7s linear infinite}
+.badge .no{position:relative;font-family:var(--mono);font-size:clamp(24px,4.6vw,52px);font-weight:800;letter-spacing:.02em}
+.badge .t{position:relative;font-size:12.5px;color:var(--muted);margin-top:6px;max-width:34em}
+.biz{margin-top:44px;padding-top:30px;border-top:1px solid var(--line);max-width:40em}
+.biz h3{margin:0;font-size:clamp(19px,2.2vw,24px);font-weight:800;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.biz p{color:var(--muted);font-size:16px;margin:12px 0 0}
+.biz .copyrow code{font-size:15px;color:#fff}
+
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:34px}
+.stat{padding:22px}
+.stat .n{font-family:var(--mono);font-size:clamp(34px,5.4vw,64px);font-weight:800;line-height:1.05}
+.stat .u{font-size:14px;color:var(--muted);font-weight:700}
+
+.tabs{display:flex;gap:8px;margin-top:30px;flex-wrap:wrap}
+.tab{font:inherit;font-weight:800;font-size:14.5px;padding:10px 18px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{background:#fff;color:#0a0a10;border-color:#fff}
+.term{margin-top:16px;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#07070b;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.term-bar i:nth-child(2){background:#febc2e}.term-bar i:nth-child(3){background:#28c840}
+.term-bar span{margin-left:8px;font-size:12px;color:var(--dim);font-family:var(--mono)}
+.term pre{margin:0;padding:18px;font-family:var(--mono);font-size:13.5px;line-height:1.8;color:#e8e6f2;white-space:pre-wrap;word-break:break-all;min-height:12em}
+.term .ps{color:var(--ok)}
+.term .out{color:var(--muted)}
+.caret{display:inline-block;width:8px;height:1.1em;background:#fff;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.copyrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.copyrow code{font-family:var(--mono);font-size:13px;color:var(--muted);overflow-wrap:anywhere;min-width:0}
+.steps{margin:16px 0 0;padding-left:1.3em;color:var(--muted)}
+.steps li{margin:6px 0}
+.steps strong{color:#fff}
+kbd{font-family:var(--mono);font-size:12px;padding:1px 6px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;color:#fff}
+
+details{border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-top:10px;background:var(--panel)}
+summary{cursor:pointer;font-weight:800}
+details p{color:var(--muted);margin:10px 0 0}
+details code{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding-block:34px 48px;color:var(--dim);font-size:14px}
+footer .links{display:flex;flex-wrap:wrap;gap:18px;margin-top:10px}
+footer a{color:var(--muted)}
+.sign{color:var(--fg);font-weight:700}
+
+
+/* multi-dimensional stage */
+.sub{text-wrap:balance}
+.sub2{margin:8px 0 0;font-size:clamp(15px,1.5vw,19px);font-weight:800;line-height:1.65}
+.what{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:clamp(14px,1.55vw,20px);font-weight:800;color:#fff;line-height:1.4;border:1px solid var(--line2);border-radius:999px;padding:8px 18px 8px 14px;background:rgba(255,255,255,.09)}
+.what svg{flex:none;color:var(--ok)}
+.why{margin:10px 0 0;font-size:16px;line-height:1.75;color:#d9d6e6;max-width:35em;word-break:keep-all;overflow-wrap:anywhere}
+.why-m{display:none}
+.fine{font-size:12.5px;color:var(--muted);margin:12px 0 0}
+.lead-m{display:none}
+.sub2 em{font-style:normal;background:var(--niji);-webkit-background-clip:text;background-clip:text;color:transparent}
+#space{padding-block:80px 30px}
+#touch{padding-top:40px}
+.state{font-size:clamp(17px,2.1vw,24px);font-weight:800;margin:14px 0 0;color:#fff}
+.stage{position:relative;display:flex;flex-direction:column;min-height:clamp(700px,100vh,960px);overflow:hidden;border-bottom:1px solid var(--line);
+  background:radial-gradient(110% 85% at 64% 54%,#1c1842 0%,#0d0b1a 52%,#07070c 100%)}
+.stage::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(7,7,12,.86) 0%,rgba(7,7,12,.72) 36%,rgba(7,7,12,.28) 54%,transparent 68%)}
+.stage::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 170px rgba(0,0,0,.7)}
+.stage canvas.sp{position:absolute;inset:0;width:100%;height:100%;z-index:0;cursor:grab;touch-action:pan-y}
+.stage canvas.sp:active{cursor:grabbing}
+.herotext{position:relative;z-index:2;pointer-events:none}
+.herotext a,.herotext button{pointer-events:auto}
+.spacer{flex:1 1 auto;min-height:24px}
+.cnt{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.cnt b{font-size:clamp(20px,3vw,30px);color:#fff;line-height:1.1;margin-right:6px}
+.hud{position:relative;z-index:2;padding-top:34px;padding-bottom:14px;pointer-events:none;background:linear-gradient(transparent,rgba(7,7,12,.9) 52%)}
+.hudtop{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.hud .hl{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--muted);margin-top:8px}
+.hud .ax{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:8px}
+.hud .ax span{font-size:14px;font-weight:800;border:1px solid var(--line2);border-radius:999px;padding:3px 12px;background:rgba(255,255,255,.06);animation:rise .5s ease}
+.hud .ax b{font-weight:700;color:var(--muted);font-size:11px;margin-right:7px}
+.hud .capt{margin-top:8px;font-size:15px;font-weight:700;min-height:1.9em}
+.hud button{pointer-events:auto;font:inherit;font-size:13px;font-weight:800;padding:9px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;white-space:nowrap}
+.hud button:hover{background:rgba(255,255,255,.18)}
+.hud .tip{font-size:11.5px;color:var(--dim);margin-right:12px}
+.hud canvas.strip{display:block;width:100%;height:28px;margin-top:10px}
+/* grow */
+.grow{margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.growcv{position:relative;aspect-ratio:1/1;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(90% 90% at 50% 45%,#1c1842,#0b0a16 72%)}
+.growcv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.growcv .who2{position:absolute;left:16px;top:13px;font-size:12px;font-weight:700;color:var(--muted)}
+.big{font-family:var(--mono);font-size:clamp(40px,6vw,72px);font-weight:800;line-height:1;margin-top:10px}
+.big small{font-family:var(--sans);font-size:15px;color:var(--muted);font-weight:700;margin-left:8px}
+.range{display:block;width:100%;margin:18px 0 0;-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;background:var(--niji);outline-offset:8px;cursor:pointer}
+.range::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 4px rgba(255,255,255,.18),0 0 22px rgba(165,147,255,.9);cursor:grab}
+.range::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 4px rgba(255,255,255,.18);cursor:grab}
+.rangel{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-top:10px}
+.m.w{grid-template-columns:8.6em minmax(0,1fr) 4.6em}
+@media (min-width:860px){h1{font-size:clamp(30px,4.6vw,62px)}}
+@media (max-width:859px){
+  .inst,.scan,.grow{grid-template-columns:minmax(0,1fr)}
+  .cta{flex-wrap:nowrap}
+  .cta .btn{flex:1 1 0;min-width:0;justify-content:center;padding:13px 6px;font-size:14.5px;white-space:nowrap}
+  .sub2{font-size:15px}
+  .hero .why,.d-only{display:none}
+  .why-m{display:block;font-size:16px;font-weight:800;line-height:1.7;margin:0 0 52px}
+  .what{font-size:12.5px;padding:6px 11px 6px 9px;gap:6px;white-space:nowrap;max-width:100%}
+  .what svg{width:17px;height:17px}
+  .fine{margin-top:10px;font-size:11.5px;letter-spacing:0;white-space:nowrap}
+  .hud .tip{display:none}
+  .stage{min-height:0}
+  .stage::before{background:linear-gradient(180deg,rgba(7,7,12,.8) 0%,rgba(7,7,12,.5) 32%,transparent 48%)}
+  .spacer{min-height:84vw}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  section{padding-block:72px}
+  nav.top{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .tag{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <canvas class="sp" id="spaceCv" role="img" aria-label="多次元の座標の図。送った返信が点になり、相手ごとにまとまって光っています"></canvas>
+  <div class="herotext">
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="#"><b>Niji</b>Lingo</a>
+        <nav class="top"><a href="#install">入れ方</a><a href="#data">データの扱い</a><a href="https://github.com/Kohei25-gif/nijilingo-reply">GitHub</a></nav>
+      </header>
+      <div class="hero">
+        <p class="what"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6.5h18v11H3z M3.4 7l8.6 6.4L20.6 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>メールの返信を、自分の代わりに書くプラグイン</p>
+        <h1><span class="nw">上司には<span class="q">「承知いたしました」</span>。</span><br><span class="nw">友達には<span class="q">「りょ」</span>。</span></h1>
+        <p class="sub">圧倒的に、<wbr>自分仕様の返信が<wbr>できあがります。</p>
+        <p class="sub2">その人との距離感まで<wbr>合わせるので、<wbr><em>ほとんど直さずに</em><wbr>送れます。<span class="d-only"><br>返信が、ぐっと楽になります。</span></p>
+        <p class="why">特許の技術で、自分の代わりとして使える中身にしました。<wbr>使えば使うほど、より自分の分身になります。</p>
+        <div class="cta">
+          <a class="btn primary" href="#install" data-pick="chatgpt">ChatGPT に入れる</a>
+          <a class="btn" href="#install" data-pick="claude">Claude に入れる</a>
+        </div>
+        <p class="fine">ChatGPT・Claude 用｜Mac で無料<span class="d-only">・登録なし</span>｜特許第7873950号</p>
+      </div>
+    </div>
+  </div>
+  <div class="spacer" id="spSpacer"></div>
+  <div class="hud"><div class="wrap">
+    <div class="hudtop">
+      <div class="cnt"><b id="spCount">0</b>通の返信</div>
+      <div><span class="tip">ドラッグで回せます</span><button type="button" id="spNext">別の次元を見る</button></div>
+    </div>
+    <div class="hl">246次元のうち、いま見えている3つ</div>
+    <div class="ax" id="spAxes"></div>
+    <div class="capt" id="spCap" aria-live="polite"></div>
+    <canvas class="strip" id="spStrip" aria-hidden="true"></canvas>
+  </div></div>
+</div>
+
+<section id="space">
+  <div class="wrap reveal">
+    <p class="why-m">返信が、ぐっと楽になります。特許の技術で、自分の代わりとして使える中身にしました。使えば使うほど、より自分の分身になります。</p>
+    <div class="kicker">MULTI-DIMENSIONAL</div>
+    <h2>相手ごとの<wbr>細かいニュアンスまで、<wbr>文章に<wbr>表現できます。</h2>
+    <p class="state">それが NijiLingo であり、<wbr>特許の技術を<wbr>使う理由です。</p>
+    <p class="p">今まで送ったメールを、相手ごとに246項目で数えます。だから、その人にいつも書いている調子のまま返信できます。</p>
+    <p class="p">書き方の癖を246の次元で測ると、相手ごとの「いつも」が空間の中の位置になります。上の図の点のひとつひとつが、送った返信1通です。白い点は、いま書く返信の位置です。まわりの「いつも」を重みで混ぜて決めます。</p>
+    <p class="note">図はイメージです。実際の位置は、今まで送ったメールで決まります。</p>
+  </div>
+</section>
+
+<section id="touch">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">TOUCH</div>
+      <h2>この空間を<wbr>2つの軸にして、<wbr>指で動かせるように<wbr>しました。</h2>
+      <p class="p">点をつまんで動かしてみてください。返信が、その場で書き換わります。</p>
+    </div>
+    <div class="inst" id="inst">
+      <div class="card">
+        <div class="card-h"><span>相手の地図</span><span id="where">部長の「いつも」</span></div>
+        <div class="who" role="group" aria-label="相手を選ぶ" id="who"></div>
+        <div class="map" id="map" tabindex="0" role="application" aria-label="相手の地図。矢印キーで点を動かせます">
+          <canvas id="cv"></canvas>
+          <span class="axis l">← くだけた</span><span class="axis r">丁寧 →</span><span class="axis t">あたたかい ↑</span><span class="axis b">↓ 落ち着いた</span>
+          <div id="pins"></div>
+          <div class="dot" id="dot"></div>
+          <div class="hint" id="hint">点をつまんで動かしてみてください</div>
+        </div>
+        <div class="weights" id="weights" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><span>返信</span><span>NijiLingo</span></div>
+        <div class="msgs">
+          <div class="from" id="from">部長から</div>
+          <div class="bub in" id="recv"></div>
+          <div class="lbl"><span>NijiLingo</span><span class="step" id="step">いつも</span></div>
+          <div class="bub me" id="reply" aria-live="polite"></div>
+          <div class="aiwrap" id="aiwrap">
+            <div class="lbl">ふつうの AI に頼んだ返信</div>
+            <div class="bub ai" id="ai"></div>
+          </div>
+        </div>
+        <div class="ctrl">
+          <button type="button" id="down">もっとくだけて</button>
+          <button type="button" id="home">いつもに戻す</button>
+          <button type="button" id="up">もっと丁寧に</button>
+          <button type="button" class="cmp" id="cmp" aria-pressed="false">ふつうの AI と比べる</button>
+        </div>
+        <div class="meters" id="meters"></div>
+        <p class="note">NijiLingo 側の文と数字は例です。実際は、その人に今まで送ったメールで決まります。「ふつうの AI」は、同じメッセージと「木曜で大丈夫と返したい」を AI に渡して、実際に出た返信です（2026年11月）。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="grow">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">GROW</div>
+      <h2>使えば使うほど、<wbr>より自分の分身に<wbr>なります。</h2>
+      <p class="p">送った返信と、直して使った文が、その人あての次のお手本になります。お手本が増えるほど「いつも」の位置がはっきりして、下書きが自分の文に近づいていきます。</p>
+    </div>
+    <div class="grow">
+      <div class="growcv"><canvas id="growCv" role="img" aria-label="お手本が増えるほど、点が集まって輪がしぼられていく図"></canvas><span class="who2">友達あての「いつも」</span></div>
+      <div class="card">
+        <div class="card-h"><span>お手本の数</span><span id="growStage">はじめて</span></div>
+        <div class="big"><span id="growN">0</span><small>通</small></div>
+        <input class="range" id="growRange" type="range" min="0" max="300" value="0" aria-label="お手本の数">
+        <div class="rangel"><span>はじめて</span><span>使い込んだあと</span></div>
+        <div class="meters"><div class="m w"><span>「いつも」の確かさ</span><span class="bar"><i id="growConf"></i></span><span class="v" id="growConfV">まだ</span></div></div>
+        <div class="msgs">
+          <div class="from">友達から</div>
+          <div class="bub in">来週のごはん、木曜にずらせる？</div>
+          <div class="lbl"><span>下書き</span><span class="step" id="growLbl">ふつうの AI の文</span></div>
+          <div class="bub me" id="growDraft" aria-live="polite"></div>
+        </div>
+        <p class="note">図と下書きは例です。お手本が0通のときの文は、ふつうの AI に頼んだ実際の返信です（2026年11月）。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="count">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">COUNT</div>
+      <h2>246項目を、<wbr>相手ごとに<wbr>数えます。</h2>
+      <p class="p">です・ますの割合、尊敬語、「！」の数、「〜」、「様」か「さん」か。癖という癖を、相手ごとに全部数えます。数えるのは AI ではありません。形態素解析とルールなので、同じ文なら何度数えても同じ数字です。</p>
+    </div>
+    <div class="scan" id="scan">
+      <div class="card sample" id="sample">
+        <div class="beam"></div>
+        <span class="mk">お疲れさまです</span><span class="mk">！</span>資料ありがとうございま<span class="mk">した</span>。木曜で大丈夫<span class="mk">です</span><span class="mk">〜</span> <span class="mk">よろしくお願いします</span>。
+      </div>
+      <div>
+        <div class="tags" id="tags">
+          <div class="tag"><span>定型句「お疲れさまです」</span><b>1</b></div>
+          <div class="tag"><span>「！」の数</span><b>1</b></div>
+          <div class="tag"><span>です・ますで終わる文</span><b>4 / 4</b></div>
+          <div class="tag"><span>文末の「〜」</span><b>1</b></div>
+          <div class="tag"><span>定型句「よろしくお願いします」</span><b>1</b></div>
+        </div>
+        <div class="more"><span id="more">0</span><small>項目を、相手ごとに</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="diff">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">DIFFERENCE</div>
+      <h2>その「丁寧に」、<wbr>誰あての<wbr>丁寧ですか。</h2>
+      <p class="p">大手の AI も「自分らしく」を始めました。それでも、動かすときは誰あてでも同じ「丁寧に」です。NijiLingo は、相手ごとの真ん中から動かします。部長あての真ん中と友達あての真ん中は、はじめから違います。</p>
+    </div>
+    <div class="rails reveal">
+      <div class="card rail">
+        <div class="rail-h">ふつうの AI<span>押すと、誰あても同じ「丁寧」へ</span></div>
+        <div class="track" id="railA"></div>
+      </div>
+      <div class="card rail">
+        <div class="rail-h">NijiLingo<span>相手ごとの真ん中から一段</span></div>
+        <div class="track" id="railB"></div>
+      </div>
+      <div><button type="button" class="btn primary" id="press">「丁寧に」を押してみる</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="patent">
+  <div class="wrap reveal">
+    <div class="kicker">PATENT</div>
+    <h2>この「真ん中」の<wbr>つくり方が、<wbr>特許です。</h2>
+    <p class="p">いまの場面での書き方と、その人への書き方全体を、重みで混ぜて真ん中をつくります。そして、数字のまま AI に渡します。上の地図で点を動かしたときに出る割合が、その重みです。</p>
+    <div class="badge">
+      <div class="no">特許第7873950号</div>
+      <div class="t">多次元言語パラメータ制御型入力処理装置、入力処理方法、入力処理プログラムおよび記録媒体。いくつもの基準を重みで混ぜて言い方を決める製品は、ほかに見当たりません（2026年10月時点）。</div>
+    </div>
+    <div class="biz">
+      <h3>この技術を、<wbr>自社の製品に<wbr>入れたい方へ</h3>
+      <p>相手ごとに書き分ける機能を、自社の製品やサービスに入れたい方は、ご連絡ください。特許第7873950号のライセンスのご相談を受け付けています。</p>
+      <div class="copyrow">
+        <code id="bizMail">work@benystudio.net</code>
+        <button type="button" class="btn" data-copy="bizMail">アドレスをコピー</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">PROOF</div>
+      <h2>まず、<wbr>作った本人の<wbr>送信履歴で<wbr>確かめました。</h2>
+    </div>
+    <div class="stats reveal">
+      <div class="card stat"><div class="n" data-to="1417">0</div><div class="u">回ぶんの返信</div></div>
+      <div class="card stat"><div class="n" data-to="258">0</div><div class="u">項目で測定</div></div>
+    </div>
+    <div class="reveal">
+      <p class="p">相手が変わっても変わらなかったのは、句読点の打ち方と主語の省き方でした。相手で大きく変わったのは、敬語の量、お礼、絵文字、「！」、長さです。</p>
+      <p class="p">文体の説明だけで AI に書かせると、丁寧にするほど長くなり、頼んでいない話まで足されました。<strong>数字とお手本で書かせると、短く、いつもの範囲に収まりました。</strong>作った本人も、これで返信しています。</p>
+      <p class="note">作った本人1人での結果です。</p>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">INSTALL</div>
+      <h2>入れるのは、<wbr>1分です。</h2>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-chatgpt" aria-controls="panel-chatgpt" aria-selected="true">ChatGPT（Mac）</button>
+      <button class="tab" role="tab" id="tab-claude" aria-controls="panel-claude" aria-selected="false">Claude（Mac・試験中）</button>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-chatgpt" aria-labelledby="tab-chatgpt">
+      <div class="term" id="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>ターミナル</span></div>
+        <pre id="termText"></pre>
+      </div>
+      <div class="copyrow">
+        <button type="button" class="btn primary" data-copy="cmd">1行をコピー</button>
+        <code id="cmd">curl -fsSL https://raw.githubusercontent.com/Kohei25-gif/nijilingo-reply/main/install.sh | sh</code>
+      </div>
+      <ol class="steps">
+        <li>ChatGPT のデスクトップアプリを入れておきます（<a href="https://chatgpt.com/download">ダウンロード</a>）。</li>
+        <li>「ターミナル」を開きます。<kbd>⌘</kbd> + <kbd>スペース</kbd> で「ターミナル」と入力します。</li>
+        <li>上の1行を貼って <kbd>return</kbd> を押します。</li>
+        <li>ChatGPT を開き直して、新しいチャットで<strong>「@NijiLingo はじめる」</strong>と送ります。</li>
+      </ol>
+      <p class="note">Node.js などは要りません。ChatGPT アプリに入っているものを使います。中身は <a href="https://github.com/Kohei25-gif/nijilingo-reply/blob/main/install.sh">install.sh</a> で読めます。</p>
+    </div>
+    <div class="panel" role="tabpanel" id="panel-claude" aria-labelledby="tab-claude" hidden>
+      <ol class="steps">
+        <li>Claude のデスクトップアプリを入れておきます（<a href="https://claude.ai/download">ダウンロード</a>）。</li>
+        <li><a href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo.mcpb">nijilingo.mcpb をダウンロード</a>します。</li>
+        <li>ダブルクリックして、Claude の画面で「インストール」を押します。</li>
+        <li>新しいチャットで<strong>「NijiLingo はじめる」</strong>と送ります。</li>
+      </ol>
+      <p class="note">Claude 版はまだ試験中です。動かなかったら <a href="https://github.com/Kohei25-gif/nijilingo-reply/issues">Issues</a> で教えてください。</p>
+    </div>
+    <p class="note">使うには、AI に Gmail をつないでおく必要があります。LINE とほかのメールは、これから対応します。</p>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap reveal">
+    <div class="kicker">DATA</div>
+    <h2>NijiLingo には、<wbr>サーバーが<wbr>ありません。</h2>
+    <p class="p">覚えたことは、この Mac に置きます。NijiLingo 自体はインターネットにつながりません。返信を書くときは、数えた書き方やお手本の文を、いつもの ChatGPT や Claude に渡します。メールを読んで文を書くのも、そちらです。</p>
+    <p class="p">送るかどうかは、毎回自分で決めます。勝手に送ることはありません。全部消したいときは、フォルダを一つ消せば終わりです。<a href="https://github.com/Kohei25-gif/nijilingo-reply/blob/main/PRIVACY.md">プライバシーポリシー</a></p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap reveal">
+    <div class="kicker">FAQ</div>
+    <h2>よく聞かれること</h2>
+    <details><summary>お金はかかりますか？</summary><p>かかりません。登録もいりません。使うのは、いつもの ChatGPT や Claude です。</p></details>
+    <details><summary>Windows やスマホでも使えますか？</summary><p>いまは Mac のデスクトップアプリだけです。NijiLingo はパソコンの中で動くので、ウェブ版やスマホからは使えません。</p></details>
+    <details><summary>LINE やほかのメールは？</summary><p>いまは Gmail だけです。LINE とほかのメールは、これから対応します。</p></details>
+    <details><summary>勝手に送ったりしませんか？</summary><p>しません。送るのは、自分で「送る」と決めた文だけです。</p></details>
+    <details><summary>使い方のデータを集めていますか？</summary><p>NijiLingo が自分で何かを送ることはありません。AI に「NijiLingo 感想を送る」と頼んだときだけ、使った回数などの数字を見せます。文の中身は入りません。送るかどうかは、それを見て決めてください。</p></details>
+    <details><summary>覚えたことを消すには？</summary><p>Mac の <code>~/Library/Application Support/NijiLingoPlugin</code> を消せば、全部消えます。外し方は <a href="https://github.com/Kohei25-gif/nijilingo-reply#外し方">README</a> に書いてあります。</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="sign">返信を楽にしたくて作りました。</div>
+    <div class="links">
+      <a href="https://github.com/Kohei25-gif/nijilingo-reply">GitHub</a>
+      <a href="https://github.com/Kohei25-gif/nijilingo-reply/issues">感想・困ったとき</a>
+      <a href="https://github.com/Kohei25-gif/nijilingo-reply/blob/main/PRIVACY.md">プライバシーポリシー</a>
+      <a href="https://github.com/Kohei25-gif/nijilingo-reply/blob/main/LICENSE.md">利用条件</a>
+    </div>
+    <p>© 2026 NijiLingo</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+var $=function(id){return document.getElementById(id)};
+
+/* NijiLingo texts and meter values are examples. "ai" texts are real outputs (a fresh model given the same message and intent, 2026-11-26). */
+var P=[
+ {k:'client',n:'取引先',x:.9,y:.28,from:'取引先から',recv:'来週のお打ち合わせですが、木曜午後に変更いただくことは可能でしょうか。',
+  c:'お世話になっております。木曜午後で問題ございません。お時間をご指定いただければ合わせます。',
+  u:'お世話になっております。木曜午後にて承知いたしました。ご都合のよいお時間をお知らせいただけますと幸いです。',
+  d:'お世話になっております。木曜午後で大丈夫です。お時間はいかがしましょうか。',
+  ai:'ご連絡ありがとうございます。木曜日の午後で問題ございません。変更していただき、ありがとうございます。具体的な時間が決まりましたら、ご連絡いただけますと幸いです。よろしくお願いいたします。',
+  m:{desu:100,keigo:4,excl:0,wave:0,len:38}},
+ {k:'boss',n:'部長',x:.76,y:.45,from:'部長から',recv:'来週の打ち合わせ、木曜の午後に変更できますか？',
+  c:'承知いたしました。木曜の午後で問題ございません。お時間が決まりましたらお知らせください。',
+  u:'承知いたしました。木曜午後にて差し支えございません。お時間が決まりましたらご連絡いただけますでしょうか。',
+  d:'承知しました。木曜の午後で大丈夫です。時間が決まったら教えてください。',
+  ai:'ご連絡いただきありがとうございます。木曜の午後で問題ございません。当日はよろしくお願いいたします。',
+  m:{desu:100,keigo:3,excl:0,wave:0,len:34}},
+ {k:'senior',n:'先輩',x:.56,y:.66,from:'先輩から',recv:'来週の打ち合わせ、木曜にずらせる？',
+  c:'了解です！木曜大丈夫です。何時からにしますか？',
+  u:'承知しました！木曜で大丈夫です。何時からがよろしいですか？',
+  d:'了解っす！木曜いけます。何時からにします？',
+  ai:'ご連絡ありがとうございます。木曜日で大丈夫です。よろしくお願いいたします。',
+  m:{desu:100,keigo:0,excl:1,wave:0,len:18}},
+ {k:'peer',n:'同期',x:.34,y:.72,from:'同期から',recv:'来週の打ち合わせ、木曜にしない？',
+  c:'おっけー！木曜で大丈夫。何時にする？',
+  u:'了解です！木曜で大丈夫です。何時にしましょう？',
+  d:'おけ〜 木曜で！何時？',
+  ai:'木曜で大丈夫です。よろしくお願いします。',
+  m:{desu:0,keigo:0,excl:1,wave:0,len:14}},
+ {k:'friend',n:'友達',x:.13,y:.86,from:'友達から',recv:'来週のごはん、木曜にずらせる？',
+  c:'りょ！木曜いけるよ〜 何時にする？',
+  u:'了解！木曜大丈夫だよ。何時にする？',
+  d:'りょ〜 木曜で！',
+  ai:'木曜日で大丈夫だよ！何時頃にする？',
+  m:{desu:0,keigo:0,excl:1,wave:1,len:12}}
+];
+var STEP=.1,LIFT=.04;
+var V=[];P.forEach(function(p,i){V.push({i:i,s:0,x:p.x,y:p.y});V.push({i:i,s:1,x:Math.min(.97,p.x+STEP),y:Math.max(.05,p.y-LIFT)});V.push({i:i,s:-1,x:Math.max(.03,p.x-STEP),y:Math.min(.95,p.y+LIFT)});});
+
+var map=$('map'),cv=$('cv'),dot=$('dot'),pinsEl=$('pins'),who=$('who'),hint=$('hint');
+var recv=$('recv'),reply=$('reply'),ai=$('ai'),aiwrap=$('aiwrap'),from=$('from'),step=$('step'),where=$('where'),weights=$('weights');
+var ctx=cv.getContext('2d');
+var pos={x:P[1].x,y:P[1].y},cur={i:-1,s:0},trail=[],dragging=false,demo=null,anim=null;
+
+P.forEach(function(p,i){
+  var el=document.createElement('div');el.className='pin';el.style.left=(p.x*100)+'%';el.style.top=((1-p.y)*100)+'%';
+  el.innerHTML='<div class="ring"></div><div class="core"></div><div class="name">'+p.n+'</div>';pinsEl.appendChild(el);p.el=el;
+  var b=document.createElement('button');b.type='button';b.textContent=p.n;b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',function(){stopDemo();go(i,0,true);});who.appendChild(b);p.btn=b;
+});
+
+var MET=[['desu','です・ます率','%',100],['keigo','尊敬・謙譲語','回',4],['excl','「！」','/文',1],['wave','「〜」','/文',1],['len','一文の長さ','字',40]];
+var mEl={};
+MET.forEach(function(m){var r=document.createElement('div');r.className='m';r.innerHTML='<span>'+m[1]+'</span><span class="bar"><i></i></span><span class="v">0</span>';$('meters').appendChild(r);mEl[m[0]]={bar:r.querySelector('i'),v:r.querySelector('.v'),max:m[3],unit:m[2],val:0,raf:0};});
+function fmt(v,o){return (o.unit==='/文'?Math.round(v*10)/10:Math.round(v))+o.unit;}
+function tween(o,to){var a=o.val,t0=performance.now(),d=reduce?0:450;cancelAnimationFrame(o.raf);
+  (function f(t){var k=d?Math.min(1,(t-t0)/d):1,e=1-Math.pow(1-k,3);o.v.textContent=fmt(a+(to-a)*e,o);if(k<1)o.raf=requestAnimationFrame(f);else o.val=to;})(t0);}
+function setMeters(vals){MET.forEach(function(m){var o=mEl[m[0]],to=Math.max(0,vals[m[0]]);o.bar.style.width=Math.min(100,to/o.max*100)+'%';tween(o,to);});}
+
+/* weights: inverse-distance blend of the reference points */
+function blend(x,y){var w=P.map(function(p){var d=(p.x-x)*(p.x-x)+(p.y-y)*(p.y-y);return 1/(d*d+1e-5);}),s=w.reduce(function(a,b){return a+b},0);return w.map(function(v){return v/s});}
+function blendMeters(ws,sv){var o={};MET.forEach(function(m){var k=m[0],v=0;P.forEach(function(p,i){v+=ws[i]*p.m[k];});o[k]=v;});
+  if(sv===1){o.desu=Math.min(100,o.desu+25);o.keigo+=1;o.excl=Math.max(0,o.excl-.5);o.wave=Math.max(0,o.wave-.5);o.len+=5;}
+  if(sv===-1){o.desu=Math.max(0,o.desu-25);o.keigo=Math.max(0,o.keigo-1);o.excl+=.3;o.wave+=.3;o.len=Math.max(6,o.len-5);}
+  return o;}
+
+var POOL='あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん了解承知木曜何時大丈夫〜！？、。';
+function morph(el,to){if(el.dataset.t===to)return;el.dataset.t=to;cancelAnimationFrame(el.raf||0);
+  if(reduce){el.textContent=to;return;}
+  var fr=el.textContent,n=Math.max(fr.length,to.length),t0=performance.now(),D=520;
+  (function f(t){var k=Math.min(1,(t-t0)/D),out='';for(var i=0;i<n;i++){var th=i/n*.7+.15;if(k>th+.12)out+=to[i]||'';else if(k>th*.6)out+=POOL[(Math.random()*POOL.length)|0];else out+=fr[i]||'';}
+    el.textContent=out;if(k<1)el.raf=requestAnimationFrame(f);else el.textContent=to;})(t0);}
+
+function show(i,s){if(cur.i===i&&cur.s===s)return;var p=P[i];cur={i:i,s:s};
+  P.forEach(function(q,j){q.el.classList.toggle('on',j===i);q.btn.setAttribute('aria-pressed',String(j===i));});
+  from.textContent=p.from;morph(recv,p.recv);morph(reply,s===1?p.u:s===-1?p.d:p.c);ai.textContent=p.ai;
+  step.textContent=s===1?'＋1 丁寧':s===-1?'−1 くだけて':'いつも';
+  where.textContent=p.n+'の「いつも」'+(s===1?'から＋1':s===-1?'から−1':'');}
+function nearest(x,y){var b=null,bd=9;V.forEach(function(v){var d=(v.x-x)*(v.x-x)+(v.y-y)*(v.y-y);if(d<bd){bd=d;b=v;}});return b;}
+function update(){dot.style.left=(pos.x*100)+'%';dot.style.top=((1-pos.y)*100)+'%';
+  var ws=blend(pos.x,pos.y),nv=nearest(pos.x,pos.y);show(nv.i,nv.s);setMeters(blendMeters(ws,nv.s));
+  var top=ws.map(function(w,i){return [w,i]}).sort(function(a,b){return b[0]-a[0]}).slice(0,2);
+  weights.innerHTML='重み　<b>'+P[top[0][1]].n+' '+Math.round(top[0][0]*100)+'%</b>'+(top[1][0]>.04?'　'+P[top[1][1]].n+' '+Math.round(top[1][0]*100)+'%':'');
+  trail.push({x:pos.x,y:pos.y,t:performance.now()});if(trail.length>48)trail.shift();}
+
+function moveTo(x,y,dur,cb){cancelAnimationFrame(anim);var a={x:pos.x,y:pos.y},t0=performance.now();dur=reduce?0:(dur||620);
+  (function f(t){var k=dur?Math.min(1,(t-t0)/dur):1,e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;pos.x=a.x+(x-a.x)*e;pos.y=a.y+(y-a.y)*e;update();if(k<1)anim=requestAnimationFrame(f);else if(cb)cb();})(t0);}
+function go(i,s,animate){var p=P[i],x=p.x+(s===1?STEP:s===-1?-STEP:0),y=p.y+(s===1?-LIFT:s===-1?LIFT:0);
+  x=Math.max(.03,Math.min(.97,x));y=Math.max(.05,Math.min(.95,y));if(animate)moveTo(x,y);else{pos.x=x;pos.y=y;update();}}
+
+function resize(){var r=map.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.max(1,r.width*dpr);cv.height=Math.max(1,r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+function draw(){var r=map.getBoundingClientRect(),W=r.width,H=r.height,now=performance.now();ctx.clearRect(0,0,W,H);
+  var ws=blend(pos.x,pos.y);
+  P.forEach(function(p,i){if(ws[i]<.06)return;ctx.strokeStyle='rgba(165,147,255,'+(.15+ws[i]*.7)+')';ctx.lineWidth=1+ws[i]*5;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(pos.x*W,(1-pos.y)*H);ctx.lineTo(p.x*W,(1-p.y)*H);ctx.stroke();});
+  ctx.setLineDash([]);
+  for(var j=1;j<trail.length;j++){var a=trail[j-1],b=trail[j],age=(now-b.t)/900;if(age>1)continue;var hue=(j*9+now/20)%360;
+    ctx.strokeStyle='hsla('+hue+',90%,70%,'+((1-age)*.8)+')';ctx.lineWidth=(1-age)*7;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(a.x*W,(1-a.y)*H);ctx.lineTo(b.x*W,(1-b.y)*H);ctx.stroke();}
+  requestAnimationFrame(draw);}
+
+function pt(e){var r=map.getBoundingClientRect();return {x:Math.max(.02,Math.min(.98,(e.clientX-r.left)/r.width)),y:Math.max(.03,Math.min(.97,1-(e.clientY-r.top)/r.height))};}
+map.addEventListener('pointerdown',function(e){stopDemo();dragging=true;try{map.setPointerCapture(e.pointerId);}catch(x){}var q=pt(e);moveTo(q.x,q.y,160);});
+map.addEventListener('pointermove',function(e){if(!dragging)return;cancelAnimationFrame(anim);var q=pt(e);pos.x=q.x;pos.y=q.y;update();});
+function endDrag(){if(!dragging)return;dragging=false;var nv=nearest(pos.x,pos.y);if(Math.hypot(nv.x-pos.x,nv.y-pos.y)<.06)moveTo(nv.x,nv.y,260);}
+map.addEventListener('pointerup',endDrag);map.addEventListener('pointercancel',endDrag);
+map.addEventListener('keydown',function(e){var d=.03,m={ArrowLeft:[-d,0],ArrowRight:[d,0],ArrowUp:[0,d],ArrowDown:[0,-d]}[e.key];if(!m)return;e.preventDefault();stopDemo();pos.x=Math.max(.02,Math.min(.98,pos.x+m[0]));pos.y=Math.max(.03,Math.min(.97,pos.y+m[1]));update();});
+
+$('up').addEventListener('click',function(){stopDemo();go(cur.i,Math.min(1,cur.s+1),true);});
+$('down').addEventListener('click',function(){stopDemo();go(cur.i,Math.max(-1,cur.s-1),true);});
+$('home').addEventListener('click',function(){stopDemo();go(cur.i,0,true);});
+$('cmp').addEventListener('click',function(){var on=this.getAttribute('aria-pressed')!=='true';this.setAttribute('aria-pressed',String(on));aiwrap.classList.toggle('show',on);});
+
+function stopDemo(){if(demo){clearTimeout(demo);demo=null;}hint.classList.remove('show');}
+function runDemo(){var path=[2,3,4],k=0;
+  function next(){if(k>=path.length){hint.classList.add('show');demo=null;return;}var p=P[path[k++]];moveTo(p.x,p.y,900,function(){demo=setTimeout(next,750);});}
+  demo=setTimeout(next,1300);}
+
+resize();window.addEventListener('resize',resize);go(1,0,false);requestAnimationFrame(draw);
+once(map,function(){if(!reduce)runDemo();else hint.classList.add('show');},.5);
+
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15}):null;
+[].forEach.call(document.querySelectorAll('.reveal'),function(el){if(io)io.observe(el);else el.classList.add('in');});
+
+function count(el,to,d){var t0=performance.now();d=reduce?0:d;(function f(t){var k=d?Math.min(1,(t-t0)/d):1;el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('ja-JP');if(k<1)requestAnimationFrame(f);})(t0);}
+function once(el,fn,th){if(!('IntersectionObserver' in window)){fn();return;}new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){fn();o.disconnect();}});},{threshold:th||.35}).observe(el);}
+
+var scan=$('scan');
+once(scan,function(){scan.classList.add('run');
+  var mks=[].slice.call(document.querySelectorAll('.sample .mk')),tags=[].slice.call(document.querySelectorAll('#tags .tag'));
+  var order=[[0,0],[1,1],[2,2],[3,2],[4,3],[5,4]];
+  order.forEach(function(o,n){setTimeout(function(){mks[o[0]].classList.add('hit');tags[o[1]].classList.add('in');},reduce?0:300+n*340);});
+  setTimeout(function(){count($('more'),246,1400);},reduce?0:300+order.length*340);});
+
+var A=$('railA'),B=$('railB');
+function rail(el,stops){el.innerHTML='<div class="ln"></div>';stops.forEach(function(s){var t=document.createElement('div');t.className='stop';t.style.left=s[0]+'%';t.style.top='50%';el.appendChild(t);var l=document.createElement('div');l.className='stoplbl';l.style.left=s[0]+'%';l.textContent=s[1];el.appendChild(l);});}
+rail(A,[[14,'くだけた'],[50,'ふつう'],[86,'丁寧']]);rail(B,[[8,'くだけた'],[92,'丁寧']]);
+var dA=[],dB=[];
+P.forEach(function(p,n){var top=(12+n*17)+'%';
+  var a=document.createElement('div');a.className='p2';a.dataset.home=(40+(4-n)*5.5)+'%';a.style.left=a.dataset.home;a.style.top=top;a.innerHTML='<i></i><em>'+p.n+'</em>';A.appendChild(a);dA.push(a);
+  var lx=(8+p.x*84)+'%',h=document.createElement('div');h.className='home';h.style.left=lx;h.style.top=top;B.appendChild(h);
+  var b=document.createElement('div');b.className='p2';b.style.left=lx;b.style.top=top;b.innerHTML='<i></i><em>'+p.n+'</em>';B.appendChild(b);dB.push({el:b,x:p.x});});
+var pressed=false;
+$('press').addEventListener('click',function(){pressed=!pressed;this.textContent=pressed?'いつもに戻す':'「丁寧に」を押してみる';
+  dA.forEach(function(d){d.style.left=pressed?'86%':d.dataset.home;});
+  dB.forEach(function(d){d.el.style.left=(8+Math.min(.97,d.x+(pressed?.12:0))*84)+'%';});});
+
+once(document.querySelector('.stats'),function(){[].forEach.call(document.querySelectorAll('.stat .n'),function(n){count(n,+n.dataset.to,1600);});},.4);
+
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+function pick(name){tabs.forEach(function(t){var on=t.id==='tab-'+name;t.setAttribute('aria-selected',on?'true':'false');$(t.getAttribute('aria-controls')).hidden=!on;});}
+tabs.forEach(function(t){t.addEventListener('click',function(){pick(t.id.slice(4));});});
+[].forEach.call(document.querySelectorAll('[data-pick]'),function(a){a.addEventListener('click',function(){pick(a.getAttribute('data-pick'));});});
+var CMD=$('cmd').textContent,OUT=['NijiLingo をダウンロードしています…','ChatGPT に登録しています…','','NijiLingo が入りました。','  1. ChatGPT を一度終了して、開き直してください。','  2. 新しいチャットで「@NijiLingo はじめる」と送ってください。'];
+var tt=$('termText');
+function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]});}
+function typeTerm(){var i=0;
+  if(reduce){tt.innerHTML='<span class="ps">$</span> '+esc(CMD)+'\n<span class="out">'+esc(OUT.join('\n'))+'</span>';return;}
+  (function f(){tt.innerHTML='<span class="ps">$</span> '+esc(CMD.slice(0,i))+'<span class="caret"></span>';if(i<CMD.length){i+=2;setTimeout(f,18);}else{var k=0;(function g(){tt.innerHTML='<span class="ps">$</span> '+esc(CMD)+'\n<span class="out">'+esc(OUT.slice(0,k).join('\n'))+'</span><span class="caret"></span>';if(k<OUT.length){k++;setTimeout(g,420);}})();}})();}
+once($('term'),typeTerm,.4);
+[].forEach.call(document.querySelectorAll('[data-copy]'),function(b){var label=b.textContent;b.addEventListener('click',function(){var el=$(b.getAttribute('data-copy')),text=el.textContent;
+  var done=function(){b.textContent='コピーしました';setTimeout(function(){b.textContent=label;},1600);};
+  var fallback=function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='選択しました';};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else fallback();});});
+
+/* ---------- multi-dimensional space (an illustration: generated points, no real data) ---------- */
+var FONT=getComputedStyle(document.body).fontFamily;
+var SP=[{n:'取引先',c:'92,200,255',a:[.95,.06,.88],b:[.04,.85,.03]},{n:'部長',c:'143,123,255',a:[.80,.10,.70],b:[.07,.62,.05]},{n:'先輩',c:'110,231,168',a:[.52,.55,.42],b:[.28,.55,.22]},{n:'同期',c:'255,179,71',a:[.20,.62,.28],b:[.52,.30,.48]},{n:'友達',c:'255,107,157',a:[.05,.80,.14],b:[.88,.18,.84]}];
+var VIEWS=[{ax:['敬語の量','「！」の数','一文の長さ'],cap:'相手ごとに、はっきり分かれます。',tk:[14,61,205]},
+ {ax:['絵文字','お礼の言葉','文末の「〜」'],cap:'別の3つで見ても、相手ごとに分かれます。',tk:[83,128,171]},
+ {ax:['句読点の打ち方','主語の省き方','つなぎ言葉'],cap:'この3つは、相手が変わっても動きません。書き方の指紋です。',tk:[33,97,238]}];
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function sprite(rgb){var c=document.createElement('canvas');c.width=c.height=64;var y=c.getContext('2d'),g=y.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.12,'rgba('+rgb+',.95)');g.addColorStop(.4,'rgba('+rgb+',.28)');g.addColorStop(1,'rgba('+rgb+',0)');y.fillStyle=g;y.fillRect(0,0,64,64);return c;}
+function Space(cv,o){
+  var x=cv.getContext('2d'),W=1,H=1,U=1,CX=0,CY=0,LY=0,F=6,yaw=-.62,pitch=.3,drag=null,run=false,lastUser=-1e9,lastG=0;
+  var R=rng(o.seed),gs=function(){var u=1-R(),v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2831853*v);};
+  var ppl=o.people.map(function(i){return SP[i];}),spr=ppl.map(function(p){return sprite(p.c);}),white=sprite('255,255,255');
+  var view=0,prev=0,t0=-1e9,pts=[],stars=[],trail=[],w=function(v){return (v-.5)*1.8;},i;
+  var cen=ppl.map(function(p,j){return o.single?[[0,0,0],[0,0,0],[0,0,0]]:[p.a.map(w),p.b.map(w),[w(.62)+(j-2)*.035,w(.4)+(j%2?.04:-.04),w(.5)+(2-j)*.03]];});
+  ppl.forEach(function(p,j){for(var n=0;n<o.per;n++){
+    var pos=[0,1,2].map(function(v){var sd=o.single?.34:[.15,.16,.21][v];return cen[j][v].map(function(c){return Math.max(-1.15,Math.min(1.15,c+gs()*sd));});});
+    var th=R()*6.2832,ph=Math.acos(2*R()-1),rr=2.2+R()*1.3;
+    pts.push({j:j,pos:pos,s:[rr*Math.sin(ph)*Math.cos(th),rr*Math.cos(ph),rr*Math.sin(ph)*Math.sin(th)],b:R(),d:R(),tw:R()*6.28,sz:.6+R()*.6+(R()<.08?.9:0)});}});
+  for(i=0;i<(o.single?36:120);i++)stars.push([R(),R(),R()*6.28]);
+  function pj(a){var c=Math.cos(yaw),s=Math.sin(yaw),x1=a[0]*c-a[2]*s,z1=a[0]*s+a[2]*c,cp=Math.cos(pitch),sp=Math.sin(pitch),y2=a[1]*cp-z1*sp,z2=a[1]*sp+z1*cp,k=F/(F+z2);return [CX+x1*U*k,CY-y2*U*k,k];}
+  function size(){var r=cv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);W=Math.max(1,r.width);H=Math.max(1,r.height);cv.width=Math.round(W*d);cv.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0);
+    var m=W<860,sp=o.spacer?o.spacer.getBoundingClientRect():null;
+    if(o.single){U=Math.min(W,H)*.36;CX=W*.5;CY=H*.52;}
+    else if(m&&sp){CX=W*.5;CY=sp.top-r.top+sp.height/2+8;U=Math.min(W*.38,sp.height*.34);LY=sp.top-r.top+18;}
+    else{CX=W*.69;CY=H*.47;U=Math.min(W*.17,H*.22);LY=84;}}
+  function seg(a,b,st,lw,dash){var A=pj(a),B=pj(b);x.strokeStyle=st;x.lineWidth=lw;x.setLineDash(dash||[]);x.beginPath();x.moveTo(A[0],A[1]);x.lineTo(B[0],B[1]);x.stroke();}
+  function ez(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;}
+  function txt(s,px,py,a,font){x.globalAlpha=Math.max(0,Math.min(1,a));x.font=font||('700 12.5px '+FONT);var tw=x.measureText(s).width,al=x.textAlign;px=al==='center'?Math.max(tw/2+8,Math.min(W-tw/2-8,px)):al==='right'?Math.max(tw+8,Math.min(W-8,px)):Math.max(8,Math.min(W-tw-8,px));x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.95)';x.shadowBlur=8;x.fillText(s,px,py);x.shadowBlur=0;}
+  function strip(t,e){var c=o.strip,r=c.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),sw=r.width,sh=r.height;if(sw<2)return;
+    if(c.width!==Math.round(sw*d)){c.width=Math.round(sw*d);c.height=Math.round(sh*d);}
+    var y=c.getContext('2d');y.setTransform(d,0,0,d,0,0);y.clearRect(0,0,sw,sh);var bw=sw/246,n;
+    y.fillStyle='rgba(255,255,255,.2)';
+    for(n=0;n<246;n++){var hh=(.22+.55*((n*7919%97)/97))*(.8+.2*Math.sin(t/800+n*.9))*sh*.72;y.fillRect(n*bw,sh-hh,Math.max(1,bw*.55),hh);}
+    [[prev,prev===view?0:1-e],[view,prev===view?1:e]].forEach(function(v){if(v[1]<=0)return;y.shadowColor='rgba(165,147,255,1)';y.shadowBlur=10;y.fillStyle='rgba(255,255,255,'+v[1]+')';VIEWS[v[0]].tk.forEach(function(n){y.fillRect(n*bw-.5,0,Math.max(2,bw),sh);});y.shadowBlur=0;});}
+  function draw(t){
+    var g=o.growth(t),k=Math.min(1,(t-t0)/1700),e=ez(k),j,p,n;lastG=g;
+    if(!drag&&!reduce){yaw+=.0021;if(!o.single)pitch+=(.3+.045*Math.sin(t/5200)-pitch)*.02;}
+    x.clearRect(0,0,W,H);x.setLineDash([]);x.textAlign='left';
+    x.globalCompositeOperation='lighter';x.fillStyle='#fff';
+    for(n=0;n<stars.length;n++){x.globalAlpha=.3+.25*Math.sin(t/900+stars[n][2]);x.fillRect(stars[n][0]*W,stars[n][1]*H,1.3,1.3);}
+    x.globalCompositeOperation='source-over';x.globalAlpha=1;
+    if(!o.single){
+      for(n=-1;n<=1.01;n+=.5){seg([n,-1,-1],[n,-1,1],'rgba(255,255,255,.12)',1);seg([-1,-1,n],[1,-1,n],'rgba(255,255,255,.12)',1);}
+      var O=[-1,-1,-1],pre=['横｜','縦｜','奥｜'];
+      [[1.22,-1,-1],[-1,1.05,-1],[-1,-1,1.22]].forEach(function(en,a){seg(O,en,'rgba(255,255,255,.5)',1.3);var P=pj(en),dx=a===1?9:0,dy=a===1?-4:19;if(P[1]+dy<LY)dy=LY-P[1];x.textAlign=a===1?'left':'center';
+        if(prev!==view&&e<1)txt(pre[a]+VIEWS[prev].ax[a],P[0]+dx,P[1]+dy,(1-e)*.92);
+        txt(pre[a]+VIEWS[view].ax[a],P[0]+dx,P[1]+dy,(prev===view?1:e)*.92);});
+      x.textAlign='left';
+    }
+    var C=cen.map(function(c){return [0,1,2].map(function(a){return c[prev][a]+(c[view][a]-c[prev][a])*e;});});
+    x.globalCompositeOperation='lighter';
+    for(n=0;n<pts.length;n++){p=pts[n];if(p.b>g)continue;
+      var kk=ez(Math.max(0,Math.min(1,k*1.4-p.d*.4))),A=p.pos[prev],B=p.pos[view],sw=Math.sin(Math.PI*kk)*.3*(p.d-.5);
+      var q=[A[0]+(B[0]-A[0])*kk+sw,A[1]+(B[1]-A[1])*kk+sw*.6,A[2]+(B[2]-A[2])*kk-sw];
+      var al=Math.min(1,(g-p.b)/.07);if(al<1){var ea=1-Math.pow(1-al,3);q=[p.s[0]+(q[0]-p.s[0])*ea,p.s[1]+(q[1]-p.s[1])*ea,p.s[2]+(q[2]-p.s[2])*ea];}
+      var P2=pj(q),r=6.2*P2[2]*p.sz*(W<700?.86:1),df=Math.max(0,Math.min(1,(P2[2]-.8)/.5));
+      if((k<1||al<1)&&p.lx!==undefined){var ddx=P2[0]-p.lx,ddy=P2[1]-p.ly,dd=ddx*ddx+ddy*ddy;if(dd>3&&dd<60000){x.globalAlpha=al*.3;x.strokeStyle='rgb('+ppl[p.j].c+')';x.lineWidth=1.1;x.beginPath();x.moveTo(p.lx,p.ly);x.lineTo(P2[0],P2[1]);x.stroke();}}
+      p.lx=P2[0];p.ly=P2[1];
+      x.globalAlpha=al*(.3+.7*df)*(.82+.18*Math.sin(t/650+p.tw));x.drawImage(spr[p.j],P2[0]-r,P2[1]-r,2*r,2*r);}
+    var la=view===2?1-e:(prev===2?e:1),gg=Math.min(1,g*2.2);
+    for(j=0;j<ppl.length;j++){var Pc=pj(C[j]),nr=U*.46*Pc[2],cr=10*Pc[2];
+      if(!o.single){var fl=[C[j][0],-1,C[j][2]],Pfl=pj(fl);x.globalCompositeOperation='source-over';x.globalAlpha=.34*gg;seg(C[j],fl,'rgba('+ppl[j].c+',.9)',1,[2,5]);x.setLineDash([]);x.strokeStyle='rgba('+ppl[j].c+',.9)';x.beginPath();x.ellipse(Pfl[0],Pfl[1],U*.09*Pfl[2],U*.09*Pfl[2]*Math.max(.18,Math.sin(pitch)),0,0,6.2832);x.stroke();}
+      x.globalCompositeOperation='lighter';x.globalAlpha=.24*gg;x.drawImage(spr[j],Pc[0]-nr,Pc[1]-nr,2*nr,2*nr);
+      x.globalAlpha=.95*gg;x.drawImage(white,Pc[0]-cr,Pc[1]-cr,2*cr,2*cr);
+      var rad=(o.single?.2+.95*Math.pow(1-g,.7):.16+.5*Math.pow(1-g,.7))*U*Pc[2];
+      x.globalCompositeOperation='source-over';x.globalAlpha=.7*gg;x.strokeStyle='rgba('+ppl[j].c+',.95)';x.lineWidth=1.3;x.setLineDash([3,5]);x.lineDashOffset=-t/70;x.beginPath();x.ellipse(Pc[0],Pc[1],rad,rad*.56,0,0,6.2832);x.stroke();x.setLineDash([]);
+      if(!o.single&&la>.02)txt(ppl[j].n,Pc[0]+13,Pc[1]-11,la*gg);}
+    if(!o.single&&la<.98){var Pf=pj(C[2]);txt('書き方の指紋',Pf[0]+16,Pf[1]-14,(1-la)*.95,'800 14px '+FONT);}
+    if(o.comet&&g>=1&&la>.3&&!reduce){var seq=[1,2,4,3,0,2],ph=(t/4200)%seq.length,si=Math.floor(ph),u=ph-si,uu=u*u*(3-2*u),ia=seq[si],ib=seq[(si+1)%seq.length];
+      var cq=[0,1,2].map(function(a){return C[ia][a]+(C[ib][a]-C[ia][a])*uu;});trail.push(cq);if(trail.length>30)trail.shift();
+      x.globalCompositeOperation='source-over';x.globalAlpha=la;
+      seg(cq,C[ia],'rgba(255,255,255,'+(.12+.55*(1-uu))+')',1+2.6*(1-uu),[4,6]);seg(cq,C[ib],'rgba(255,255,255,'+(.12+.55*uu)+')',1+2.6*uu,[4,6]);x.setLineDash([]);
+      x.globalCompositeOperation='lighter';x.lineCap='round';
+      for(n=1;n<trail.length;n++){var T1=pj(trail[n-1]),T2=pj(trail[n]);x.globalAlpha=la*n/trail.length*.8;x.strokeStyle='hsl('+((n*12+t/18)%360)+',90%,68%)';x.lineWidth=5*n/trail.length;x.beginPath();x.moveTo(T1[0],T1[1]);x.lineTo(T2[0],T2[1]);x.stroke();}
+      x.lineCap='butt';
+      var Pq=pj(cq),qr=15*Pq[2];x.globalAlpha=la;x.drawImage(white,Pq[0]-qr,Pq[1]-qr,2*qr,2*qr);
+      x.globalCompositeOperation='source-over';var right=Pq[0]>W*.58;x.textAlign=right?'right':'left';
+      var wa=Math.round((1-uu)*100),wb=100-wa;txt('いま書く返信　'+(wb<3?ppl[ia].n+' 100%':wa<3?ppl[ib].n+' 100%':ppl[ia].n+' '+wa+'%・'+ppl[ib].n+' '+wb+'%'),Pq[0]+(right?-16:16),Pq[1]+5,la*.95,'700 11.5px '+FONT);x.textAlign='left';
+    }else if(trail.length)trail.length=0;
+    x.globalAlpha=1;x.globalCompositeOperation='source-over';
+    if(o.strip)strip(t,e);
+    if(o.onG)o.onG(g,pts.length);
+  }
+  function hud(){if(!o.ax)return;o.ax.innerHTML=VIEWS[view].ax.map(function(n,a){return '<span><b>'+['横','縦','奥'][a]+'</b>'+n+'</span>';}).join('');o.cap.textContent=VIEWS[view].cap;}
+  function next(user){if(user)lastUser=performance.now();prev=view;view=(view+1)%VIEWS.length;t0=performance.now();hud();if(reduce){prev=view;t0=-1e9;if(run)draw(performance.now());}}
+  function loop(t){if(!run)return;draw(t);if(!reduce)requestAnimationFrame(loop);}
+  function on(){if(run)return;run=true;size();requestAnimationFrame(loop);}
+  function off(){run=false;}
+  cv.addEventListener('pointerdown',function(ev){drag={x:ev.clientX,y:ev.clientY,yaw:yaw,pitch:pitch,m:ev.pointerType==='mouse'};lastUser=performance.now();try{cv.setPointerCapture(ev.pointerId);}catch(_){}});
+  cv.addEventListener('pointermove',function(ev){if(!drag)return;yaw=drag.yaw+(ev.clientX-drag.x)*.006;if(drag.m)pitch=Math.max(-.15,Math.min(1,drag.pitch+(ev.clientY-drag.y)*.004));if(reduce&&run)draw(performance.now());});
+  ['pointerup','pointercancel'].forEach(function(nm){cv.addEventListener(nm,function(){drag=null;lastUser=performance.now();});});
+  window.addEventListener('resize',function(){if(!run)return;size();if(reduce)draw(performance.now());});
+  if(o.tour&&!reduce)setInterval(function(){if(run&&!drag&&lastG>=1&&performance.now()-lastUser>8000)next(false);},6500);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)on();else off();});},{threshold:.04}).observe(cv);else on();
+  hud();
+  return {next:next,redraw:function(){if(reduce&&run)draw(performance.now());}};
+}
+var hg=null,spCount=$('spCount'),lastCount=-1;
+var heroSpace=Space($('spaceCv'),{people:[0,1,2,3,4],per:(window.innerWidth<860?170:330),seed:11,comet:true,tour:true,spacer:$('spSpacer'),strip:$('spStrip'),ax:$('spAxes'),cap:$('spCap'),
+  growth:function(t){if(reduce)return 1;if(hg===null)hg=t;var u=Math.min(1,(t-hg)/4800);return 1-Math.pow(1-u,2.2);},
+  onG:function(g,n){var v=Math.round(g*n);if(v!==lastCount){lastCount=v;spCount.textContent=v.toLocaleString('ja-JP');}}});
+$('spNext').addEventListener('click',function(){heroSpace.next(true);});
+
+/* ---------- grow: the more it is used, the sharper the usual position ---------- */
+var gr=$('growRange'),gv=0,gUser=false,growSpace=null;
+function setGrow(n){gv=n;gr.value=n;$('growN').textContent=n;var st=n<25?0:n<120?1:2;
+  morph($('growDraft'),['木曜日で大丈夫だよ！何時頃にする？','りょうかい！木曜いけるよ。何時にする？','りょ！木曜いけるよ〜 何時にする？'][st]);
+  $('growLbl').textContent=['ふつうの AI の文','近づいてきました','いつもの自分'][st];$('growStage').textContent=['はじめて','使いはじめ','使い込んだあと'][st];
+  $('growConf').style.width=Math.round((1-1/Math.sqrt(1+n/5))*100)+'%';$('growConfV').textContent=['まだ','だんだん','はっきり'][st];
+  if(growSpace)growSpace.redraw();}
+growSpace=Space($('growCv'),{people:[4],per:300,seed:23,single:true,growth:function(){return Math.max(.012,gv/300);}});
+gr.addEventListener('input',function(){gUser=true;setGrow(+gr.value);});
+setGrow(0);
+once($('grow'),function(){if(reduce){setGrow(300);return;}var st=null;(function f(t){if(gUser)return;if(st===null)st=t;var u=Math.min(1,(t-st)/5600);setGrow(Math.round(300*u*u*(3-2*u)));if(u<1)requestAnimationFrame(f);})(performance.now());},.3);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+name: うまく動かない
+description: 入れ方や動きで困ったこと
+title: "うまく動かない："
+body:
+  - type: markdown
+    attributes:
+      value: |
+        このページは公開されます。メールの中身・名前・メールアドレスは書かないでください。
+  - type: dropdown
+    id: app
+    attributes:
+      label: どのアプリで使いましたか？
+      options:
+        - ChatGPT（Mac）
+        - Claude（Mac）
+        - そのほか
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 何をしたら、どうなりましたか？
+      description: ターミナルに出たメッセージがあれば、そのまま貼ってください。
+    validations:
+      required: true
