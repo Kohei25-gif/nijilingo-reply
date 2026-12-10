@@ -1,17 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Kohei25-gif/nijilingo",
-  "description": "Drafts email replies the way you write to each person. 246 style counts per recipient, on your Mac.",
+  "description": "Drafts email replies the way you write to each person. 269 style counts per recipient, on your Mac.",
   "repository": {
     "url": "https://github.com/Kohei25-gif/nijilingo-reply",
     "source": "github"
   },
-  "version": "0.2.0",
+  "version": "0.3.25",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/Kohei25-gif/nijilingo-reply/releases/download/v0.2.0/nijilingo.mcpb",
-      "fileSha256": "878d729cd2f98961129d13494ac441002d8c8d8862fae4d9ca4e2cac7b966b81",
+      "identifier": "https://github.com/Kohei25-gif/nijilingo-reply/releases/download/v0.3.25/nijilingo.mcpb",
+      "fileSha256": "0e162855ca625d76514ee2fd2c71bf685dd1fe0f6c2cba101628708b65568aeb",
       "transport": {
         "type": "stdio"
       }

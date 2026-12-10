@@ -55,7 +55,7 @@ NijiLingo をダウンロード、インストール、または使用したと�
 
 ## 8. 同梱しているほかのソフトウェア
 
-同梱している形態素解析の辞書とライブラリ（kuromoji ほか）は、それぞれのライセンスに従います（配布ファイルの `runtime/node_modules` と `runtime/THIRD_PARTY_NOTICES.txt` にあります）。この利用条件は、それらのライセンスが与える権利を狭めるものではありません。
+同梱している形態素解析の辞書とライブラリ（kuromojin の MIT ライセンスと辞書の Apache-2.0 ライセンスを含む）は、それぞれのライセンスに従います（配布ファイルの `runtime/node_modules` と `runtime/THIRD_PARTY_NOTICES.txt` にあります）。この利用条件は、それらのライセンスが与える権利を狭めるものではありません。
 
 ## 9. 準拠法と管轄
 
@@ -85,6 +85,6 @@ By downloading, installing or using NijiLingo you agree to these terms. If you d
 
 **7. Warranty and liability.** The Software is provided free of charge and as is, without warranty of any kind, including for the replies it helps you write; you decide what to send. Except in cases of the Provider's intent or gross negligence, the Provider's liability is limited to ordinary and direct damage you actually suffered.
 
-**8. Third-party components.** Bundled components (kuromoji and its dependencies) remain under their own licenses, included in `runtime/node_modules` and `runtime/THIRD_PARTY_NOTICES.txt`. These terms do not narrow the rights those licenses give you.
+**8. Third-party components.** Bundled components (including kuromojin under the MIT License and its dictionary under the Apache-2.0 License) remain under their own licenses, included in `runtime/node_modules` and `runtime/THIRD_PARTY_NOTICES.txt`. These terms do not narrow the rights those licenses give you.
 
 **9. Governing law and court.** These terms are governed by Japanese law. The Tokyo District Court has exclusive jurisdiction at first instance over disputes about these terms.

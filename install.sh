@@ -41,7 +41,7 @@ if [ "${1:-}" = "--uninstall" ]; then
   rm -rf "$MARKET"
   rmdir "$APP_DIR" 2>/dev/null || true
   say "NijiLingo を外しました。ChatGPT を開き直すと消えます。"
-  say "覚えた書き方は $DATA_DIR に残っています。消すときは次を実行してください："
+  say "書き方のデータは $DATA_DIR に残っています。消すときは次を実行してください："
   say "  rm -rf \"$DATA_DIR\""
   exit 0
 fi
@@ -71,4 +71,4 @@ say ""
 say "NijiLingo が入りました。"
 say "  1. ChatGPT を一度終了して、開き直してください。"
 say "  2. 新しいチャットで「@NijiLingo はじめる」と送ってください。"
-say "覚えた書き方はこの Mac の中（$DATA_DIR）だけに保存されます。"
+say "書き方のデータはこの Mac の中（$DATA_DIR）だけに保存されます。"
