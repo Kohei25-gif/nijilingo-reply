@@ -1,5 +1,7 @@
 # NijiLingo
 
+English: [guide page](https://kohei25-gif.github.io/nijilingo-reply/en/) · [summary below](#english)
+
 メールの返信を、自分の代わりに書くプラグインです（MUSE・ChatGPT・Claude 用）。
 
 上司には「承知いたしました」。友達には「りょ」。
@@ -136,13 +138,15 @@ NijiLingo を入れて使うと、[利用条件](LICENSE.md) に同意したこ�
 
 ## English
 
+Guide page in English (how it works, a sample to try, install steps): https://kohei25-gif.github.io/nijilingo-reply/en/
+
 NijiLingo drafts replies the way you write to each person. From the emails you have sent, it counts 269 features separately for each recipient: how often you end sentences in desu/masu, honorifics, whether you use a full stop, how many exclamation marks you stack, "w" or "笑", "-sama" or "-san". The counting is rule-based (morphological analysis), not done by a model, so the same text always gives the same numbers.
 
 A draft starts from where you usually are with that person. That position is a weighted blend of how you reply in this kind of situation and how you reply to the person overall, and it is passed to the model as numbers. This is patented in Japan (Japanese Patent No. 7873950). Using NijiLingo is free under the [terms](LICENSE.md); it is not a license to redistribute it, to build it into other products or services, or to practise the patent in any other way. To license the technology, write to work@benystudio.net.
 
 The cloud edition runs inside your AI agent's own cloud workspace (MUSE, ChatGPT dots, Claude Duet) and keeps your data in your own Google Drive; once a week it sends usage numbers (no text, names or addresses) to the operator. The Mac edition keeps everything on your Mac and sends nothing. NijiLingo itself makes no network connections: your AI reads the mail, writes the text and sends it. Tuned for Japanese.
 
-English mail (cloud edition, 0.3.29 and later): NijiLingo also learns how you write in English. For each recipient it counts things like contractions (I'm vs. I am), sentences starting in lowercase, how you open and sign off, "please", "thank you" vs. "thanks", and softening phrases: 203 features, counted by rules. Say "Start NijiLingo" to your agent and the setup, notices and choices are shown in English. Ask for a draft, then say "more polite", "more casual", "warmer", "cooler", "shorter" or "longer"; each step is computed from how you have actually written to that person.
+English mail (cloud edition, 0.3.29 and later): NijiLingo also learns how you write in English. For each recipient it counts things like contractions (I'm vs. I am), sentences starting in lowercase, how you open and sign off, "please", "thank you" vs. "thanks", and softening phrases: 191 items, counted by rules. Say "Start NijiLingo" to your agent and the setup, notices and choices are shown in English. Ask for a draft, then say "more polite", "more casual", "warmer", "cooler", "shorter" or "longer"; each step is computed from how you have actually written to that person.
 
 Install: see the steps above (cloud: `nijilingo-cloud.zip` from Releases; Mac ChatGPT app: the one-line installer; Mac Claude app, beta: `nijilingo.mcpb`).
 

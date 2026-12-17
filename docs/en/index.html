@@ -1,0 +1,1321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NijiLingo | Email replies that sound like you wrote them</title>
+<meta name="description" content="A free AI plugin that drafts your email replies the way you write to each person: “Understood.” to your boss, “yep!” to a friend. It counts your writing habits and hands them to your AI as numbers. Works with MUSE, ChatGPT dots and Claude Duet. Patented in Japan (No. 7873950).">
+<link rel="canonical" href="https://kohei25-gif.github.io/nijilingo-reply/en/">
+<link rel="alternate" hreflang="en" href="https://kohei25-gif.github.io/nijilingo-reply/en/">
+<link rel="alternate" hreflang="ja" href="https://kohei25-gif.github.io/nijilingo-reply/">
+<link rel="alternate" hreflang="x-default" href="https://kohei25-gif.github.io/nijilingo-reply/en/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NijiLingo">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://kohei25-gif.github.io/nijilingo-reply/en/">
+<meta property="og:title" content="NijiLingo | Email replies that sound like you wrote them">
+<meta property="og:description" content="“Understood.” to your boss, “yep!” to a friend. NijiLingo drafts each reply the way you write to that person, so there is less to fix before you send.">
+<meta property="og:image" content="https://kohei25-gif.github.io/nijilingo-reply/en/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Replies you have sent, in one color for each person you write to, lined up as a rainbow">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E9F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1D28" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="fonts/head-c0ce039a.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/v-boss-62d7c5c1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/v-friend-a102354d.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(d){d.classList.add('js','wait');setTimeout(function(){d.classList.remove('wait')},500)})(document.documentElement)</script>
+<style>@font-face{font-family:'head';src:url(fonts/head-c0ce039a.woff2) format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'v-client';src:url(fonts/v-client-82e0434b.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'v-boss';src:url(fonts/v-boss-62d7c5c1.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'v-senior';src:url(fonts/v-senior-39658b79.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'v-peer';src:url(fonts/v-peer-0642614a.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'v-friend';src:url(fonts/v-friend-a102354d.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+/* One sky, and on it the replies. Colour = the recipient, typeface = the voice; everything else stays quiet. */
+:root{
+  color-scheme:light;
+  --sky:#E9F2F7;--paper:#E9F2F7;--mist:#DAE7EF;--ink:#202B34;--ink2:#45525E;--line:#B7C7D2;--edge:#718390;--fill:#202B34;--onfill:#FFFFFF;--focus:#0169CD;
+  --t-client:#894CCA;--t-boss:#0165C5;--t-senior:#007747;--t-peer:#9A5A00;--t-friend:#C92A44;
+  --v-client:#9C51E9;--v-boss:#007DF3;--v-senior:#02985F;--v-peer:#CC6E00;--v-friend:#E6284B;
+  --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='1' height='100%25'/%3E%3C/svg%3E");
+  --gut:clamp(20px,5vw,56px);--out:cubic-bezier(.23,1,.32,1);--spring:cubic-bezier(.2,0,0,1);
+  --head:"head","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+  --body:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --sky:#0E1D28;--paper:#0E1D28;--mist:#172B39;--ink:#EAF1F5;--ink2:#B7C5CF;--line:#3A5060;--edge:#6F8596;--fill:#EAF1F5;--onfill:#132430;--focus:#91C1FF;
+  --t-client:#C9A5FB;--t-boss:#8DBEFF;--t-senior:#3CDE93;--t-peer:#FEA845;--t-friend:#FF9FA2;
+  --v-client:#CDAAFE;--v-boss:#91C1FF;--v-senior:#3CDE93;--v-peer:#FEA845;--v-friend:#FF9FA2;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --sky:#0E1D28;--paper:#0E1D28;--mist:#172B39;--ink:#EAF1F5;--ink2:#B7C5CF;--line:#3A5060;--edge:#6F8596;--fill:#EAF1F5;--onfill:#132430;--focus:#91C1FF;
+  --t-client:#C9A5FB;--t-boss:#8DBEFF;--t-senior:#3CDE93;--t-peer:#FEA845;--t-friend:#FF9FA2;
+  --v-client:#CDAAFE;--v-boss:#91C1FF;--v-senior:#3CDE93;--v-peer:#FEA845;--v-friend:#FF9FA2;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:400 1rem/1.95 var(--body);letter-spacing:.015em;line-break:strict;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+code{font:.92em/1.6 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+::selection{background:var(--ink);color:var(--paper)}
+.nb{display:inline-block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-80px;z-index:50;padding:12px 18px;border-radius:12px;background:var(--fill);color:var(--onfill);font-weight:700}
+.skip:focus{top:12px}
+.wrap{max-width:70rem;margin-inline:auto}
+@media (min-width:1800px){html{font-size:112.5%}}
+@media (min-width:2400px){html{font-size:131.25%}}
+.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(10px + env(safe-area-inset-top)) max(var(--gut),env(safe-area-inset-right)) 10px max(var(--gut),env(safe-area-inset-left));transition:background-color .2s}
+.top.solid{background:var(--paper);box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:9px;min-height:44px;font:800 1.25rem/1 var(--head);letter-spacing:-.005em;text-decoration:none}
+.logo svg{width:34px;height:27px}
+.top nav{display:flex;align-items:center;gap:clamp(4px,1.4vw,18px);font-size:.9rem;font-weight:600;white-space:nowrap}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;text-decoration:none;border-radius:10px}
+.top nav .go{padding-inline:18px;background:var(--fill);color:var(--onfill);border-radius:12px;transition:background-color .2s,color .2s,box-shadow .2s}
+.top:not(.solid) nav .go{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)} /* over the figure the way in is the figure */
+@media (hover:hover) and (pointer:fine){.top nav a:not(.go):hover{text-decoration:underline}}
+@media (min-width:760px) and (max-width:879px){.top .wide{display:none}}
+@media (max-width:759px){
+  .top{gap:8px}
+  .top nav{gap:2px;font-size:.78rem}
+  .top nav a:not(.go):not(.ph),.top .wide{display:none}
+  .top nav .ph{padding-inline:6px}
+  .top nav .go{padding-inline:12px}
+  .logo{font-size:1.06rem;gap:6px}
+  .logo svg{width:29px;height:23px}
+}
+@media (max-width:349px){.top nav a[href="#data"]{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:10px 28px;border:2px solid var(--fill);border-radius:14px;background:var(--fill);color:var(--onfill);font-weight:700;font-size:1.03rem;line-height:1.3;text-decoration:none;transition:transform .13s var(--out),background-color .15s,color .15s}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.small{min-height:46px;padding:8px 18px;font-size:.95rem;border-radius:12px}
+.btn:active,.choice:active,.who button:active,.copy:active,.ais button:active,.tabs button:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:not(.ghost):hover{background:var(--ink2);border-color:var(--ink2)}.btn.ghost:hover{background:var(--ink);color:var(--paper)}}
+
+/* voices: one typeface per recipient */
+.voice{font-feature-settings:"palt" 0}
+.voice[data-k=client]{font-family:"v-client","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:400}
+.voice[data-k=boss]{font-family:"v-boss","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:700}
+.voice[data-k=senior]{font-family:"v-senior",var(--body);font-weight:700}
+.voice[data-k=peer]{font-family:"v-peer","Hiragino Maru Gothic ProN",var(--body);font-weight:700}
+.voice[data-k=friend]{font-family:"v-friend","Hiragino Maru Gothic ProN",var(--body);font-weight:400}
+
+/* the figure */
+.stage{position:relative;height:230svh}
+.pin{position:sticky;top:0;height:100svh;min-height:560px;overflow:clip}
+#stage{position:absolute;inset:0;width:100%;height:100%;background:var(--sky);touch-action:pan-y;cursor:grab}
+.turning #stage{cursor:grabbing}
+.bow{position:absolute;left:50%;bottom:5.5%;width:1280px;transform:translateX(-50%);overflow:visible;display:none}
+html:not(.js) .bow,.stage-off .bow{display:block}
+.hero,.space{position:absolute;pointer-events:none}
+.hero a,.hero .nb,.space button,.space p{pointer-events:auto} /* the words themselves, not the empty boxes around them: the rest of the picture can be grabbed */
+.hero{left:50%;bottom:max(6.6%,62px,20px + 1.75rem);width:min(70rem,100% - 2*var(--gut));transform:translate(-50%,calc(var(--p,0)*-60px));text-align:center;opacity:calc(1 - var(--p,0)*4.5);transition:opacity .25s}
+.js #stage{opacity:0;transition:opacity .5s}.js.stage-on #stage{opacity:1}
+@media (prefers-reduced-motion:no-preference){.wait .hero>*{opacity:0!important}}
+.js .hero>.what{opacity:calc(var(--b,1)*4 - 1.6)}
+.js .hero>:not(.what){opacity:calc(var(--b,1)*2.6 - 1.6)}
+.what{font-weight:700;font-size:clamp(.95rem,1.35vw,1.2rem);line-height:1.6}
+h1{font-family:var(--head);font-weight:800;font-size:2.9rem;font-size:clamp(1.95rem,min(3.4vw,5.5svh),4.6rem);line-height:1.4;letter-spacing:.01em;margin-block:.1em .18em;font-feature-settings:"palt"}
+.q.boss{font-family:"v-boss","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:700;color:var(--t-boss)}
+.q.friend{font-family:"v-friend","Hiragino Maru Gothic ProN",sans-serif;font-weight:400;color:var(--t-friend);font-size:1.08em}
+.sub{font:800 clamp(1.2rem,2vw,1.9rem)/1.6 var(--head);font-feature-settings:"palt"}
+.lead{margin-top:.35em;color:var(--ink2);font-weight:600;line-height:1.8;font-size:clamp(.98rem,1.2vw,1.2rem)}
+.lead.why{margin-top:.1em}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}
+.fact{margin-top:8px;font-size:.9rem;line-height:1.7;font-weight:600;color:var(--ink2)}
+.turned .hero{opacity:.1}
+/* the way on: what can be done here, said once the rainbow has lined up, in the same place every time */
+.cue{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100% - 2*var(--gut));transform:translate(-50%,0);opacity:0;visibility:hidden;transition:opacity .4s var(--out),transform .4s var(--out),visibility .4s}
+.js .stage:not(.ready) .cue{transform:translate(-50%,8px)}
+.ready .cue{opacity:calc(1 - var(--p,0)*5.5);visibility:visible}
+.in-space .cue,.turned .cue,.nocue .cue{opacity:0;visibility:hidden}
+@media (min-width:900px) and (max-width:1179px){.fact{font-size:.79rem;letter-spacing:0}}
+@media (min-width:760px) and (max-width:1179px),(max-width:359px){.space .can{display:none}}
+@media (max-width:759px){.space .can .too{display:none}}
+/* a short screen: one line */
+.tight .cue{bottom:calc(2px + env(safe-area-inset-bottom))}
+.tight .cue a{flex-direction:row;gap:6px;min-height:28px}
+.tight .cue .can{display:none}
+.tight .cue a{font-size:min(.76rem,3.3vw);line-height:1.3}
+.tight .acts .btn{min-height:44px}
+.tight .cue .i{width:24px;height:24px;padding:3px}
+.cue a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:4px 10px;border-radius:12px;font-size:.95rem;font-weight:700;line-height:1.6;text-align:center;text-decoration:none}
+.tell{display:block}
+.cue .i{width:30px;height:30px;padding:5px;border:2px solid var(--edge);border-radius:50%}
+.cue a:focus-visible{outline-offset:-3px}
+/* a small window: the same words, closer to the edge, so that the headline keeps its place inside the arch */
+@media (min-width:760px) and (max-width:1179px),(min-width:760px) and (max-height:799px){.hero{bottom:max(42px,12px + 1.75rem)}.cue{bottom:calc(4px + env(safe-area-inset-bottom))}.cue a{min-height:32px;padding-block:0}.cue .i{width:26px;height:26px;padding:4px}}
+@media (min-width:760px) and (max-height:640px){.hero{bottom:38px}.hero .what{font-size:.82rem}}
+@media (min-width:900px) and (max-width:1179px){.stage:not(.tall) .lead{font-size:.93rem}.stage:not(.tall) .what{font-size:.85rem}}
+/* the rainbow sways first, then the arrow nods */
+.ready .cue .i,.ready.nocue #dive .i{animation:nudge 1.2s ease-in-out 2.8s 2}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateY(4px)}}
+@media (hover:hover) and (pointer:fine){.cue a:hover .nb{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}}
+.byfinger{display:none}
+@media (hover:none),(pointer:coarse){.byhand{display:none}.byfinger{display:inline}}
+.space .btns{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.space .btns .btn{padding-inline:15px;white-space:nowrap}
+.stage:not(.in-space) .space *,.in-space .hero *,.gone .hero *{pointer-events:none}
+.js.stage-on .stage:not(.open) .hero *{pointer-events:none} /* not to be pressed before they can be seen, not even by the touch that ended the opening */
+.gone .cue{opacity:0;visibility:hidden}
+/* where nothing moves, the button says what it does */
+.onn,.flat .inn,.stage-off .inn,html:not(.js) .inn{display:none}
+.flat .onn,.stage-off .onn,html:not(.js) .onn{display:inline}
+.space{left:var(--gut);right:var(--gut);bottom:calc(26px + env(safe-area-inset-bottom));opacity:calc((var(--p,0) - .36)*8)}
+h2{font-family:var(--head);font-weight:800;font-size:1.7rem;font-size:clamp(1.42rem,2.4vw,2rem);line-height:1.5;letter-spacing:.005em;font-feature-settings:"palt";text-wrap:balance}
+h2.figure{font-size:2.6rem;font-size:clamp(2.1rem,5vw,4rem);line-height:1.2;font-variant-numeric:tabular-nums}
+h3{font-family:var(--head);font-weight:800;font-size:1.16rem;line-height:1.6;font-feature-settings:"palt";text-wrap:balance}
+.space h2{font-size:clamp(1.24rem,5.65vw,1.9rem)}
+#space h2:focus{outline:0}
+.space p{font-size:.93rem;line-height:1.75;margin-top:.55em}
+.space .big{font:800 1.02rem/1.7 var(--head)}
+.dims{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;margin-top:12px}
+.space .dimtext{margin:0;font-size:.82rem;line-height:1.55}
+.dimtext .lab,.dimtext b,.dimtext>span:last-child{display:block}
+/* the three axes in view, one tag each: across, up, into the depth */
+#vax{display:flex;flex-wrap:wrap;gap:6px;margin-block:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 11px 3px 4px;border:1px solid var(--line);border-radius:99px;font-size:.84rem;line-height:1.5}
+.chip i{display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ink);color:var(--sky);font-style:normal;font-size:.68rem;font-weight:700}
+.fine{font-size:.84rem;line-height:1.75;color:var(--ink2)}
+.space .fine{font-size:.8rem;line-height:1.65}
+.turn{position:absolute;right:max(var(--gut),env(safe-area-inset-right));top:72px;display:flex;align-items:center;gap:10px;font-size:.85rem;font-weight:700;white-space:nowrap}
+.in-space .turn{visibility:hidden}
+input[type=range]{-webkit-appearance:none;appearance:none;height:44px;background:transparent;cursor:grab;margin:0;width:100%}
+.turn input{width:130px}
+input[type=range]::-webkit-slider-runnable-track{height:18px;background:linear-gradient(var(--ink2),var(--ink2)) 0 50%/100% 2px no-repeat}
+input[type=range]::-moz-range-track{height:18px;background:linear-gradient(var(--ink2),var(--ink2)) 0 50%/100% 2px no-repeat}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-4px;border-radius:50%;background:var(--fill);border:4px solid var(--paper);box-shadow:0 0 0 2px var(--fill)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--fill);border:4px solid var(--paper);box-shadow:0 0 0 2px var(--fill)}
+/* a wide screen: the people run from bottom left to top right, the words take the two empty corners */
+@media (min-width:900px){
+  .stage:not(.tall) .space{inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25rem);grid-template-rows:auto auto 1fr auto auto auto;padding:104px max(var(--gut),calc((100vw - 70rem)/2)) 56px}
+  .stage:not(.tall) .space h2,.stage:not(.tall) .space .big{grid-column:1;width:min-content}
+  .stage:not(.tall) .space h2{font-size:clamp(1.5rem,2.5vw,2.4rem)}
+  .stage:not(.tall) .space .big{font-size:1.14rem}
+  .stage:not(.tall) .space h2 .nb,.stage:not(.tall) .space .big .nb{display:block;white-space:nowrap}
+  .stage:not(.tall) .space .txt{grid-column:2;grid-row:4;margin:0;font-size:1rem}
+  .stage:not(.tall) .space .dims{grid-column:2;grid-row:5;grid-template-columns:minmax(0,1fr);justify-items:start;gap:10px}
+  .stage:not(.tall) .space .dimtext{font-size:.92rem;background:var(--sky)}
+  .stage:not(.tall) .space .fine{grid-column:2;grid-row:6;justify-self:start;background:var(--sky)}
+}
+@media (min-width:900px) and (max-width:1179px){.stage:not(.tall) .space{grid-template-columns:minmax(0,1fr) minmax(0,21rem)}}
+/* an upright tablet */
+.tall .hero{bottom:auto;top:var(--herotop,290px);width:min(47.5rem,100% - 2*var(--gut))}
+.tall .what{position:absolute;left:0;right:0;top:calc(96px - var(--herotop,290px));white-space:nowrap}
+/* upright, the slider takes the place of the words at the bottom when the keyboard reaches it; otherwise the figure is turned by hand */
+.tall .turn{top:auto;bottom:calc(14px + env(safe-area-inset-bottom));right:50%;transform:translateX(50%)}
+.tall .turn:not(:focus-within){clip-path:inset(50%);pointer-events:none}
+.tall:has(.turn:focus-within) .cue{opacity:0;pointer-events:none}
+.tall .space,.stacked .space{width:min(720px,100% - 2*var(--gut));right:auto}
+@media (min-width:760px){.tall h1{font-size:clamp(1.95rem,5.2vw,3.2rem)}.tall .space h2{font-size:clamp(1.3rem,4vw,2.2rem)}}
+
+/* sections */
+.five,.arrive,.diff,.count,.grow,.any,.data,.install,.faq{padding:clamp(52px,6vw,88px) var(--gut)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px);align-items:start}
+.say>p,.measure{margin-top:.9em;max-width:40em;text-wrap:pretty}
+.say>.fine{margin-top:.9em}
+
+/* five voices */
+.lines{display:grid;gap:clamp(24px,2.8vw,38px);margin:clamp(24px,3vw,40px) 0 26px}
+.lines>div{display:grid;grid-template-columns:5.6em minmax(0,1fr);align-items:baseline;gap:12px}
+.lines dt{font-weight:700;font-size:1rem}
+.lines .voice{font-size:clamp(1.36rem,2.9vw,2.1rem);line-height:1.5;letter-spacing:0}
+.lines .voice[data-k=client]{color:var(--t-client)}.lines .voice[data-k=boss]{color:var(--t-boss)}.lines .voice[data-k=senior]{color:var(--t-senior)}.lines .voice[data-k=peer]{color:var(--t-peer)}
+.lines .voice[data-k=friend]{color:var(--t-friend);font-size:clamp(1.6rem,3.5vw,2.56rem)}
+/* three sayings for each person, their names in one column: what you usually send, what NijiLingo writes, what an ordinary AI writes */
+.lines dd{--lab:7.6rem}
+.lines dd p{padding-inline-start:var(--lab);text-indent:calc(-1*var(--lab))}
+.lines dd p *{text-indent:0}
+.lines dd b{display:inline-block;width:var(--lab);margin:0;font-size:.84rem;font-weight:700;color:var(--ink2)}
+.lines .now b{color:var(--ink)}
+.lines .past{line-height:1.7}
+.lines .past .voice{display:inline-grid;font-size:1.08rem;line-height:inherit}
+.lines .past .voice[data-k=friend]{font-size:1.3rem}
+.plain{margin-top:2px;color:var(--ink2);font-size:.92rem;line-height:1.65}
+.plain b{display:inline-block;margin-inline-end:.9em;font-size:.84rem}
+.five .fine+.fine{margin-top:.5em}
+
+/* arrive */
+.demo{margin-top:clamp(30px,4vw,52px);padding-top:clamp(22px,2.6vw,32px);border-top:2px solid var(--ink)}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.who button{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:6px 16px;border:2px solid var(--edge);border-radius:23px;background:transparent;font-weight:700;font-size:.95rem;transition:transform .13s var(--out),border-color .15s,background-color .15s}
+.who button::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--c)}
+.who button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.note{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px)}
+.n1,.note .recv,.markline,.draft{grid-column:1/-1}
+.n1{font-weight:700;line-height:1.65}
+.recv{margin-top:8px;color:var(--ink2);line-height:1.75}
+.recv b{margin-inline-end:.9em;color:var(--ink)}
+.markline{margin-top:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.draft{margin-top:4px;color:var(--tc,var(--ink));font-size:clamp(1.4rem,2.7vw,2.2rem);line-height:1.55;min-height:calc(1.55em*2);transition:opacity .14s,filter .14s}
+.draft.swap{opacity:0;filter:blur(3px)}
+.press{margin-top:20px}
+.choices{display:flex;flex-wrap:wrap;gap:9px;align-content:flex-start}
+.choice{min-height:46px;padding:8px 17px;border:2px solid var(--ink);border-radius:14px;background:transparent;font-weight:700;font-size:.95rem;line-height:1.4;transition:transform .13s var(--out),background-color .15s,color .15s,border-color .15s}
+.choice.send{background:var(--fill);border-color:var(--fill);color:var(--onfill)}
+.choice[aria-pressed=true]{color:var(--tc);border-color:var(--tc);box-shadow:inset 0 0 0 1px var(--tc)}
+@media (hover:hover) and (pointer:fine){.choice:not(.send):not([aria-pressed=true]):hover{background:var(--mist)}.who button:hover{border-color:var(--ink)}}
+.after{margin-top:14px;font-size:.92rem}
+.gauges{margin-top:16px}
+.meters{display:grid;gap:8px;margin-bottom:12px;overflow-x:clip}
+.meters>div{display:grid;grid-template-columns:7em minmax(0,1fr) 7.6em;align-items:center;gap:12px}
+.meters dt{font-size:.9rem;font-weight:600}
+.meters dd{font:800 1rem/1 var(--head);text-align:end;font-variant-numeric:tabular-nums}
+.meters dd s{text-decoration:none;font-weight:800;color:var(--ink2);font-size:.86em}
+.gauge{margin-inline:8px;position:relative;height:26px;border-bottom:2px solid var(--line)}
+.gauge::before,.row .rail::before,.stay .rail::before{content:"";position:absolute;inset:auto 0 0;height:9px;background:var(--line);-webkit-mask:var(--tick) 0 0/10% 100% repeat-x;mask:var(--tick) 0 0/10% 100% repeat-x}
+.gauge::after{content:"";position:absolute;right:0;bottom:0;width:1px;height:9px;background:var(--line)}
+.gauge i{position:absolute;left:0;bottom:0;width:100%;height:100%;transform:translateX(calc(var(--x,0)*100%));transition:transform .5s var(--spring)}
+.gauge i::before{content:"";position:absolute;left:-7px;bottom:3px;width:14px;height:20px;background:var(--c,var(--ink));clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%);transition:background-color .2s}
+.gauge u{position:absolute;left:0;bottom:0;width:100%;height:100%;transform:translateX(calc(var(--x,0)*100%))}
+.gauge u::before{content:"";position:absolute;left:-1px;bottom:0;width:2px;height:17px;background:var(--ink2);opacity:.6}
+.demo>.fine{margin-top:22px}
+
+/* one word against each person's own middle */
+.steps1{margin:34px -16px 26px;padding-inline:16px;overflow-x:clip}
+.ends{position:relative;display:flex;justify-content:space-between;margin-inline-start:calc(5.4em + 20px);margin-inline-end:calc(20.5em + 24px);font-size:.88rem;font-weight:700;color:var(--ink2)}
+.rows{position:relative;display:grid;gap:6px;padding-top:4px}
+.row{display:grid;grid-template-columns:5.4em minmax(0,1fr) 20.5em;column-gap:24px;align-items:center;min-height:68px}
+.row b{font-weight:700}
+.row .rail,.stay .rail{position:relative;height:40px;background:linear-gradient(var(--line),var(--line)) 0 50%/100% 2px no-repeat}
+.row .rail::before,.stay .rail::before{inset:13.5px 0 auto;height:13px;-webkit-mask-size:5% 100%;mask-size:5% 100%}
+.row .rail::after{content:"";position:absolute;left:calc(var(--x)*100%);width:calc(var(--step)*100%);top:14px;height:12px;border-radius:6px;background:var(--c);opacity:.45;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--spring)}
+.pressed .rail::after{transform:none}
+.pt{position:absolute;inset:0;transform:translateX(calc(var(--x)*100%));transition:transform .6s var(--spring)}
+.pt i{position:absolute;left:-13px;top:7px;width:26px;height:26px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--paper)}
+.pt em{position:absolute;left:0;bottom:calc(100% - 3px);transform:translateX(-50%);font:800 .84rem/1 var(--head);color:var(--tc);white-space:nowrap;opacity:0;transition:opacity .25s}
+.pressed .pt em{opacity:1}
+.was{position:absolute;inset:0;transform:translateX(calc(var(--x)*100%));opacity:0;transition:opacity .25s}
+.was i{position:absolute;left:-13px;top:7px;width:26px;height:26px;border-radius:50%;border:2px dashed var(--c)}
+.pressed .was{opacity:1}
+.row .voice{font-size:1.68rem;line-height:1.4;white-space:nowrap;color:var(--tc);transition:opacity .14s,filter .14s}
+.row .voice[data-k=friend]{font-size:1.95rem}
+.row .voice.swap{opacity:0;filter:blur(3px)}
+.pressrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+
+/* count */
+.count h2+.measure{margin-top:.5em}
+.ruler{margin-top:clamp(26px,3.4vw,44px)}
+.line{font-size:clamp(1.36rem,3.3vw,2.5rem);line-height:2;color:var(--t-senior)}
+.nb2{display:inline-block}
+.line mark{color:inherit;background:linear-gradient(currentColor,currentColor) 50% 100%/calc(100% - 8px) 3px no-repeat;padding-bottom:.16em}
+.line [data-m],.found li{transition:background-color .15s}
+.line span.hot{background-color:color-mix(in oklab,var(--v-senior) 22%,transparent)}
+.line mark.hot{background-color:color-mix(in oklab,var(--v-senior) 32%,transparent)}
+.found{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.found li{padding:6px 12px 6px 0;font-size:.95rem;line-height:1.5;cursor:default;border-radius:8px}
+.found b small{font-size:.5em;margin-inline-start:.12em}
+.found b{display:block;font:800 clamp(1.8rem,3.2vw,2.5rem)/1.15 var(--head);font-variant-numeric:tabular-nums;color:var(--t-senior)}
+.bars{display:grid;gap:10px;margin-top:clamp(28px,3.6vw,46px)}
+.bar{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;align-items:center}
+.bar b{font-weight:700;font-size:.95rem}
+.bar svg{display:block;width:100%;height:clamp(34px,4vw,48px);overflow:visible}
+.bars figcaption{margin-top:6px}
+
+/* grow */
+.growbox{margin-top:clamp(22px,3vw,38px)}
+.growbox .plain{margin-top:4px}
+.stages{display:grid;margin:16px 0 22px}
+.stages li{grid-area:1/1}
+.js .stages li{opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+.js .stages li.on{opacity:1;visibility:visible}
+.stages p{font-size:clamp(1.5rem,4vw,3.1rem);line-height:1.4}
+.stages li[data-s="1"] p{font-weight:700}
+.stages li[data-s="2"] p{font-family:"v-friend","Hiragino Maru Gothic ProN",var(--body);color:var(--t-friend);font-size:clamp(1.7rem,4.7vw,3.7rem)}
+html:not(.js) .stages li{grid-area:auto}
+.gl{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
+.gl output{font:800 2rem/1 var(--head);font-variant-numeric:tabular-nums}
+.growbox .fine{margin-top:4px}
+
+/* any */
+.move{margin-top:clamp(18px,2.4vw,30px)}
+.ais{display:flex;flex-wrap:wrap;gap:6px clamp(16px,3vw,40px)}
+.ais button{display:inline-flex;align-items:baseline;gap:10px;min-height:52px;padding:4px 2px;border:0;border-radius:6px;background:none;color:var(--ink2);font:800 1.35rem/1.3 var(--head);transition:transform .13s var(--out),color .15s}
+.ais button small{font:600 .84rem/1.4 var(--body)}
+.ais button[aria-pressed=true]{color:var(--ink);text-decoration:underline 4px;text-underline-offset:.35em}
+.ais button small{text-decoration:none}
+.stay{margin:26px 13px 0}
+.stay .rail i{position:absolute;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px var(--paper)}
+.stay .tags{position:relative;height:1.9em;font-size:.88rem;font-weight:700}
+.stay .tags span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.drive{display:flex;align-items:center;gap:14px;margin-top:14px;line-height:1.7}
+.drive .i{width:32px;height:32px;stroke-width:1.7}
+.drive b{margin-inline-end:1em}
+.drive span{color:var(--ink2)}
+.drive span b{color:var(--ink)}
+
+/* data */
+.scroll{overflow-x:auto;margin-top:26px}
+table{width:100%;min-width:660px;border-collapse:collapse;line-height:1.8}
+th,td{padding:15px 22px 15px 0;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{font:800 1.04rem/1.5 var(--head);border-bottom:2px solid var(--ink)}
+thead td{border-bottom:2px solid var(--ink)}
+thead small{display:block;font:400 .84rem/1.6 var(--body);color:var(--ink2)}
+tbody th{width:9.5em;font-weight:700;white-space:nowrap}
+.under{margin-top:22px;max-width:46em}
+
+/* install */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.tabs button{display:inline-flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:56px;padding:7px 18px;border:2px solid var(--edge);border-radius:14px;background:none;font-weight:700;line-height:1.35;text-align:start;transition:transform .13s var(--out),border-color .15s,background-color .15s}
+.tabs small{font-size:.8rem;font-weight:600;color:var(--ink2)}
+.tabs button[aria-selected=true]{background:var(--fill);border-color:var(--fill);color:var(--onfill)}
+.tabs button[aria-selected=true] small{color:inherit}
+.panel .need{margin-bottom:22px;max-width:44em}
+.steps{counter-reset:s;display:grid;gap:26px}
+.steps li{counter-increment:s;position:relative;padding-inline-start:50px;min-height:40px;max-width:52em}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:-.14em;font:800 2rem/1.1 var(--head);font-variant-numeric:tabular-nums}
+.steps p+p,.steps .msg{margin-top:8px}
+.panel h3{margin-bottom:18px}
+.msg{display:flex;align-items:flex-start;gap:14px;padding:14px 14px 14px 20px;border-radius:16px;background:var(--mist)}
+.msg p{flex:1;min-width:0;line-height:1.8;align-self:center}
+.msg.code p{font:.92rem/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:0;overflow-wrap:anywhere}
+.copy{display:inline-flex;align-items:center;gap:7px;min-height:44px;min-width:104px;justify-content:center;padding:6px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);font-weight:700;font-size:.9rem;transition:transform .13s var(--out)}
+.help{margin-top:30px}
+
+/* company: the one band that differs, so that companies find their part of the page */
+.company{padding:clamp(56px,6.4vw,96px) var(--gut);background:#202B34;color:#FFFFFF;--ink:#FFFFFF;--ink2:#C3CED6;--line:#4A5A67;--paper:#202B34;--mist:#2E3C47;--focus:#91C1FF;--fill:#FFFFFF;--onfill:#202B34}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .company{background:#DCE9F1;color:#202B34;--ink:#202B34;--ink2:#45525E;--line:#A9BCC9;--paper:#DCE9F1;--mist:#C9DBE6;--focus:#0169CD;--fill:#202B34;--onfill:#FFFFFF}}
+:root[data-theme="dark"] .company{background:#DCE9F1;color:#202B34;--ink:#202B34;--ink2:#45525E;--line:#A9BCC9;--paper:#DCE9F1;--mist:#C9DBE6;--focus:#0169CD;--fill:#202B34;--onfill:#FFFFFF}
+.company .pair{margin-top:26px}
+.company .say>p:first-child{margin-top:0}
+.blend{display:block;width:100%;max-width:520px;margin:26px 0 4px;overflow:visible}
+.blend line{stroke:currentColor;stroke-width:2}
+.blend .ticks path{stroke:currentColor;stroke-width:1.5}
+.blend .a,.blend .b{fill:var(--paper);stroke:currentColor;stroke-width:3}
+.blend .c{fill:currentColor}
+.blend text{fill:currentColor;font:600 15px var(--body);text-anchor:middle}
+.blend .t{font:800 20px var(--head)}
+.gain{display:grid;gap:10px;margin-top:12px}
+.gain li{position:relative;padding-inline-start:22px;line-height:1.8}
+.gain li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:8px;border-radius:50%;background:currentColor}
+.pathead{margin:clamp(20px,2.6vw,34px) 0 clamp(30px,4vw,56px)}
+.gain+p{margin-top:24px}
+.patno{font:800 clamp(2.1rem,7.4vw,6.4rem)/1.15 var(--head);font-feature-settings:"palt";letter-spacing:-.01em}
+.pattitle{margin-top:.3em}
+.patfacts{display:flex;flex-wrap:wrap;gap:4px 28px;margin:14px 0 18px}
+.patfacts div{display:flex;gap:.8em}
+.patfacts dt{color:var(--ink2)}
+.patfacts dd{font-weight:700}
+.pat .msg{margin-top:14px}
+.pat .msg p{font-weight:700;font-size:1.08rem}
+.ask{margin-top:14px}
+
+/* faq */
+.qa{columns:2;column-gap:clamp(32px,5vw,72px);margin-top:24px}
+.qa details{break-inside:avoid;margin-bottom:20px}
+.qa summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;cursor:pointer;font-weight:700;font-size:1.03rem;line-height:1.6;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .i{transition:transform .2s var(--out)}
+.qa details[open] summary .i{transform:rotate(45deg)}
+.qa details p{max-width:40em;line-height:1.85}
+.qa details p+p{margin-top:.6em}
+.qa details:target{box-shadow:-14px 0 0 var(--paper),-18px 0 0 var(--ink)}
+
+/* the page ends as it began */
+.foot{padding:0 var(--gut) calc(56px + env(safe-area-inset-bottom));text-align:center;overflow:clip}
+.foot .end{display:block;width:min(1180px,100%);height:auto;margin:0 auto;overflow:visible}
+.foot .wrap{position:relative;margin-top:clamp(-150px,-11vw,-40px)}
+.made{font:800 1.15rem/1.6 var(--head)}
+.foot ul{display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px;margin-top:8px}
+.foot li a{display:inline-flex;align-items:center;min-height:44px}
+.copyright{margin-top:6px;font-size:.86rem;color:var(--ink2)}
+
+/* narrow */
+@media (max-width:899px){
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .note{grid-template-columns:minmax(0,1fr)}
+  .note .gauges{order:1;margin-top:10px}
+  .note .press{order:2;margin-top:12px}
+  .qa{columns:1}
+  .stage{height:215svh}
+}
+@media (max-width:759px){
+  .hero{bottom:auto;top:var(--herotop,290px);width:calc(100% - 2*var(--gut))}
+  .what,.tall .what{position:absolute;left:0;right:0;left:-12px;right:-12px;top:calc(76px - var(--herotop,290px));font-size:min(3.15vw,.95rem);white-space:nowrap;letter-spacing:0}
+  h1{font-size:clamp(1.4rem,6.7vw,2.1rem);line-height:1.46;margin:0 0 .2em}
+  .sub{font-size:min(1.18rem,4.05vw);white-space:nowrap}
+  .lead{font-size:min(.9rem,3.72vw);font-weight:400;line-height:1.65;letter-spacing:0}
+  .fact{margin-top:8px;font-size:min(.84rem,3.45vw);line-height:1.5}
+  .acts{margin-top:14px}
+  .acts .btn{flex:1 1 140px;padding-inline:8px;min-height:52px;font-size:min(1.03rem,3.75vw);gap:6px;white-space:nowrap}
+  .turn,.tall .turn{display:none}
+  .cue a{flex-direction:column;gap:5px;padding:0 10px;font-size:min(.86rem,3.6vw);line-height:1.55}
+  .cue .nb{display:block}
+  .ready:not(.in-space):not(.turned):not(.nocue) .cue{opacity:1;visibility:visible} /* the arrow stays until the next words are there */
+  .cue .tell{opacity:calc(1 - var(--p,0)*5.5)}
+  .dims{grid-template-columns:minmax(0,1fr);gap:8px}
+  .space::before{content:"";position:absolute;z-index:-1;inset:-26px calc(-1*var(--gut)) -60px;background:linear-gradient(180deg,transparent,var(--sky) 26px)}
+  .meters>div{grid-template-columns:6.4em minmax(0,1fr) 6.6em;gap:6px}
+  .steps li{padding-inline-start:42px}
+  .msg{flex-direction:column}
+  .copy{align-self:stretch}
+  .ends{margin-inline:0}
+  .rows{gap:18px}
+  .row{grid-template-columns:auto minmax(0,1fr);min-height:0;column-gap:16px}
+  .row .rail{grid-column:1/-1;grid-row:2}
+  .row .voice,.row .voice[data-k=friend]{font-size:1.3rem}
+  .pt em{bottom:auto;top:calc(100% - 6px)}
+  .lines>div{grid-template-columns:minmax(0,1fr);gap:0}
+  .lines dt{margin-bottom:4px}
+  .lines .voice{font-size:min(1.36rem,5.6vw)}
+  .lines dd p{padding-inline-start:0;text-indent:0}
+  .lines dd p+p{margin-top:8px}
+  .lines dd b{display:block;width:auto}
+  .lines .past .voice{display:grid;font-size:1rem}
+  .lines .past .voice[data-k=friend]{font-size:1.18rem}
+  .found{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .bar{grid-template-columns:minmax(0,1fr);gap:2px}
+  .tabs button{flex:1 1 44%}
+  .stay .tags{font-size:.78rem}
+  .demo{padding-top:14px}
+  .who{flex-wrap:nowrap;gap:5px;margin-bottom:12px}
+  .who button{flex:1 1 0;min-width:0;justify-content:center;gap:5px;padding:4px 0;min-height:44px;font-size:.82rem}
+  .who button::before{width:8px;height:8px}
+  .n1{font-size:.86rem;text-wrap:balance}
+  .note .recv{margin-top:4px;font-size:.92rem;line-height:1.6}
+  .markline{margin-top:10px;font-size:.92rem}
+  .draft{font-size:1.28rem;line-height:1.5;min-height:calc(1.5em*2)}
+  .note .gauges{margin-top:6px}
+  .meters{gap:3px;margin-bottom:4px}
+  .gauge{height:23px}
+  .choices{gap:7px}
+  .choice{padding:7px 12px;min-height:44px;font-size:.9rem}
+  .foot .end{width:190%;margin-inline:-45%}
+  .foot .wrap{margin-top:-104px}
+  table{min-width:0}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table,tbody,tr,th,td{display:block}
+  tbody tr{padding-block:18px;border-bottom:1px solid var(--line)}
+  tbody tr:first-child{border-top:2px solid var(--ink)}
+  tbody th{width:auto;padding:0 0 6px;border:0}
+  tbody td{padding:4px 0;border:0}
+  tbody td:not([colspan])::before{font-weight:700;display:block;font-size:.84rem;color:var(--ink2)}
+  tbody td:not([colspan]):nth-child(2)::before{content:"Cloud edition (MUSE, dots, Duet)"}
+  tbody td:not([colspan]):nth-child(3)::before{content:"Mac edition (desktop apps)"}
+}
+@media (max-width:759px) and (max-height:780px){.lead{line-height:1.56}.acts{margin-top:9px}.fact{margin-top:5px;line-height:1.45}}
+@media (max-width:374px){.lead{font-size:3.55vw}.sub{font-size:3.85vw}.space .btns .btn{padding-inline:10px;font-size:.86rem;gap:5px}}
+@media (max-width:359px){.found{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:759px){.space .txt{display:none}}
+@media (max-width:899px) and (max-height:799px){.space .txt{display:none}.space{bottom:calc(14px + env(safe-area-inset-bottom))}.space h2{font-size:clamp(1.1rem,5vw,1.5rem)}}
+@media (max-width:759px) and (max-height:599px){.lead.why,.fact,.space .dimtext{display:none}}
+@media (min-width:760px) and (max-height:700px){.lead{font-size:.95rem;line-height:1.7}.acts{margin-top:10px}.hero .btn{min-height:48px}.fact{margin-top:6px}}
+
+/* less motion, or a window too short to pin the figure (zoomed in, a phone on its side): the same picture, then the text below it */
+.stage.flat{height:auto}
+.flat .pin{position:relative;height:auto;padding-top:max(100svh,560px)}
+.flat.tall .pin{padding-top:max(100svh,560px,var(--end,0px))}
+.flat #stage{height:max(100svh,560px)}
+.flat:not(.tall) .hero{bottom:calc(100% - max(100svh,560px) + 18px)}
+.flat.tall .turn{bottom:calc(100% - max(100svh,560px) + 14px)}
+.stage.flat .space{position:static;display:block;visibility:visible;opacity:1;width:min(720px,100% - 2*var(--gut));margin:0 auto;padding:28px 0 56px}
+.stage.flat .space h2,.stage.flat .space .big{width:auto}
+.flat .space .txt{display:block}
+.flat .space::before,.flat .dims,.flat .cue,.flat .space .can{display:none}
+@media (max-height:559px){.turn,.tall .turn{display:none}}
+/* no motion, no script */
+html:not(.js) .stage,.stage-off .stage{height:auto}
+html:not(.js) .pin,.stage-off .pin{position:relative;height:auto;min-height:100svh}
+html:not(.js) .stage .space,.stage-off .stage .space{position:static;display:block;visibility:visible;opacity:1;width:min(640px,100% - 2*var(--gut));margin:0 auto;padding:calc(100svh + 40px) 0 80px}
+html:not(.js) .hero{bottom:calc(100% - 100svh + 24px)}
+html:not(.js) #space{scroll-margin-top:-100svh}
+html:not(.js) .top{position:absolute}
+html:not(.js) .bow{bottom:calc(100% - 100svh + 84px)}
+html:not(.js) :is(.tabs,.who,.press,.gauges,#rails,#press,.copy,.gl,#gr,#ais){display:none}
+html:not(.js) .panel{display:block;margin-bottom:44px}
+html:not(.js) .panel::before{display:block;margin-bottom:16px;font:800 1.3rem/1.5 var(--head)}
+html:not(.js) #p-muse::before{content:"MUSE"}
+html:not(.js) #p-dots::before{content:"ChatGPT dots"}
+html:not(.js) #p-duet::before{content:"Claude Duet (Pro, Team and others)"}
+html:not(.js) #p-mac::before{content:"Mac apps"}
+@media (max-width:759px){html:not(.js) .hero{bottom:auto}html:not(.js) .bow{width:178%;height:auto;top:190px;bottom:auto}}
+html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.turn,.dims,.cue,.space .can){display:none}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
+}
+@media print{.skip{display:none}.what,.tall .what{position:static}.company,.btn,.choice.send,.who button,.tabs button,.bars{-webkit-print-color-adjust:exact;print-color-adjust:exact}.stage{height:auto}.pin{position:static;height:auto}#stage,.turn,.top,.cue,.dims,.space .can{display:none}.space,.hero{position:static;transform:none;opacity:1;visibility:visible!important}}
+</style>
+<style>
+/* English page only */
+.data tbody td:not([colspan])::before{content:none}
+.top nav .lang{font-weight:600;opacity:.82}
+@media (max-width:759px){.top nav .lang{display:none}}
+.foot ul a[lang]{font-weight:700}
+.hero .lead,.hero .fact{max-width:44rem;margin-inline:auto;text-wrap:balance}
+.row b,.meters dt{white-space:nowrap}
+@media (min-width:900px){.row{grid-template-columns:6.4em minmax(0,1fr) 20.5em}.meters>div{grid-template-columns:9.4em minmax(0,1fr) 7.6em}}
+@media (max-width:759px){.who{flex-wrap:wrap}.who button{flex:0 1 auto;padding:4px 13px;white-space:nowrap}.meters>div{grid-template-columns:9em minmax(0,1fr) 5.2em}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"NijiLingo","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"A plugin that drafts your email replies for you. It counts how you write to each person on 191 items and drafts in your usual way of writing to that person.","url":"https://kohei25-gif.github.io/nijilingo-reply/en/","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#five">Skip to content</a>
+<header class="top" id="head">
+  <a class="logo" href="#top" aria-label="NijiLingo, top of the page" translate="no"><svg viewBox="0 0 40 32" aria-hidden="true"><use href="#mark"/></svg><span>NijiLingo</span></a>
+  <nav aria-label="On this page">
+    <a href="#arrive">In use</a><a href="#count">How it works</a><a class="ph" href="#data">Privacy</a><a class="ph" href="#company">Patent</a><a class="lang" href="../" lang="ja" hreflang="ja">日本語</a>
+    <a class="go" href="#install">Install<span class="wide">&nbsp;(free)</span></a>
+  </nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 32"><g fill="none" stroke-width="3.4" stroke-linecap="round"><path stroke="var(--v-friend)" d="M2.6 24a17.4 17.4 0 0 1 34.8 0"/><path stroke="var(--v-senior)" d="M8.6 24a11.4 11.4 0 0 1 22.8 0"/><path stroke="var(--v-boss)" d="M14.6 24a5.4 5.4 0 0 1 10.8 0"/></g><path fill="var(--v-friend)" d="M.9 24h3.4v2.1c0 2.5-1.5 4.5-3.9 5.3.3-1.1.5-2.2.5-3.4z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M7 9.667a2.667 2.667 0 0 1 2.667-2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1-2.667 2.667h-8.666a2.667 2.667 0 0 1-2.667-2.667z"/><path d="M4.012 16.737a2.005 2.005 0 0 1-1.012-1.737v-10c0-1.1.9-2 2-2h10c.75 0 1.158.385 1.5 1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10-10"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M7 11l5 5l5-5"/><path d="M12 4v12"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M12 5l0 14"/><path d="M18 13l-6 6"/><path d="M6 13l6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2"/></symbol>
+</svg>
+
+<main>
+<section class="stage" id="top" aria-labelledby="h1">
+  <div class="pin">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <svg class="bow" viewBox="0 0 1280 480" width="1280" height="480" aria-hidden="true"><path id="bow0" fill="none" d="M188 470A452 452 0 0 1 1092 470"/><text font-size="30" font-weight="400" style="font-family:v-client,sans-serif" fill="var(--v-client)"><textPath href="#bow0">Thank you for letting me know. Thursday afternoon works well on our side. Please find the documents attached. Understood, thank you. Please tell me what time suits you. Thank you f</textPath></text><path id="bow1" fill="none" d="M147 470A493 493 0 0 1 1133 470"/><text font-size="30" font-weight="700" style="font-family:v-boss,sans-serif" fill="var(--v-boss)"><textPath href="#bow1">Understood. Thursday afternoon is fine with me. I will send the documents today. Thank you for the update. Please let me know the time once it is set. Understood. Thursday afternoon is fine with m</textPath></text><path id="bow2" fill="none" d="M106 470A534 534 0 0 1 1174 470"/><text font-size="30" font-weight="700" style="font-family:v-senior,sans-serif" fill="var(--v-senior)"><textPath href="#bow2">Sure thing! Thursday works for me. What time were you thinking? Thanks so much! I’ll check right away. That helps a lot! Sure thing! Thursday works for me. What time were you thinking? Thanks so much! I’ll check </textPath></text><path id="bow3" fill="none" d="M65 470A575 575 0 0 1 1215 470"/><text font-size="30" font-weight="700" style="font-family:v-peer,sans-serif" fill="var(--v-peer)"><textPath href="#bow3">Sounds good! Thursday’s fine. What time? Just sent it over! Thanks, you saved me Let’s go with that Sounds good! Thursday’s fine. What time? Just sent it over! Thanks, you saved me Let’s go with that Sounds good! Thursday’s fine</textPath></text><path id="bow4" fill="none" d="M24 470A616 616 0 0 1 1256 470"/><text font-size="30" font-weight="400" style="font-family:v-friend,sans-serif" fill="var(--v-friend)"><textPath href="#bow4">yep! thursday works :) what time? no way haha so true call you later nice one you’re the best! yep! thursday works :) what time? no way haha so true call you later nice one you’re the best! yep! thursday works :) what time? no way haha so true </textPath></text></svg>
+    <p class="sr">A figure: replies you have sent, in five colored bands for a client, your boss, a colleague, a teammate and a friend, lined up as a rainbow. Turned, they come apart into one cloud per person. The words are examples.</p>
+    <div class="hero">
+      <p class="what">A free AI plugin that drafts your email replies</p>
+      <h1 id="h1"><span class="nb">To your boss,</span> <span class="nb"><span class="q boss">“Understood.”</span></span><br><span class="nb">To a friend,</span> <span class="nb"><span class="q friend">“yep!”</span></span></h1>
+      <p class="sub">Replies that sound like you wrote them.</p>
+      <p class="lead">It follows how you write to each person, so there is less to fix before you send.</p>
+      <p class="lead why">A patented method turns your writing habits into numbers for your AI.</p>
+      <p class="acts"><a class="btn" id="dive" href="#space"><span class="inn">See how it works</span><span class="onn">Keep reading</span><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></a><a class="btn ghost" href="#install">Install for free</a></p>
+      <p class="fact">For Gmail, with <span class="nb">MUSE (Meta’s AI),</span> <span class="nb">ChatGPT dots</span> or <span class="nb">Claude Duet.</span> <span class="nb">Free to use.</span> <span class="nb">No sign-up.</span></p>
+    </div>
+    <p class="cue" id="cue"><a href="#space"><span class="tell"><span class="nb can"><span class="byhand">Drag</span><span class="byfinger">Swipe</span> the rainbow to turn it.</span> <span class="nb">Scroll down and it becomes</span> <span class="nb">a map of the people you write to.</span></span><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></a></p>
+    <label class="turn"><span>Turn</span><input type="range" id="turn" min="-100" max="100" value="0" step="1" aria-label="Turn the figure. In the middle it is a rainbow; to either side it comes apart into one cloud per person."></label>
+    <div class="space" id="space">
+      <h2><span class="nb">The small differences</span> <span class="nb">between people,</span> <span class="nb">carried straight</span> <span class="nb">into the text.</span></h2>
+      <p class="big"><span class="nb">That is what NijiLingo is good at,</span> <span class="nb">and why it uses a patented method.</span></p>
+      <p class="txt">It measures the emails you have sent, person by person, on 191 items (269 for Japanese). Give each item its own axis, and your replies to one person gather into one cloud in a space of 191 dimensions. The center of that cloud is <span class="nb">your usual way</span> of writing to them.</p>
+      <div class="dims"><p class="btns"><button type="button" class="btn small" id="nextdim">Show three other items</button><a class="btn small ghost" id="more" href="#five">Keep reading<svg class="i" aria-hidden="true"><use href="#i-next"/></svg></a></p>
+        <p class="dimtext" aria-live="polite"><span class="lab">Three of the 191 items, shown now</span><b id="vax"><span class="chip"><i>x</i>Formal wording</span><span class="chip"><i>y</i>Full forms (I am, do not)</span><span class="chip"><i>z</i>Casual wording</span></b><span id="vcap">Each cloud of one color is one person you write to. Its center is your usual way of writing to them.</span></p></div>
+      <p class="fine"><span class="nb can">You can <span class="byhand">drag</span><span class="byfinger">swipe</span> this figure too.</span> <span class="nb">Each dot is one reply you have sent.</span> <span class="nb">The words are examples;</span> <span class="nb">the positions are illustrative.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="five" id="five" aria-labelledby="h-five">
+  <div class="wrap">
+    <h2 id="h-five">Any AI can write formal or casual. <span class="nb">That is still not</span> <span class="nb">how you write.</span></h2>
+    <p class="measure">Here is one reply, “Thursday works”, to five different people.<br>“You, usually” shows replies you have sent that person before.</p>
+    <dl class="lines">
+      <div><dt>Client</dt><dd><p class="past"><b>You, usually</b><span class="voice" data-k="client"><span class="q">“Thank you for letting me know. Please find the documents attached.”</span><span class="q">“Thank you for letting me know. Friday morning works well on our side.”</span></span></p><p class="plain"><b>A plain AI</b>Thursday works for me. What time suits you that afternoon? I can do any time from 1:00 to 5:00 pm.</p><p class="now"><b>NijiLingo</b><span class="voice" data-k="client">Thank you for letting me know. Thursday afternoon works well on our side.</span></p></dd></div>
+      <div><dt>Boss</dt><dd><p class="past"><b>You, usually</b><span class="voice" data-k="boss"><span class="q">“Understood. I will send the documents today.”</span><span class="q">“Understood. Tomorrow morning is fine with me.”</span></span></p><p class="plain"><b>A plain AI</b>Thursday works for me. Afternoon is good. Please let me know what time suits you and I'll be there.</p><p class="now"><b>NijiLingo</b><span class="voice" data-k="boss">Understood. Thursday afternoon is fine with me.</span></p></dd></div>
+      <div><dt>Colleague</dt><dd><p class="past"><b>You, usually</b><span class="voice" data-k="senior"><span class="q">“Sure thing! I’ll check right away.”</span><span class="q">“Sure thing! Tomorrow works for me.”</span></span></p><p class="plain"><b>A plain AI</b>Thursday works for me. Let's move next week's meeting to Thursday.</p><p class="now"><b>NijiLingo</b><span class="voice" data-k="senior">Sure thing! Thursday works for me.</span></p></dd></div>
+      <div><dt>Teammate</dt><dd><p class="past"><b>You, usually</b><span class="voice" data-k="peer"><span class="q">“Sounds good! Just sent it over!”</span><span class="q">“Sounds good! Friday’s fine.”</span></span></p><p class="plain"><b>A plain AI</b>Thursday works for me. See you then.</p><p class="now"><b>NijiLingo</b><span class="voice" data-k="peer">Sounds good! Thursday’s fine.</span></p></dd></div>
+      <div><dt>Friend</dt><dd><p class="past"><b>You, usually</b><span class="voice" data-k="friend"><span class="q">“yep! call you later”</span><span class="q">“yep! saturday works :)”</span></span></p><p class="plain"><b>A plain AI</b>Thursday works for me. See you then!</p><p class="now"><b>NijiLingo</b><span class="voice" data-k="friend">yep! thursday works :)</span></p></dd></div>
+    </dl>
+    <p class="fine">The “You, usually” and NijiLingo lines are illustrations (in real use they come from the emails you have sent that person). The “A plain AI” lines are actual outputs: an AI was given the message received and the instruction “I want to reply that Thursday is fine”, once for each person (checked December 2026).</p>
+    <p class="fine">In a survey in Japan, the most common reason people gave for noticing that an email was written by AI was “wording that does not fit the sender’s character or position”, at 48.28% (Japan Business Mail Association, Business Email Survey 2026; answers of the 580 people, out of 1,293, who had noticed such an email).</p>
+  </div>
+</section>
+
+<section class="arrive" id="arrive" aria-labelledby="h-arrive">
+  <div class="wrap">
+    <div class="pair">
+      <div class="say">
+        <h2 id="h-arrive">Your draft is ready <span class="nb">before you ask.</span></h2>
+        <p>When an email that needs a reply arrives, your AI drafts one and lets you know (you choose how often it checks for new mail: every 15 minutes, 30 minutes, an hour and so on).</p>
+        <p>All you do is choose. Nothing is sent on its own. You decide every time whether to send.</p>
+        <p class="fine">Automatic notices work on MUSE and ChatGPT dots. On any of the AIs you can also ask “Reply to the latest email from Dana” whenever you like.</p>
+      </div>
+      <div class="say">
+        <h3>Press a button such as “More polite”, and NijiLingo works out how far to go before the AI writes.</h3>
+        <p>Ask a plain AI to “make it more polite” and how much more is left to the AI. NijiLingo works out, from your past emails to that person, the numbers for exactly one step more polite, and passes them to the AI as numbers. What you are saying and your relationship stay as they are. Only the wording moves.</p>
+      </div>
+    </div>
+    <div class="demo" id="demo">
+      <div class="who" role="group" aria-label="Choose whose email to try" id="who"></div>
+      <div class="note">
+        <p class="n1" id="n1">New mail from your boss. Your draft is ready.</p>
+        <p class="recv" id="recv">Can we move next week’s meeting to Thursday afternoon?</p>
+        <p class="markline" id="mk">🌈 NijiLingo draft <span id="no">172956</span></p>
+        <blockquote class="draft voice" id="draft" data-k="boss" aria-live="polite">Understood. Thursday afternoon is fine with me. Please let me know the time once it is set.</blockquote>
+        <div class="press">
+          <div class="choices" id="choices" role="group" aria-label="Choose a change to this draft"></div>
+          <p class="after" id="after" hidden></p>
+        </div>
+        <div class="gauges"><dl class="meters" id="meters"></dl></div>
+      </div>
+      <p class="fine">This is a sample to try. The numbers are the current draft measured with NijiLingo’s own ruler, and the thin line marks your usual writing to that person. The 🌈 line and its number mark a draft that went through NijiLingo. In real use, when an email asks for a yes or a no, choices to decline or to ask a question back appear after “Send as is” (left out of this sample). How many choices are shown depends on the AI (Claude Duet shows up to four).</p>
+    </div>
+  </div>
+</section>
+
+<section class="diff" id="diff" aria-labelledby="h-diff">
+  <div class="wrap">
+    <h2 id="h-diff">“More polite.” <span class="nb">Polite to whom?</span></h2>
+    <p class="measure">Polite to your boss and polite to a friend are two different things. NijiLingo starts from your usual way of writing to that person and moves one step from there.</p>
+    <div class="steps1" id="rails">
+      <p class="ends" aria-hidden="true"><span>casual ←</span><span>→ polite</span></p>
+      <div class="rows" id="rows"></div>
+    </div>
+    <p class="pressrow"><button type="button" class="btn" id="press">Press “More polite”</button><span class="fine">Positions and wording are illustrations. In real use they come from the emails you have sent that person.</span></p>
+  </div>
+</section>
+
+<section class="count" id="count" aria-labelledby="h-count">
+  <div class="wrap">
+    <h2 id="h-count" class="figure"><span class="nb">191 items</span> <span class="nb">on the ruler</span></h2>
+    <p class="measure">NijiLingo turns the way you write to each person into numbers on 191 items for English (269 for Japanese): contractions or full forms, how you open and sign off, “please”, “thank you” or “thanks”, the number of “!”, sentences that start in lowercase. It counts with fixed rules, not with an AI’s impression, so the same text gives the same numbers every time.</p>
+    <div class="ruler" id="ruler">
+      <p class="line voice" data-k="senior"><span class="nb2"><span data-m="4">Hi Sam</span><mark data-m="1">!</mark></span> <span class="nb2"><span data-m="5">Thanks</span> for the slides<mark data-m="3">.</mark></span> <span class="nb2"><mark data-m="0">It’s</mark> all clear<mark data-m="2">, and</mark></span> <span class="nb2"><mark data-m="0">I’ll</mark> bring the notes on Thursday<mark data-m="3">.</mark></span> <span class="nb2">Talk soon<mark data-m="1">!</mark></span></p>
+      <ul class="found" id="found"><li data-m="0">Contractions<b>2</b></li><li data-m="1">“!”<b>2</b></li><li data-m="2">Comma before “and”<b>1</b></li><li data-m="3">Period endings (of 4)<b>2</b></li><li data-m="4">Greeting<b>1</b></li><li data-m="5">Thanks<b>1</b></li></ul>
+    </div>
+    <figure class="bars" aria-label="Five sample replies measured on 191 items. The items that stand out differ from person to person."><svg width="0" height="0" style="position:absolute" aria-hidden="true"><pattern id="t269" width="4" height="44" patternUnits="userSpaceOnUse"><rect x=".8" y="41.5" width="2.4" height="2.5" fill="var(--line)"/></pattern></svg><div class="bar"><b>Client</b><svg viewBox="0 0 764 44" preserveAspectRatio="none" aria-hidden="true"><rect width="764" height="44" fill="url(#t269)"/><path d="M2 44V0M6 44V0M10 44V0M14 44V0M18 44V0M22 44V0M58 44V0M62 44V0M66 44V0M78 44V7M82 44V0M86 44V0M174 44V0M182 44V0M294 44V0M414 44V0M426 44V20M630 44V33M690 44V0M730 44V7M734 44V11M738 44V4M742 44V4M746 44V5M750 44V38" stroke="var(--v-client)" stroke-width="2.6"/></svg></div><div class="bar"><b>Boss</b><svg viewBox="0 0 764 44" preserveAspectRatio="none" aria-hidden="true"><rect width="764" height="44" fill="url(#t269)"/><path d="M2 44V7M6 44V7M10 44V0M14 44V7M18 44V0M22 44V7M30 44V0M58 44V0M62 44V0M66 44V0M78 44V0M122 44V0M146 44V0M294 44V0M330 44V0M430 44V0M490 44V0M590 44V0M730 44V8M734 44V5M738 44V5M742 44V5M746 44V6M750 44V0" stroke="var(--v-boss)" stroke-width="2.6"/></svg></div><div class="bar"><b>Colleague</b><svg viewBox="0 0 764 44" preserveAspectRatio="none" aria-hidden="true"><rect width="764" height="44" fill="url(#t269)"/><path d="M2 44V18M6 44V20M10 44V0M14 44V20M18 44V0M22 44V18M78 44V10M86 44V4M258 44V0M262 44V15M266 44V0M270 44V0M294 44V29M426 44V0M502 44V0M630 44V24M730 44V5M734 44V4M738 44V0M742 44V0M746 44V0M750 44V29" stroke="var(--v-senior)" stroke-width="2.6"/></svg></div><div class="bar"><b>Teammate</b><svg viewBox="0 0 764 44" preserveAspectRatio="none" aria-hidden="true"><rect width="764" height="44" fill="url(#t269)"/><path d="M2 44V27M6 44V31M10 44V0M14 44V31M18 44V0M22 44V27M142 44V0M202 44V0M258 44V0M262 44V15M266 44V0M270 44V0M294 44V29M630 44V7M730 44V0M734 44V7M738 44V0M742 44V0M746 44V0M758 44V0" stroke="var(--v-peer)" stroke-width="2.6"/></svg></div><div class="bar"><b>Friend</b><svg viewBox="0 0 764 44" preserveAspectRatio="none" aria-hidden="true"><rect width="764" height="44" fill="url(#t269)"/><path d="M2 44V31M6 44V33M10 44V15M14 44V27M18 44V0M22 44V31M46 44V0M110 44V0M258 44V0M262 44V0M266 44V0M270 44V0M290 44V0M630 44V0M730 44V3M734 44V0M738 44V0M742 44V0M746 44V0M750 44V26" stroke="var(--v-friend)" stroke-width="2.6"/></svg></div><figcaption class="fine">The five sample replies, measured on the same 191 items the product uses. The height of a line is the value of that item (scaled so that the largest of the five reaches the top).</figcaption></figure>
+  </div>
+</section>
+
+<section class="grow" id="grow" aria-labelledby="h-grow">
+  <div class="wrap">
+    <h2 id="h-grow">The more you use it, <span class="nb">the closer it gets to you.</span></h2>
+    <p class="measure">The replies you send, and the changes you make to a draft, are kept as examples for the next reply. From the first day it also uses the emails you have already sent. The first few replies bring it close, and the more you write, the sharper your usual way of writing to each person becomes.</p>
+    <div class="growbox">
+      <p class="recv"><b>From a friend</b>Can we move dinner next week to Thursday?</p>
+      <p class="plain"><b>A plain AI</b>Thursday works for me. See you then!</p>
+      <ol class="stages" id="stages" aria-live="polite">
+        <li data-s="1" class="on"><p>Yep! Thursday works. <span class="nb">What time?</span></p></li>
+        <li data-s="2"><p>yep! thursday works :) <span class="nb">what time?</span></p></li>
+      </ol>
+      <div class="gl"><label for="gr">Examples for this friend:</label><output id="gn" for="gr" aria-live="off">5 emails</output></div>
+      <input type="range" id="gr" min="5" max="300" value="5" step="1" aria-valuetext="5 emails">
+      <p class="fine">The “A plain AI” line is an actual output (checked December 2026). The NijiLingo replies, and the number of emails at which they change, are illustrations. For someone you have never written to, it starts from the way you usually write.</p>
+    </div>
+  </div>
+</section>
+
+<section class="any" id="any" aria-labelledby="h-any">
+  <div class="wrap">
+    <h2 id="h-any">Switch AIs, <span class="nb">and your writing comes with you.</span></h2>
+    <p class="measure">Your writing data is kept in your own Google Drive, in a folder named “NijiLingo”. When you start using another AI, send it “Start NijiLingo” and it uses the same data, with nothing to learn again. Replies sent from MUSE and replies sent from ChatGPT dots add to the same data, so your replies stay yours whichever AI writes them.</p>
+    <figure class="move" aria-label="A figure: whichever of MUSE, ChatGPT and Claude you switch to, the usual position for each person stays where it is.">
+      <ul class="ais" id="ais"><li><button type="button" aria-pressed="true">MUSE</button></li><li><button type="button" aria-pressed="false">ChatGPT<small>dots</small></button></li><li><button type="button" aria-pressed="false">Claude<small>Duet</small></button></li></ul>
+      <div class="stay" id="stay" aria-hidden="true"></div>
+      <figcaption class="drive"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><span><b>The “NijiLingo” folder in your Google Drive</b> (holds your sent emails and the numbers for how you write)</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="data" id="data" aria-labelledby="h-data">
+  <div class="wrap">
+    <h2 id="h-data">What your emails say <span class="nb">never reaches us.</span></h2>
+    <p class="measure">Sent email holds things that matter: your clients, your work. That is why NijiLingo runs no server of its own. The AI you already use is the one that reads your email and writes the reply.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="How your data is handled">
+    <table>
+      <thead><tr><td></td><th scope="col">NijiLingo <span class="nb">(on MUSE, dots and Claude Duet)</span><small>Runs in your AI’s own cloud workspace</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">What reaches us</th><td>Once a week your AI sends usage statistics, numbers only, so that we can improve the product (<a href="#faq-num">what is sent</a>). The text of an email, a name or an email address is never sent.</td></tr>
+        <tr><th scope="row">Where your data is kept</th><td>In the “NijiLingo” folder in your Google Drive (it is not shared and no link is created). Your AI’s workspace keeps a copy, along with drafts and settings.</td></tr>
+        <tr><th scope="row">What is kept</th><td>Emails you have sent (and, for a reply, the email you were answering), the numbers for how you write, the names and addresses of the people you write to, replies you confirmed and the emails they answered, drafts and settings, and a record of your consent.</td></tr>
+        <tr><th scope="row">When your AI reads email</th><td>At setup it reads emails you have sent. After that it reads new mail at the interval you chose, and each night the emails you sent that day.</td></tr>
+        <tr><th scope="row">What your AI is given to write a reply</th><td>The numbers for how you write, past sentences of yours as examples, and phrases you often use. The examples include the email you were answering and the recipient’s name.</td></tr>
+        <tr><th scope="row">When an email is sent</th><td>Only when you press “Send as is”, or tell your AI in the chat to send it. Nothing is sent on its own.</td></tr>
+        <tr><th scope="row">To stop and delete</th><td>Send your AI one sentence, then delete the “NijiLingo” folder in Google Drive (<a href="#faq-stop">see the sentence</a>).</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="under">NijiLingo itself does not connect to the internet. Reading and writing email, and sending the weekly statistics, are done by your AI. Whether your AI uses what it reads for training follows that AI’s own privacy settings, so please check them before you connect your mail. The details are in the <a href="https://github.com/Kohei25-gif/nijilingo-reply/blob/main/PRIVACY.md#english-summary">Privacy Policy</a>.</p>
+  </div>
+</section>
+
+<section class="install" id="install" aria-labelledby="h-install">
+  <div class="wrap">
+    <h2 id="h-install">How to install</h2>
+    <p class="measure">NijiLingo is free and needs no sign-up (you pay only for the AI service you use). It is published as a beta; by installing or using it you agree to the <a href="https://github.com/Kohei25-gif/nijilingo-reply/blob/main/LICENSE.md#terms-of-use-english-translation-the-japanese-text-above-governs">Terms of use</a>.</p>
+    <div class="tabs" role="tablist" aria-label="Choose your AI" id="tabs">
+      <button role="tab" id="t-muse" aria-controls="p-muse" aria-selected="true">MUSE<small>Meta · free plan available</small></button>
+      <button role="tab" id="t-dots" aria-controls="p-dots" aria-selected="false" tabindex="-1">ChatGPT dots<small>Pro, Business and others</small></button>
+      <button role="tab" id="t-duet" aria-controls="p-duet" aria-selected="false" tabindex="-1">Claude Duet<small>Pro, Team and others</small></button>
+    </div>
+    <div class="panel" role="tabpanel" id="p-muse" aria-labelledby="t-muse">
+      <p class="need">MUSE is an AI from Meta. Most of its basic features are free, and it runs in the iPhone and Android apps and on the web (muse.ai).</p>
+      <ol class="steps">
+        <li><p><b>Connect Gmail and Google Drive to MUSE.</b></p><p>If they are already connected, go on to the next step.</p></li>
+        <li><p><b>Download the plugin (a zip file).</b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
+        <li><p><b>In Google Drive, make a folder named “NijiLingo” at the top of My Drive and put the zip file in it, without unzipping.</b></p><p>On a phone: in the Google Drive app, tap “+” to make the folder, then upload the zip.</p></li>
+        <li><p><b>Copy the text below and send it to MUSE as it is.</b></p><p>MUSE does the setup work for you.</p><div class="msg"><p id="m1">In my Google Drive there is a folder named “NijiLingo” at the top of My Drive, with nijilingo-cloud.zip in it. Fetch that zip into a temporary folder, unpack it, read skills/nijilingo/SKILL.md inside, and install it exactly as it says. If you have a way to install skills, install it there so that it also works in later conversations. Show me the messages and choices it produces exactly as they are, without rewording them.</p><button type="button" class="copy" data-copy="m1"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div></li>
+        <li><p><b>Send <span class="nb">“Start NijiLingo”.</span></b></p><p>It explains how your data is handled and where it is kept. Read it and answer “Yes”. It then starts learning how you write to each person from the emails you have sent. When “Setup is complete.” appears, you are done.</p></li>
+      </ol>
+    </div>
+    <div class="panel" role="tabpanel" id="p-dots" aria-labelledby="t-dots" hidden>
+      <p class="need">dots is available on ChatGPT Pro, Business, Enterprise and similar plans (not on the free plan at present), and is being rolled out to Plus (Pro and Plus are for ages 18 and over). See <a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot">OpenAI’s help page</a>.</p>
+      <ol class="steps">
+        <li><p><b>Connect Gmail and Google Drive to dots.</b></p><p>If they are already connected, go on to the next step.</p></li>
+        <li><p><b>Download the plugin (a zip file).</b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
+        <li><p><b>Attach the zip file to a dots chat and send the text below as it is.</b></p><p>dots does the setup work for you.</p><div class="msg"><p id="m2">Unpack the attached nijilingo-cloud.zip into a temporary folder, read skills/nijilingo/SKILL.md inside, and install it exactly as it says. If you have a way to install skills, install it there so that it also works in later conversations. Show me the messages and choices it produces exactly as they are, without rewording them.</p><button type="button" class="copy" data-copy="m2"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div></li>
+        <li><p><b>Send <span class="nb">“Start NijiLingo”.</span></b></p><p>Read the explanation and answer “Yes”. It then starts learning how you write to each person from the emails you have sent. When “Setup is complete.” appears, you are done.</p></li>
+      </ol>
+    </div>
+    <div class="panel" role="tabpanel" id="p-duet" aria-labelledby="t-duet" hidden>
+      <p class="need">Claude Duet is available on Claude’s Pro, Max, Ultra and Team plans (not on the free plan at present; on Team, when an admin has turned it on). See <a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">Claude’s help page</a>.</p>
+      <ol class="steps">
+        <li><p><b>Connect Gmail and Google Drive to Claude.</b></p><p>If they are already connected, go on to the next step.</p></li>
+        <li><p><b>Download the plugin (a zip file).</b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
+        <li><p><b>On claude.ai, open Plugins, choose Add, then Upload plugin, and pick the zip file.</b></p></li>
+        <li><p><b>In a Duet chat, send <span class="nb">“Start NijiLingo”.</span></b></p><p>Read the explanation and answer “Yes”. It then starts learning how you write to each person from the emails you have sent. When “Setup is complete.” appears, you are done.</p></li>
+      </ol>
+    </div>
+    <p class="fine help">Checking for new mail and sending directly work with Gmail only. For other mail or for chat apps, paste the message you received into the chat and ask for a reply. If something does not work, write to us under <a href="https://github.com/Kohei25-gif/nijilingo-reply/issues">Issues on GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="company" id="company" aria-labelledby="h-company">
+  <div class="wrap">
+    <h2 id="h-company">A patented method that turns an AI’s reply into what you would write to that person.</h2>
+    <div class="pathead">
+        <p class="patno">Japanese Patent No. 7873950</p>
+        <p class="pattitle">Multidimensional language-parameter-controlled input processing device, input processing method, input processing program and recording medium <span class="nb">(our translation of the title)</span></p>
+        <dl class="patfacts"><div><dt>Filed</dt><dd>16 January 2026</dd></div><div><dt>Registered</dt><dd>5 June 2026</dd></div><div><dt>Claims</dt><dd>6</dd></div><div><dt>Gazette</dt><dd><a href="https://www.j-platpat.inpit.go.jp/c1801/PU/JP-7873950/15/ja">View on J-PlatPat</a></dd></div></dl>
+    </div>
+    <div class="pair">
+      <div class="say">
+        <p>A reply written by an AI does not come out in your own words, so you end up rewriting it. This patent goes to the root of that.</p>
+        <p>NijiLingo holds your style toward each person as a point in a space of numbers (191 dimensions for English, 269 for Japanese). For each reply it blends the reference point for this situation and the reference point for this recipient, with weights, and passes the resulting point to the language model as numbers. The counting follows fixed rules, so the same text gives the same numbers every time.</p>
+        <svg class="blend" viewBox="0 0 520 150" role="img" aria-label="A figure of the patented method: the reference point for this situation and the reference point for this recipient are blended with weights to give your usual position."><line x1="40" y1="78" x2="480" y2="78"/><g class="ticks"></g><circle class="a" cx="112" cy="78" r="11"/><circle class="b" cx="420" cy="78" r="11"/><circle class="c" cx="224" cy="78" r="17"/><text x="112" y="124">This situation</text><text x="420" y="124">This recipient</text><text class="t" x="224" y="40">Your usual position</text></svg>
+        <p>Because the style data is held outside the AI model, the numbers can be shown, and moved exactly as intended. Change the model and the data carries over as it is.</p>
+        <p>You can see it move in <a href="#demo">the sample above</a>.</p>
+      </div>
+      <div class="pat">
+        <h3>What it adds <span class="nb">to your product</span></h3>
+        <ul class="gain"><li>Your users have less to fix before they send a draft.</li><li>A clear point of difference: replies in each user’s own style, for each recipient.</li><li>Change the underlying AI model and your users’ style data carries over, with nothing to learn again.</li><li>You can run it without holding your users’ style data on your own servers.</li></ul>
+        <p>We are glad to talk about licensing Japanese Patent No. 7873950. In about 15 minutes we can show you the full claims and a working demo.</p>
+        <p class="ask"><a class="btn" href="mailto:work@benystudio.net?subject=Licensing%20Japanese%20Patent%20No.%207873950">Ask by email</a></p>
+        <div class="msg"><p id="mail">work@benystudio.net</p><button type="button" class="copy" data-copy="mail"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <h2 id="h-faq">Questions people ask</h2>
+    <div class="qa">
+      <details open><summary>Does it cost anything?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>NijiLingo itself is free and needs no sign-up. You pay only for the AI service you use.</p></details>
+      <details open><summary>Can I use it for work email?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. It is free for personal and work use. Before you connect a company mailbox, check your company’s rules on letting an AI read email.</p></details>
+      <details open><summary>Does it work on Windows or on a phone?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. It runs in your AI’s own cloud workspace, so it works wherever MUSE or dots works, with nothing to install on your device.</p></details>
+      <details open><summary>Does it work with mail other than Gmail, or with chat apps?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Checking for new mail and sending directly work with Gmail only for now. For anything else, copy the message you received and ask “Reply with NijiLingo”.</p></details>
+      <details open><summary>Will it ever send an email on its own?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. An email is sent only when you press “Send as is”, or tell your AI in the chat to send it.</p></details>
+      <details open><summary>What does it count in English?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Contractions or full forms (I’m, I am), sentences that start in lowercase, how you open and how you sign off, “please”, “thank you” or “thanks”, softening phrases, “!”, emoji and emoticons, and more: 191 items, counted by rules. The more habits you have with a person, the more there is for the draft to follow.</p></details>
+      <details open><summary>Which languages does it work in?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>It measures how you write in English and in Japanese, person by person. In other languages it can still draft a reply. When the email is in a language other than yours, it shows a back-translation and a short note on how the draft comes across.</p></details>
+      <details open><summary>How does it write to someone new?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>It starts from the way you usually write, and matches formal or casual to the email you received. That reply becomes the first example for that person. While there are still few examples, a button such as “More polite” may have no numbers to work from. Your AI then adjusts by one step in words instead.</p></details>
+      <details open><summary>It asked me “Same person?”<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>It asks when an email arrives from a new address under a name much like someone you have written to before. Answer that it is the same person, and your writing data for them is used for that address too.</p></details>
+      <details open id="faq-read"><summary>Which of my emails does it read?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>At setup, up to the 150 most recent emails you sent to each person you correspond with. After that it adds the emails you sent that day, every night, and learns from up to the 300 most recent for each person. English and Japanese text is measured.</p></details>
+      <details open id="faq-jobs"><summary>Does anything run on its own?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Once setup is done, your AI sets up two tasks: checking for new mail (you choose how often) and reading in the day’s sent mail every night. They use some of your AI plan’s allowance. MUSE and dots support this. Claude Duet sets them up only when you ask. To stop them, send “Stop NijiLingo’s new-mail task and its nightly task.”</p></details>
+      <details open id="faq-num"><summary>What is sent to you?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Once a week your AI sends usage statistics to a Google Form of ours: a random ID made when you installed, which AI you use, the versions of NijiLingo, the OS and Node.js, how many people are registered, how many emails were read, how many drafts were made and how many you used, how often the wording buttons were pressed, a satisfaction rating and the like. The text of an email, a name or an email address is never included. There is no switch for the statistics alone, so if you do not want them sent, please remove NijiLingo.</p></details>
+      <details open id="faq-stop"><summary>How do I stop, or delete my data?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Send your AI this: “I am stopping NijiLingo. Stop the new-mail task and the nightly task, and delete the nijilingo folder in your workspace and the NijiLingo skill (plugin).” Then delete the “NijiLingo” folder in Google Drive, and remove it from the trash as well. If you used more than one AI, send it to each of them (on Claude Duet, in each conversation where you used it).</p></details>
+      <details open><summary>Is there a desktop edition?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>There is one for the ChatGPT and Claude apps on a Mac. Its setup and notices are in Japanese for now. The steps are on <a href="../#install" lang="ja" hreflang="ja">the Japanese page</a>.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <svg class="end" viewBox="0 -176 1280 650" width="1280" height="480" aria-hidden="true"><path id="end0" fill="none" d="M188 470A452 452 0 0 1 1092 470"/><text font-size="30" font-weight="400" style="font-family:v-client,sans-serif" fill="var(--v-client)"><textPath href="#end0">Thank you for letting me know. Thursday afternoon works well on our side. Please find the documents attached. Understood, thank you. Please tell me what time suits you. Thank you f</textPath></text><path id="end1" fill="none" d="M147 470A493 493 0 0 1 1133 470"/><text font-size="30" font-weight="700" style="font-family:v-boss,sans-serif" fill="var(--v-boss)"><textPath href="#end1">Understood. Thursday afternoon is fine with me. I will send the documents today. Thank you for the update. Please let me know the time once it is set. Understood. Thursday afternoon is fine with m</textPath></text><path id="end2" fill="none" d="M106 470A534 534 0 0 1 1174 470"/><text font-size="30" font-weight="700" style="font-family:v-senior,sans-serif" fill="var(--v-senior)"><textPath href="#end2">Sure thing! Thursday works for me. What time were you thinking? Thanks so much! I’ll check right away. That helps a lot! Sure thing! Thursday works for me. What time were you thinking? Thanks so much! I’ll check </textPath></text><path id="end3" fill="none" d="M65 470A575 575 0 0 1 1215 470"/><text font-size="30" font-weight="700" style="font-family:v-peer,sans-serif" fill="var(--v-peer)"><textPath href="#end3">Sounds good! Thursday’s fine. What time? Just sent it over! Thanks, you saved me Let’s go with that Sounds good! Thursday’s fine. What time? Just sent it over! Thanks, you saved me Let’s go with that Sounds good! Thursday’s fine</textPath></text><path id="end4" fill="none" d="M24 470A616 616 0 0 1 1256 470"/><text font-size="30" font-weight="400" style="font-family:v-friend,sans-serif" fill="var(--v-friend)"><textPath href="#end4">yep! thursday works :) what time? no way haha so true call you later nice one you’re the best! yep! thursday works :) what time? no way haha so true call you later nice one you’re the best! yep! thursday works :) what time? no way haha so true </textPath></text></svg>
+  <div class="wrap">
+    <p class="made">Made to take some of the work out of answering email, every day.</p>
+    <ul><li><a href="https://github.com/Kohei25-gif/nijilingo-reply">GitHub</a></li><li><a href="https://github.com/Kohei25-gif/nijilingo-reply/issues">Feedback and help</a></li><li><a href="https://github.com/Kohei25-gif/nijilingo-reply/blob/main/PRIVACY.md#english-summary">Privacy Policy</a></li><li><a href="https://github.com/Kohei25-gif/nijilingo-reply/blob/main/LICENSE.md#terms-of-use-english-translation-the-japanese-text-above-governs">Terms of use</a></li><li><a href="../" lang="ja" hreflang="ja">日本語</a></li></ul>
+    <p class="copyright" translate="no">© 2026 NijiLingo</p>
+  </div>
+</footer>
+<p class="sr" id="live" aria-live="polite"></p>
+<script>
+/* The figure at the top. Every reply stands at its own depth, so that seen from the front the replies line up as a rainbow,
+   and turned, they come apart into a space of points, one glowing cloud per recipient, standing in a box with a grid for a floor. The page opens in the space and lines up;
+   scrolling takes the same letters back to the space.
+   No library, canvas 2D. It draws only while something moves. Invented replies; nothing is measured here. */
+(function () {
+  'use strict';
+  var cv = document.getElementById('stage'), box = document.getElementById('top');
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext('2d'), root = document.documentElement;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* inner band first. at: where each person sits in the three sets of axes, 0..1. up: which way the readable replies are stacked */
+  var BANDS = [
+    {k: 'client', n: 'Client', f: 'v-client', w: 400, up: -1, at: [[.97, .82, .14], [.08, .18, .86], [.42, .57, .50]], t: ['Thank you for letting me know.', 'Thursday afternoon works well on our side.', 'Please find the documents attached.', 'Understood, thank you.', 'Please tell me what time suits you.']},
+    {k: 'boss', n: 'Boss', f: 'v-boss', w: 700, up: 1, at: [[.60, .92, .08], [.28, .54, .62], [.42, .57, .50]], t: ['Understood.', 'Thursday afternoon is fine with me.', 'I will send the documents today.', 'Thank you for the update.', 'Please let me know the time once it is set.']},
+    {k: 'senior', n: 'Colleague', f: 'v-senior', w: 700, up: -1, at: [[.45, .64, .50], [.60, .72, .44], [.42, .57, .50]], t: ['Sure thing!', 'Thursday works for me.', 'What time were you thinking?', 'Thanks so much!', 'I’ll check right away.', 'That helps a lot!']},
+    {k: 'peer', n: 'Teammate', f: 'v-peer', w: 700, up: -1, at: [[.33, .24, .56], [.72, .95, .32], [.42, .57, .50]], t: ['Sounds good!', 'Thursday’s fine.', 'What time?', 'Just sent it over!', 'Thanks, you saved me', 'Let’s go with that']},
+    {k: 'friend', n: 'Friend', f: 'v-friend', w: 400, up: -1, at: [[.06, .16, .92], [.97, .80, .18], [.42, .57, .50]], t: ['yep!', 'thursday works :)', 'what time?', 'no way haha', 'so true', 'call you later', 'nice one', 'you’re the best!']}
+  ];
+  var VIEWS = [
+    {ax: ['Formal wording', 'Full forms (I am, do not)', 'Casual wording'], cap: 'Each cloud of one color is one person you write to. Its center is your usual way of writing to them.'},
+    {ax: ['Number of “!”', 'Emoji and emoticons', 'Sentence length'], cap: 'The same replies, seen along three other items.'},
+    {ax: ['Commas per sentence', 'Word length', 'Range of vocabulary'], cap: 'Some items are about you, not about the person you are writing to. Along those, all your replies gather in one place: a fingerprint of how you write.'}
+  ];
+
+  var W = 0, H = 0, dpr = 1, tall = false, stacked = false, k = 1, fs = 30, r0 = 440, step = 42, cx = 0, cy = 0, py = 0, D = 1500, SIZE = 400, OX = 0, OY = 0, SMALL = .5, short = false, flat = false;
+  var G = [], DOTS = [], cache = new Map(), INK = '#202B34', SKY = '#fff';
+  var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function nrm() { return (rnd() + rnd() + rnd() - 1.5) / 1.5; }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function mix(a, b, t) { return a + (b - a) * t; }
+  function smooth(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+  function css(v) { return getComputedStyle(root).getPropertyValue(v).trim(); }
+  function normal(a) { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; }
+
+  function sprite(ch, b, color) {
+    var key = b.k + ch; if (cache.has(key)) return cache.get(key);
+    var px = Math.ceil(fs * dpr * 1.15), c = document.createElement('canvas'), s = Math.ceil(px * 1.5); c.width = c.height = s;
+    var x = c.getContext('2d'); x.font = b.w + ' ' + px + 'px "' + b.f + '",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = color;
+    x.fillText(ch, s / 2, s / 2 + px * .36);
+    var h = document.createElement('canvas'), y = h.getContext('2d'); h.width = h.height = s; y.font = x.font; y.textAlign = 'center'; y.lineJoin = 'round'; y.lineWidth = px * .46; y.strokeStyle = y.fillStyle = SKY; y.strokeText(ch, s / 2, s / 2 + px * .36);
+    var o = {c: c, h: h, s: s / px}; cache.set(key, o); return o;
+  }
+
+  /* the rainbow's size: on a wide screen the arch holds the words; on a phone or an upright tablet the words come under it */
+  function shape() {
+    var hero = document.querySelector('.hero'), sp = document.getElementById('space'), R;
+    tall = short || W < 760 || W < H * .92; stacked = W < 900 || tall;
+    box.classList.toggle('tall', tall); box.classList.toggle('stacked', stacked);
+    cx = W / 2;
+    if (tall) {
+      fs = short ? clamp(W * .03, 12, 18) : clamp(W * .044, 14.5, 30); step = fs * 1.34; r0 = short ? innerHeight * .2 : W < 600 ? Math.min(W * .5, H * .25) : Math.min(W * .56, H * .345);
+      box.classList.remove('tight', 'nocue');
+      var top = Math.max(W < 760 ? 106 : 150, H * .14), cue = flat ? null : document.getElementById('cue'), room, full = hero ? hero.offsetHeight : 300;
+      cy = top + r0 + step * 4 + fs * .8;
+      var h1 = document.getElementById('h1'), at = W < 600 || !h1 ? cy - r0 * .8 : cy - h1.offsetHeight - 8; /* the headline fits inside the arch, the long lines start under its feet */
+      room = H - full - 14; var ht = Math.round(short ? cy + fs * .6 : Math.max(Math.min(at, room), cy - r0 + fs * .5));
+      if (cue) { /* the guide takes the room that is left; a little short, the picture and its words move up together; then one line; then none */
+        var lack = function (gap) { return Math.max(0, cue.offsetHeight + gap - (H - ht - hero.offsetHeight)); }, most = W < 760 ? 20 : 24, up = lack(8);
+        if (up > most) { box.classList.add('tight'); up = lack(1); }
+        if (up > most) { box.classList.add('nocue'); up = 0; }
+        cy -= up; ht -= up; full = hero.offsetHeight;
+      }
+       box.style.setProperty('--herotop', ht + 'px'); if (hero) box.style.setProperty('--end', ht + full + 16 + 'px'); k = fs / 30;
+    } else {
+      k = clamp(Math.min(W / 1340, H / 800), .6, 2.2); if (H < 720) k *= .88; fs = 29.5 * k; step = 38.5 * k;
+      R = Math.min(W / 2 + 1.35 * step, H * 1.12); if (R > W / 2 - 14 && R < W / 2 + 1.3 * step) R = W / 2 - 14;
+      cy = Math.max(H * .972 - (flat || !hero ? 0 : parseFloat(getComputedStyle(hero).bottom) - Math.max(H * .032, 18)), 64 + R); r0 = R - 4 * step - fs; /* the words stand above the guide, and the rainbow with them */ k = Math.max(k, .78);
+    }
+    py = cy - r0 * .62; D = 1500 * k; SMALL = clamp((W < 760 ? 12.8 : tall ? 16 : 16 * clamp(k, 1, 1.5)) / fs, .3, .9);
+    var up = W < 760 ? 60 : 78, floor = stacked && sp ? H - sp.offsetHeight - (W < 760 ? 40 : 30) : H;
+    if (stacked) { SIZE = Math.min(W * .62, Math.max(120, (floor - up) * (W < 760 ? .9 : .8))); OX = W * .5; OY = (up + floor) / 2 + 10; }
+    else if (W < 1180) { SIZE = Math.min(W * .5, H * .72); OX = W * .5; OY = H * .5; }
+    else { SIZE = Math.min(W * .56, H * .78); OX = W * .55; OY = H * .53; }
+  }
+
+  function layout() {
+    short = innerHeight < 560; flat = calm || short; box.classList.toggle('flat', flat); W = box.clientWidth; H = cv.clientHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cache.clear(); seed = 7; G = []; DOTS = []; INK = css('--ink'); SKY = css('--sky');
+    shape();
+    var keep = 1, line = fs * SMALL * 1.5 / SIZE;
+    BANDS.forEach(function (b, i) {
+      var r = r0 + i * step, color = css('--v-' + b.k), arc = Math.PI * r, gap = fs * .95, seq = [], len = 0, n = 0, kept = [];
+      ctx.font = b.w + ' ' + fs + 'px "' + b.f + '",sans-serif';
+      while (len < arc * .985) { /* whole replies only, then the letters are spaced to fill the arc exactly */
+        var s = b.t[n % b.t.length], chars = Array.from(s).map(function (ch) { return {ch: ch, w: ctx.measureText(ch).width}; }), w = chars.reduce(function (a, c) { return a + c.w; }, 0);
+        if (len + w + gap > arc * 1.06) break;
+        seq.push({s: s, chars: chars, w: w}); len += w + gap; n++;
+      }
+      var count = seq.reduce(function (a, q) { return a + q.chars.length; }, 0), extra = Math.min(0, (arc - len) / count), more = Math.max(0, arc - len) / seq.length, pos = (gap + more) / 2;
+      seq.forEach(function (q) {
+        var row = kept.indexOf(q.s) < 0 && kept.length < keep ? kept.push(q.s) - 1 : -1, z0 = (i - 2) * 130 * k + nrm() * 24 * k, am = Math.PI + (pos + (q.w + extra * q.chars.length) / 2) / r, ph = {w: q.w, j: rnd(), v: [], show: [], u: Math.cos(am) * r, y: Math.sin(am) * r + (cy - py)};
+        VIEWS.forEach(function (_, vi) { /* a few replies stay readable, stacked by the heart; where everybody sits at one place, one each */
+          var c = b.at[vi], on = vi === 2 ? row === 0 : row >= 0, sd = .25;
+          ph.show.push(on ? 1 : 0);
+          ph.v.push(on ? [c[0], vi === 2 ? c[1] + (i - 2) * line * 1.5 : c[1] + b.up * (row + 1) * line, c[2]] : [c[0] + nrm() * sd, c[1] + nrm() * sd, c[2] + nrm() * sd]);
+        });
+        var off = -q.w / 2;
+        q.chars.forEach(function (c) {
+          var a = Math.PI + (pos + (c.w + extra) / 2) / r, u = Math.cos(a) * r, v = Math.sin(a) * r + (cy - py);
+          pos += c.w + extra; off += c.w / 2;
+          var o = off; off += c.w / 2;
+          if (c.ch === '　' || c.ch === ' ') return;
+          G.push({sp: sprite(c.ch, b, color), u: u, v: v, z: z0, rot: a + Math.PI / 2, ph: ph, off: o, b: i});
+        });
+        pos += gap + more;
+      });
+      for (var d = 0, m = W < 760 ? 46 : 96; d < m; d++) { /* the dust of earlier replies */
+        var t = rnd(), a2 = Math.PI + t * Math.PI, rr = r + nrm() * step * .62, vv = VIEWS.map(function (_, vi) { var c = b.at[vi], sd = vi === 2 ? .24 : .23; return [c[0] + nrm() * sd, c[1] + nrm() * sd, c[2] + nrm() * sd]; });
+        DOTS.push({u: Math.cos(a2) * rr, v: Math.sin(a2) * rr + (cy - py) - fs * .3, z: (i - 2) * 130 * k + nrm() * 190 * k, r: (.8 + rnd() * rnd() * 3) * Math.max(.8, k), c: color, v3: vv, jit: rnd(), b: i, n: d});
+      }
+    });
+    need();
+  }
+
+  /* each person's earlier replies: a cloud of points around the place of the usual, thick at the middle */
+  var CLOUD = BANDS.map(function () { for (var a = [], i = 0; i < 330; i++) { var s = .35 + rnd() * .65; a.push([nrm() * s, nrm() * s, nrm() * s, rnd(), i % 3]); } return a; });
+  var RGB = {};
+  function rgb(c) { if (!RGB[c]) { ctx.fillStyle = c; var h = ctx.fillStyle; RGB[c] = h.charAt(0) === '#' ? [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)].join(',') : '128,128,128'; } return RGB[c]; }
+  /* state: yaw, tilt, m (0 rainbow … 1 space), view blend */
+  var rest = -.3, yaw = calm ? 0 : rest, yawTo = 0, yawV = 0, tilt = 0, tiltTo = 0, m = calm ? 0 : 1, mTo = m, view = 0, vb = 1, prev = 0, born = calm ? 1 : 0, spin = 0, inside = false, drag = null, idle = 0, raf = 0, last = 0, seen = true;
+  function need() { if (G.length && !raf && seen) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+  function arrive(v) { born = v; box.style.setProperty('--b', v.toFixed(3)); if (v >= 1) ready(); }
+  /* lined up: say what can be done here, and show once that the rainbow has depth. Any touch of the page is enough of an answer. */
+  var said = false, moved = false;
+  function ready() {
+    box.classList.add('ready'); setTimeout(function () { box.classList.add('open'); }, 350); if (said || flat) return; said = true;
+    setTimeout(function () { var t0 = performance.now(); (function swing(now) {
+      if (moved || drag || m > .2 || mTo > .2 || slider && +slider.value) return;
+      var t = clamp((now - t0) / 2000, 0, 1); yawTo = .21 * Math.sin(2 * Math.PI * t) * Math.sin(Math.PI * t); need(); if (t < 1) requestAnimationFrame(swing);
+    })(t0); }, 600);
+  }
+  ['pointerdown', 'wheel', 'keydown', 'touchstart'].forEach(function (n) { addEventListener(n, function () { moved = true; }, {passive: true}); });
+
+  function tick(now) {
+    raf = 0; var dt = Math.min(.05, (now - last) / 1000) || .016; last = now; var busy = false;
+    if (born < 1) { arrive(Math.min(1, born + dt / 2.1)); var e = smooth((born - .2) / .8); yaw = mix(rest, 0, e); m = mTo = 1 - e; busy = true; if (born === 1) { yawTo = 0; scroll(); } }
+    else if (!drag) {
+      if (idle && now > idle) { idle = 0; if (m < .5) { yawTo = 0; if (slider) slider.value = 0; } }
+      if (m > .5 && !calm && spin < 4.5 && Math.abs(yawV) < .02) { spin += dt; yawTo += (rest + Math.sin(spin * .698) * .16 - yawTo) * (1 - Math.pow(.25, dt)); }
+      yawV *= Math.pow(.04, dt); yawTo += yawV * dt;
+      var a = 1 - Math.pow(.0012, dt); yaw += (yawTo - yaw) * a; tilt += (tiltTo - tilt) * a;
+      if (Math.abs(yawTo - yaw) > .0004 || Math.abs(tiltTo - tilt) > .0004 || Math.abs(yawV) > .002 || (m > .5 && !calm && spin < 4.5) || idle) busy = true;
+    } else { yaw += (yawTo - yaw) * .5; tilt += (tiltTo - tilt) * .5; busy = true; }
+    if (born === 1) { if (Math.abs(mTo - m) > .0005) { m += (mTo - m) * (calm ? 1 : 1 - Math.pow(.0009, dt)); busy = true; } else m = mTo; }
+    if (vb < 1) { vb = Math.min(1, vb + dt / 1.4); if (vb === 1) prev = view; busy = true; }
+    draw(); box.classList.toggle('turned', m < .3 && born === 1 && Math.abs(normal(yaw)) > .22); if (busy) need();
+  }
+
+  var order = [], tickNo = 0;
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    var e = smooth(m), cosY = Math.cos(yaw), sinY = Math.sin(yaw), lean = tilt + e * .3 /* in the space, seen a little from above: the floor shows */, cosT = Math.cos(lean), sinT = Math.sin(lean);
+    var ox = mix(cx, OX, e), oy = mix(py, OY, e), deep = Math.max(clamp(Math.abs(sinY) * 3, 0, 1), e), fade = born < 1 ? smooth(born * 5) : 1, ve = smooth(vb);
+    function project(x, y, z) {
+      var X = x * cosY + z * sinY, Z = -x * sinY + z * cosY, Y = y * cosT - Z * sinT; Z = y * sinT + Z * cosT;
+      var p = D / (D - Z); return [ox + X * p, oy + Y * p, p, Z];
+    }
+    function spot(v, i) { return (v[i] - .5) * SIZE * (i === 1 ? -1 : 1); }
+    var th = ve * Math.PI / 2, cs = view === prev ? 1 : Math.cos(th), sn = view === prev ? 0 : Math.sin(th);
+    function cluster(v) { var A = v[prev], B = v[view], o = [0, 1, 2].map(function (n) { return spot(A, n) * cs + spot(B, n) * sn; }), hid = 0; if (sn && cs > .001) { for (var n = 0; n < 3; n++) hid += spot(B, n) * cs - spot(A, n) * sn; hid = 1 + 2 * sn * cs * hid / SIZE * .28; o = o.map(function (x) { return x * hid; }); } return o; }
+
+    if (e > .02) axes(project, e * fade, ve);
+    tickNo++; var i, g, q, heart = BANDS.map(function (b) { return cluster(b.at); });
+    if (e > .05) { /* each person is a glowing cloud of points around the place of the usual; its foot stands on the floor */
+      var R = SIZE * (W < 760 ? .15 : .17), pr = W < 760 ? .8 : 1, N = W < 760 ? 180 : 330, night = rgb(SKY).split(',')[0] < 90, fl = SIZE * .56, a0 = fade * e * e;
+      var hp = heart.map(function (hc) { return project(hc[0], hc[1], hc[2]); }), far = BANDS.map(function (_, n) { return n; }).sort(function (x, y) { return hp[x][3] - hp[y][3]; });
+      far.forEach(function (bi) {
+        var hc = heart[bi], c3 = hp[bi], col = css('--v-' + BANDS[bi].k), c = rgb(col), foot = project(hc[0], fl, hc[2]), d, t;
+        ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.setLineDash([2, 5]); ctx.globalAlpha = a0 * .5;
+        ctx.beginPath(); ctx.moveTo(c3[0], c3[1]); ctx.lineTo(foot[0], foot[1]);
+        for (d = 0; d <= 28; d++) { var an = d / 28 * 6.2832; t = project(hc[0] + Math.cos(an) * R * .5, fl, hc[2] + Math.sin(an) * R * .5); if (d) ctx.lineTo(t[0], t[1]); else ctx.moveTo(t[0], t[1]); }
+        ctx.stroke(); ctx.setLineDash([]);
+        ctx.globalCompositeOperation = night ? 'lighter' : 'source-over';
+        var gr = R * 1.75 * c3[2] * e, g0 = ctx.createRadialGradient(c3[0], c3[1], 0, c3[0], c3[1], gr);
+        g0.addColorStop(0, 'rgba(' + c + ',' + (night ? .42 : .2) + ')'); g0.addColorStop(.45, 'rgba(' + c + ',' + (night ? .13 : .07) + ')'); g0.addColorStop(1, 'rgba(' + c + ',0)');
+        ctx.globalAlpha = a0; ctx.fillStyle = g0; ctx.fillRect(c3[0] - gr, c3[1] - gr, gr * 2, gr * 2);
+        ctx.fillStyle = col;
+        for (var z = 0; z < 3; z++) { ctx.beginPath();
+          for (d = z; d < N; d += 3) { var w = CLOUD[bi][d], l = R * 1.05 * e; t = project(hc[0] + w[0] * l, hc[1] + w[1] * l, hc[2] + w[2] * l); var rr2 = (.7 + w[3] * w[3] * 1.9) * pr * t[2]; ctx.moveTo(t[0] + rr2, t[1]); ctx.arc(t[0], t[1], rr2, 0, 6.2832); }
+          ctx.globalAlpha = a0 * [.34, .6, .92][z]; ctx.fill(); }
+        if (night) { var g1 = ctx.createRadialGradient(c3[0], c3[1], 0, c3[0], c3[1], gr * .2); g1.addColorStop(0, 'rgba(255,255,255,.7)'); g1.addColorStop(1, 'rgba(255,255,255,0)'); ctx.globalAlpha = a0; ctx.fillStyle = g1; ctx.fillRect(c3[0] - gr * .2, c3[1] - gr * .2, gr * .4, gr * .4); }
+        ctx.globalCompositeOperation = 'source-over';
+      });
+    }
+    for (i = 0; i < DOTS.length; i++) {
+      g = DOTS[i]; var ed = smooth(clamp(m * 1.5 - g.jit * .5, 0, 1)), s0 = (D - g.z) / D, c = cluster(g.v3);
+      q = project(mix(g.u * s0, c[0], ed), mix(g.v * s0, c[1], ed), mix(g.z, c[2], ed));
+      ctx.globalAlpha = fade * clamp(.2 + q[2] * .4 + e * .12, .12, .9) * mix(clamp(Math.abs(yaw) * 2.2, .5, 1), 1, e);
+      ctx.fillStyle = g.c; ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(.5, g.r * q[2]), 0, 6.2832); ctx.fill();
+    }
+    order.length = 0;
+    var upright = Math.max(0, cosY); upright = upright * Math.sqrt(upright);
+    for (i = 0; i < G.length; i++) { /* a reply travels as one piece */
+      g = G[i]; var eg = smooth(clamp(m * 1.45 - g.ph.j * .45, 0, 1)), vis = mix(1, mix(g.ph.show[prev], g.ph.show[view], ve), eg * eg);
+      if (vis < .01) continue;
+      var s1 = (D - g.z) / D, c2 = cluster(g.ph.v), bx = mix(g.ph.u * s1, c2[0], eg), by = mix(g.ph.y * s1, c2[1], eg), bz = mix(g.z, c2[2], eg); q = project(bx, by, bz);
+      var sg = g.off < 0 ? -1 : 1, dx = (g.u - g.ph.u) * sg, dy = (g.v - g.ph.y) * sg, an = Math.atan2(dy, dx) * (1 - eg), ln = sg * mix(Math.sqrt(dx * dx + dy * dy) * s1, Math.abs(g.off) * SMALL, eg), ex = Math.cos(an) * ln, ey = Math.sin(an) * ln, qq = project(bx + ex, by + ey, bz);
+      var half = g.ph.w * SMALL * q[2] / 2 + 12, x = mix(q[0], clamp(q[0], half, W - half), eg * eg);
+      g.sx = x + mix(qq[0] - q[0], ex * q[2], eg); g.sy = q[1] + mix(qq[1] - q[1], ey * q[2], eg); g.sc = mix(s1, SMALL, eg) * q[2]; g.turn = normal(g.rot) * (1 - eg) * upright; g.hal = vis * (view === prev ? 1 : 1 - Math.sin(Math.PI * ve)); g.dz = q[3]; g.al = vis * mix(1, clamp(1 + q[3] / (D * .95), .3, 1), deep * (1 - eg)) * (view === prev ? 1 : 1 - .92 * Math.sin(Math.PI * ve) * eg);
+      order.push(g);
+    }
+    order.forEach(function (g) { if (g.ph.at !== tickNo) { g.ph.at = tickNo; g.ph.dz = g.dz; g.ph.n = 1; } else { g.ph.dz += g.dz; g.ph.n++; } });
+    order.sort(function (a, b) { return a.ph === b.ph ? 0 : a.ph.dz / a.ph.n - b.ph.dz / b.ph.n || (a.ph.j - b.ph.j); });
+    for (i = 0; i < order.length;) { /* a reply in front covers what is behind it */
+      var from = i, p0 = order[i].ph; while (i < order.length && order[i].ph === p0) i++;
+      for (var pass = deep > .02 ? 0 : 1; pass < 2; pass++) for (var n2 = from; n2 < i; n2++) {
+        g = order[n2]; var sz = g.sp.s * fs * g.sc;
+        if (g.sx < -sz || g.sx > W + sz || g.sy < -sz || g.sy > H + sz) continue;
+        var co = Math.cos(g.turn), si = Math.sin(g.turn);
+        ctx.globalAlpha = fade * (pass ? g.al : deep * Math.min(1, g.hal));
+        ctx.setTransform(dpr * co, dpr * si, -dpr * si, dpr * co, dpr * g.sx, dpr * g.sy);
+        ctx.drawImage(pass ? g.sp.c : g.sp.h, -sz / 2, -sz / 2, sz, sz);
+      }
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalAlpha = 1;
+    if (e > .4) names(project, smooth((e - .4) / .6) * fade, heart, ve);
+  }
+  var FONT = '"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",sans-serif';
+  function axes(project, e, ve) {
+    var h = SIZE * .56, now = view === prev || ve > .5, V = VIEWS[now ? view : prev].ax, see = view === prev ? 1 : Math.abs(2 * ve - 1), A = [[[-h, h, -h], [h, h, -h], V[0]], [[-h, h, -h], [-h, -h, -h], V[1]], [[-h, h, -h], [-h, h, h], V[2]]];
+    ctx.lineWidth = 1; ctx.strokeStyle = INK; ctx.fillStyle = INK; ctx.font = '600 ' + (W < 760 ? 12 : 13) + 'px ' + FONT;
+    ctx.globalAlpha = e * .13; ctx.beginPath();
+    for (var gl = 0; gl <= 6; gl++) { var gv = -h + gl * h / 3; [[[gv, h, -h], [gv, h, h]], [[-h, h, gv], [h, h, gv]]].concat(gl ? [] : [[[-h, -h, -h], [h, -h, -h]], [[h, h, -h], [h, -h, -h]], [[-h, -h, -h], [-h, -h, h]], [[-h, h, h], [-h, -h, h]]]).forEach(function (s) { var p = project.apply(0, s[0]), q = project.apply(0, s[1]); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); }); }
+    ctx.stroke();
+    A.forEach(function (a, j) {
+      var p = project.apply(0, a[0]), q = project.apply(0, a[1]), n = 12;
+      ctx.globalAlpha = e * .34; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]);
+      for (var t = 1; t <= n; t++) { var f = t / n, x = p[0] + (q[0] - p[0]) * f, y = p[1] + (q[1] - p[1]) * f, d = t % 4 ? 3 : 6; ctx.moveTo(x, y); ctx.lineTo(x, y - d); }
+      ctx.stroke(); ctx.globalAlpha = e * .9 * see;
+      if (j === 0 && !stacked) { ctx.textAlign = 'center'; ctx.fillText(a[2], mix(p[0], q[0], .4), Math.min(mix(p[1], q[1], .4) + 22, H - 12)); return; }
+      var left = j === 1 && !stacked; ctx.textAlign = left ? 'left' : q[0] > W * .8 ? 'right' : 'center';
+      ctx.fillText(a[2], left ? q[0] + 10 : clamp(q[0], 52, W - 14), clamp(q[1] + (left ? 8 : -12), 86, H - 10));
+    });
+    ctx.textAlign = 'start'; ctx.globalAlpha = 1;
+  }
+  function names(project, a, heart, ve) {
+    a *= mix(prev === 2 ? 0 : 1, view === 2 ? 0 : 1, ve); if (a < .01) return;
+    ctx.font = '800 ' + (W < 760 ? 13 : 16) + 'px ' + FONT; ctx.textAlign = 'center';
+    BANDS.forEach(function (b, n) {
+      var q = project.apply(0, heart[n]), w = ctx.measureText(b.n).width + 18, x = clamp(q[0], w / 2 + 8, W - w / 2 - 8), y = q[1] + (b.up > 0 ? 10 : -8);
+      ctx.globalAlpha = a * .94; ctx.fillStyle = SKY; ctx.beginPath(); ctx.roundRect(x - w / 2, y - 17, w, 25, 12.5); ctx.fill();
+      ctx.globalAlpha = a; ctx.fillStyle = css('--t-' + b.k); ctx.fillText(b.n, x, y + 1);
+    });
+    ctx.textAlign = 'start'; ctx.globalAlpha = 1;
+  }
+
+  /* turning: by hand, by the slider, by the arrow keys on the slider. Let go of the rainbow and it lines up again. */
+  var slider = document.getElementById('turn'), cap = document.getElementById('vcap'), axl = document.getElementById('vax');
+  function hold() { idle = 0; if (born < 1) { arrive(1); scroll(); } }
+  cv.addEventListener('pointerdown', function (ev) { if (ev.button) return; hold(); drag = {x: ev.clientX, y: ev.clientY, t: ev.timeStamp, id: ev.pointerId}; yawV = 0; try { cv.setPointerCapture(ev.pointerId); } catch (_) {} box.classList.add('turning'); need(); });
+  cv.addEventListener('pointermove', function (ev) {
+    if (drag && ev.pointerId === drag.id) {
+      var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y, dts = Math.max(8, ev.timeStamp - drag.t) / 1000;
+      yawTo += dx * .0062; if (ev.pointerType === 'mouse') tiltTo = clamp(tiltTo + dy * .0022, -.5, .5);
+      yawV = clamp(dx * .0062 / dts, -5, 5); drag.x = ev.clientX; drag.y = ev.clientY; drag.t = ev.timeStamp; mark(); need(); return;
+    }
+    if (fine && !calm && born === 1 && !idle && m < .5 && !(slider && +slider.value)) { moved = true; yawTo = (ev.clientX / W - .5) * .17; tiltTo = (ev.clientY / H - .5) * -.07; need(); }
+  });
+  function drop(ev) { if (!drag || ev.pointerId !== drag.id) return; drag = null; box.classList.remove('turning'); idle = performance.now() + 1100; if (m < .5) tiltTo = 0; else { rest = yawTo; spin = 0; } yawTo = wrap(yawTo); yaw = wrap2(yaw, yawTo); need(); }
+  cv.addEventListener('pointerup', drop); cv.addEventListener('pointercancel', drop);
+  cv.addEventListener('pointerleave', function () { if (!drag && fine && m < .5 && !idle && !(slider && +slider.value)) { yawTo = 0; tiltTo = 0; need(); } });
+  function wrap(a) { return m < .5 ? normal(a) : a; }
+  function wrap2(a, to) { while (a - to > Math.PI) a -= 2 * Math.PI; while (a - to < -Math.PI) a += 2 * Math.PI; return a; }
+  function mark() { if (slider && document.activeElement !== slider) slider.value = Math.round(clamp(normal(yawTo) / 1.6, -1, 1) * 100); }
+  if (slider) slider.addEventListener('input', function () { hold(); yawTo = slider.value / 100 * 1.6; yawV = 0; need(); });
+  function show() {
+    if (axl) { axl.textContent = ''; VIEWS[view].ax.forEach(function (n, i) { var s = document.createElement('span'), w = document.createElement('i'); s.className = 'chip'; w.textContent = ['x', 'y', 'z'][i]; s.append(w, n); axl.append(s); }); }
+    if (cap) { var c = /^(.*[、。])([^、。]{3,11}。)$/.exec(VIEWS[view].cap); cap.textContent = c ? c[1] : VIEWS[view].cap; if (c) { var e = document.createElement('span'); e.className = 'nb'; e.textContent = c[2]; cap.append(e); } }
+  }
+  var nx = document.getElementById('nextdim');
+  if (nx) nx.addEventListener('click', function () { prev = view; view = (view + 1) % VIEWS.length; vb = calm ? 1 : 0; show(); need(); });
+  show();
+
+  var tabAt = -999;
+  addEventListener('keydown', function (ev) { if (ev.key === 'Tab') tabAt = ev.timeStamp; });
+  box.addEventListener('focusin', function (ev) { /* the Tab key brings the part it lands on into view */
+    if (calm || flat || ev.timeStamp - tabAt > 300) return;
+    var s = !!ev.target.closest('.space'), on = box.classList.contains('in-space');
+    if (s !== on && (s || ev.target.closest('.hero'))) scrollTo({top: box.offsetTop + (s ? (box.offsetHeight - innerHeight) * .8 : 0)});
+  });
+  /* carried on: from the rainbow into the space, the time spent on the change itself. Scrolling, or a press on anything but the picture, takes over
+     (a finger that begins to scroll cancels its pointer). */
+  var halt = function () {}, goal = document.querySelector('#space h2');
+  function carry(to, ms) {
+    halt();
+    var from = scrollY, at = from, wide = innerWidth, t0 = performance.now(), off = false, on = ['wheel', 'pointercancel', 'pointerdown', 'keydown', 'popstate'], span = box.offsetHeight - innerHeight, a = Math.max(from, box.offsetTop + span * .1), b = Math.max(a, box.offsetTop + span * .54);
+    function stop(ev) {
+      if (ev && (ev.type === 'pointerdown' ? box.contains(ev.target) && !ev.target.closest('a,button,input') : ev.type === 'keydown' && !/^(Arrow|Page|Home|End| $|Escape|Tab)/.test(ev.key))) return;
+      off = true; on.forEach(function (n) { removeEventListener(n, stop); });
+    }
+    on.forEach(function (n) { addEventListener(n, stop, {passive: true}); }); halt = stop;
+    (function run(now) {
+      if (off) return; if (Math.abs(scrollY - at) > 2 || innerWidth !== wide) { stop(); return; } /* something else moved the page */
+      var t = clamp((now - t0) / ms, 0, 1), q = t / .1, y = t < .1 ? mix(from, a, q * (2 - q)) : t < .86 ? mix(a, b, (1 - Math.cos(Math.PI * (t - .1) / .76)) / 2) : mix(b, to, smooth((t - .86) / .14));
+      scrollTo({top: y, behavior: 'instant'}); at = scrollY; if (t < 1) requestAnimationFrame(run); else stop();
+    })(t0);
+  }
+  Array.prototype.forEach.call(box.querySelectorAll('a[href="#space"]'), function (a) { a.addEventListener('click', function (ev) {
+    if (calm || flat || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    ev.preventDefault(); if (born < 1) arrive(1);
+    if (location.hash !== '#space') try { history.pushState(null, '', '#space'); } catch (_) {}
+    if (goal) { tabAt = -999; goal.tabIndex = -1; goal.focus({preventScroll: true}); } /* the next Tab, and a screen reader, go on from there */
+    carry(spot(), 3600);
+  }); });
+  function spot() { return box.offsetTop + (box.offsetHeight - innerHeight) * .9; }
+  function land() { if (location.hash === '#space' && !calm && !flat && scrollY < box.offsetHeight - innerHeight) scrollTo({top: spot(), behavior: 'instant'}); }
+  addEventListener('load', function () { setTimeout(land, 0); });
+  function scroll() {
+    if (calm) { return; }
+    var r = box.getBoundingClientRect(), span = r.height - window.innerHeight, t = !flat && span > 0 ? clamp(-r.top / span, 0, 1) : 0;
+    if (t > .02 && born < 1) arrive(1);
+    if (born === 1) {
+      mTo = clamp((t - .1) / .42, 0, 1);
+      if (mTo >= .5 && !inside) { inside = true; rest = yawTo = -.3; spin = 0; } else if (mTo < .5) inside = false;
+      if (mTo < .5 && !drag && !idle) { yawTo = normal(yawTo); yaw = normal(yaw); yawTo = 0; if (slider) slider.value = 0; }
+    }
+    box.style.setProperty('--p', t.toFixed(4)); box.classList.toggle('gone', t > .18); box.classList.toggle('in-space', t > .34); need();
+  }
+  addEventListener('scroll', scroll, {passive: true});
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { seen = en[0].isIntersecting; if (seen) need(); }, {rootMargin: '60px'}).observe(cv);
+  var rs; addEventListener('resize', function () { clearTimeout(rs); rs = setTimeout(function () { if (box.clientWidth !== W || Math.abs(cv.clientHeight - H) > 60 || short !== (innerHeight < 560)) layout(); scroll(); }, 120); });
+  if ('ResizeObserver' in window) { var high = 0; new ResizeObserver(function (en) { var v = Math.round(en[0].contentRect.height); if (high && v !== high && G.length) { clearTimeout(rs); rs = setTimeout(function () { layout(); scroll(); }, 120); } high = v; }).observe(document.querySelector('.hero')); } /* the words got taller: larger text, late letters */
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', layout);
+  if ('MutationObserver' in window) new MutationObserver(layout).observe(root, {attributes: true, attributeFilter: ['data-theme']});
+  window.NLStage = {set: function (o) { arrive(1); if ('yaw' in o) { yaw = yawTo = rest = o.yaw; } if ('m' in o) { m = mTo = o.m; } if ('view' in o) { view = prev = o.view; show(); } idle = 0; draw(); }};
+
+  var fonts = document.fonts && document.fonts.load ? Promise.all(BANDS.map(function (b) { return document.fonts.load(b.w + ' 30px "' + b.f + '"', b.t.join('')); })) : Promise.resolve();
+  function start() { /* late letters: the words are already being read, so they stay and the finished rainbow fades in */
+    if (root.classList.contains('wait')) { if (!calm) arrive(.001); } else { born = 1; m = mTo = 0; yaw = yawTo = 0; }
+    root.classList.remove('wait'); layout(); scroll(); root.classList.add('stage-on'); if (born === 1) ready(); land();
+  }
+  short = innerHeight < 560; flat = calm || short; box.classList.toggle('flat', flat); W = box.clientWidth; H = cv.clientHeight; shape();
+  Promise.race([fonts, new Promise(function (r) { setTimeout(r, 2500); })]).then(start, start);
+})();
+/* Everything below the figure. EX: example replies (the "ai" ones are real outputs, 2026-11), each with m = the same texts measured
+   with the product's ruler at build time: [five numbers, see scripts/build-site.ts]. */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EX = {"client":{"name":"Client","recv":"Would it be possible to move next week’s meeting to Thursday afternoon?","usual":"Thank you for letting me know. Thursday afternoon works well on our side. Please tell me what time suits you.","up":"Thank you very much for letting me know. Thursday afternoon would work well on our side. Could you please tell me what time would suit you?","down":"Thanks for letting me know. Thursday afternoon works for us. Just tell me what time suits you.","short":"Thank you for letting me know. Thursday afternoon works well. Please name a time.","warm":"Thank you so much for letting me know! Thursday afternoon works well on our side. Please tell me what time suits you.","m":{"usual":[1,2,0,0,20],"up":[0.667,3,0,0,26],"down":[1,0,0,0,17],"short":[1,2,0,0,14],"warm":[0.667,2,1,0,22]}},"boss":{"name":"Boss","recv":"Can we move next week’s meeting to Thursday afternoon?","usual":"Understood. Thursday afternoon is fine with me. Please let me know the time once it is set.","up":"Understood. Thursday afternoon would be fine with me. Could you please let me know the time once it is set?","down":"Got it. Thursday afternoon’s fine with me. Let me know the time once it’s set.","short":"Understood, Thursday afternoon is fine. Please let me know the time.","warm":"Understood! Thursday afternoon is fine with me. Please let me know the time once it is set.","m":{"usual":[1,1,0,0,17],"up":[0.667,2,0,0,20],"down":[1,0,0,0,15],"short":[1,1,0,0,11],"warm":[0.667,1,1,0,17]}},"senior":{"name":"Colleague","recv":"Could we push next week’s meeting to Thursday?","usual":"Sure thing! Thursday works for me. What time were you thinking?","up":"Certainly! Thursday works for me. What time would you like to start?","down":"Sure! Thursday’s fine. What time?","short":"Sure, Thursday works! What time?","warm":"Sure thing!! Thursday totally works for me! What time were you thinking?","m":{"usual":[0.333,0,1,0,11],"up":[0.333,1,1,0,12],"down":[0.333,0,1,0,5],"short":[0,0,1,0,5],"warm":[0,0,3,0,12]}},"peer":{"name":"Teammate","recv":"Want to do next week’s meeting on Thursday instead?","usual":"Sounds good! Thursday’s fine. What time?","up":"That sounds good! Thursday is fine with me. What time works for you?","down":"yep, Thursday’s good! what time?","short":"Sounds good! Thursday. What time?","warm":"Sounds great! Thursday’s totally fine! What time were you thinking?","m":{"usual":[0.333,0,1,0,6],"up":[0.333,0,1,0,13],"down":[0,0,1,1,5],"short":[0.333,0,1,0,5],"warm":[0,0,2,0,10]}},"friend":{"name":"Friend","recv":"Can we move dinner next week to Thursday?","usual":"yep! thursday works :) what time?","up":"Yes! Thursday works for me :) What time?","down":"yep thurs works :) when?","long":"yep! thursday works for dinner next week :) what time were you thinking?","warm":"yep!! thursday totally works :) what time?","m":{"usual":[0,0,1,1,5],"up":[0,0,1,0,7],"down":[0,0,0,1,4],"long":[0,0,1,1,12],"warm":[0,0,2,1,6]}}};
+  var ORDER = ['client', 'boss', 'senior', 'peer', 'friend'], NS = 'http://www.w3.org/2000/svg';
+  var POS = {client: .87, boss: .71, senior: .5, peer: .29, friend: .1}, STEP = .09;
+  function say(t) { var l = $('live'); l.textContent = ''; setTimeout(function () { l.textContent = t; }, 30); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function swap(node, set) { if (calm) { set(); return; } clearTimeout(node.nlT); node.classList.add('swap'); node.nlT = setTimeout(function () { set(); node.classList.remove('swap'); }, 150); }
+  function words(node, text) { /* the last word of a line is not left alone */
+    node.textContent = ''; var i = text.length - 3, at = 0;
+    at = text.lastIndexOf(' ', text.lastIndexOf(' ') - 1) + 1;
+    if (at && text.length - at <= 18) node.append(text.slice(0, at), el('span', 'nb', text.slice(at))); else node.textContent = text;
+  }
+
+  /* top bar: solid once the figure starts to leave */
+  var head = $('head'), stageBox = $('top');
+  function bar() { head.classList.toggle('solid', stageBox.getBoundingClientRect().bottom < innerHeight - 1 || stageBox.classList.contains('flat') && scrollY > 8); }
+  addEventListener('scroll', bar, {passive: true}); bar();
+
+  /* the notice */
+  var METERS = [['Ends in a period', 1, function (v) { return Math.round(v * 100) + '%'; }], ['Polite phrases', 4, function (v) { return String(v); }], ['“!”', 4, function (v) { return String(v); }], ['Lowercase starts', 1, function (v) { return Math.round(v * 100) + '%'; }], ['Words', 30, function (v) { return v + ' words'; }]];
+  var who = 'boss', at = 'usual', presses = 0, no = 172956, sent = false, mEls = [];
+  METERS.forEach(function (m) {
+    var row = el('div'), dt = el('dt', '', m[0]), g = el('div', 'gauge'), u = el('u'), i = el('i'), dd = el('dd');
+    g.append(u, i); row.append(dt, g, dd); $('meters').append(row); mEls.push({u: u, i: i, dd: dd});
+  });
+  ORDER.forEach(function (k) {
+    var b = el('button', '', EX[k].name); b.type = 'button'; b.style.setProperty('--c', 'var(--v-' + k + ')'); b.setAttribute('aria-pressed', k === who);
+    b.addEventListener('click', function () { if (k !== who) { who = k; at = 'usual'; presses = 0; no += 100; sent = false; render(true); } }); b.dataset.k = k; $('who').append(b);
+  });
+  function meters() {
+    var now = EX[who].m[at], base = EX[who].m.usual;
+    METERS.forEach(function (m, n) {
+      var max = m[1], o = mEls[n], a = m[2](base[n]), b = m[2](now[n]);
+      o.i.style.setProperty('--x', Math.min(1, now[n] / max)); o.i.style.setProperty('--c', 'var(--v-' + who + ')'); o.u.style.setProperty('--x', Math.min(1, base[n] / max));
+      o.dd.textContent = ''; if (a !== b) { o.dd.append(el('s', '', a.replace(/\D+$/, '') + ' → ')); } o.dd.append(b);
+    });
+  }
+  function choices() {
+    var box = $('choices'), e = EX[who]; box.textContent = '';
+    if (sent) { var again = el('button', 'choice', 'Try again'); again.type = 'button'; again.addEventListener('click', function () { sent = false; at = 'usual'; presses = 0; no += 100; render(true); box.querySelector('button').focus(); }); box.append(again); $('after').hidden = false; $('after').textContent = 'Sent. (This is a demo: nothing was actually sent.)'; return; }
+    $('after').textContent = ''; $('after').hidden = presses <= 2; if (presses > 2) $('after').append(el('span', '', 'The wording buttons work '), el('span', 'nb', 'up to 3 times per reply.'));
+    var list = [['Send as is', 'send']];
+    if (presses < 3) list.push(['More polite', 'up'], ['More casual', 'down'], e.short ? ['Shorter', 'short'] : ['Longer', 'long'], ['Warmer', 'warm']); else list.push(['Start the sample over', 'usual']);
+    list.forEach(function (c) {
+      var b = el('button', 'choice' + (c[1] === 'send' ? ' send' : ''), c[0]); b.type = 'button'; if (c[1] !== 'send' && c[1] !== 'usual') b.setAttribute('aria-pressed', at === c[1]);
+      b.addEventListener('click', function () {
+        if (c[1] === 'send') { sent = true; choices(); say('Sent. This is a demo, so nothing was actually sent.'); box.querySelector('button').focus(); return; }
+        if (c[1] === 'usual') { presses = 0; at = 'usual'; } else if (at === c[1]) return; else { at = c[1]; presses++; }
+        no += 100; render(false); var f = box.querySelector('[aria-pressed=true]') || box.querySelector('button'); if (f) f.focus({preventScroll: true});
+      }); box.append(b);
+    });
+  }
+  function render(all) {
+    var e = EX[who], d = $('draft');
+    Array.prototype.forEach.call($('who').children, function (b) { b.setAttribute('aria-pressed', b.dataset.k === who); });
+    if (all) { $('n1').textContent = ''; $('n1').append('New mail from your ' + e.name.toLowerCase() + '. ', el('span', 'nb', 'Your draft is ready.')); words($('recv'), e.recv); }
+    $('no').textContent = no; $('demo').style.setProperty('--c', 'var(--v-' + who + ')'); $('demo').style.setProperty('--tc', 'var(--t-' + who + ')');
+    swap(d, function () { d.dataset.k = who; words(d, e[at]); }); meters(); choices();
+  }
+  render(true);
+
+  /* one word against each person's own middle: what the reply says first, before and after one step */
+  var SAYS = {client: ['works well on our side', 'would work well on our side'], boss: ['is fine with me', 'would be fine with me'], senior: ['Sure thing!', 'Certainly!'], peer: ['Sounds good!', 'That sounds good!'], friend: ['yep!', 'Yes!']};
+  var rails = $('rails'), pressed = false;
+  ORDER.forEach(function (k) {
+    var row = el('div', 'row'), r = el('div', 'rail'), w = el('div', 'was'), p = el('div', 'pt'), v = el('p', 'voice', SAYS[k][0]);
+    w.append(el('i')); p.append(el('i'), el('em', '', '+1 step more polite')); r.append(w, p); v.dataset.k = k;
+    row.style.setProperty('--c', 'var(--v-' + k + ')'); row.style.setProperty('--tc', 'var(--t-' + k + ')'); w.style.setProperty('--x', POS[k]); r.style.setProperty('--x', POS[k]); r.style.setProperty('--step', STEP); p.dataset.k = k;
+    row.append(el('b', '', EX[k].name), r, v); $('rows').append(row);
+  });
+  function place() {
+    Array.prototype.forEach.call(rails.querySelectorAll('.pt'), function (p) { p.style.setProperty('--x', POS[p.dataset.k] + (pressed ? STEP : 0)); });
+    Array.prototype.forEach.call(rails.querySelectorAll('.voice'), function (v) { var t = SAYS[v.dataset.k][pressed ? 1 : 0]; if ((v.nlNext || v.textContent) !== t) { v.nlNext = t; swap(v, function () { v.textContent = t; }); } });
+    rails.classList.toggle('pressed', pressed);
+    $('press').textContent = pressed ? 'Back to “usual”' : 'Press “More polite”';
+  }
+  $('press').addEventListener('click', function () { pressed = !pressed; place(); say(pressed ? 'Each one moved one step more polite from its own usual.' : 'Back to the usual for each.'); });
+  place();
+
+  /* counting: point at a number, or at a part of the sentence */
+  var ruler = $('ruler');
+  function hot(m) { Array.prototype.forEach.call(ruler.querySelectorAll('.line [data-m]'), function (x) { x.classList.toggle('hot', m != null && x.dataset.m === m); }); }
+  ruler.addEventListener('pointerover', function (ev) { var t = ev.target.closest('[data-m]'); hot(t ? t.dataset.m : null); });
+  ruler.addEventListener('pointerleave', function () { hot(null); });
+
+  /* growing: one sentence that changes */
+  var gst = 1;
+  function grow() { var n = +$('gr').value, s = n < 60 ? 1 : 2; $('gn').textContent = n + ' emails'; $('gr').setAttribute('aria-valuetext', n + ' emails'); if (s !== gst) { gst = s; Array.prototype.forEach.call($('stages').children, function (li) { li.classList.toggle('on', +li.dataset.s === s); }); } }
+  $('gr').addEventListener('input', grow);
+  if (!calm && 'IntersectionObserver' in window) (function () { /* it plays once when it comes into view, and stops when someone takes the slider */
+    var r = $('gr'), stop = false;
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function (n) { r.addEventListener(n, function () { stop = true; }, {passive: true}); });
+    new IntersectionObserver(function (en, o) {
+      if (!en[0].isIntersecting) return; o.disconnect(); var t0 = performance.now();
+      (function run(now) { if (stop) return; var t = Math.max(0, Math.min(1, (now - t0 - 500) / 2600)); r.value = Math.round(5 + 295 * t * t); grow(); if (t < 1) requestAnimationFrame(run); })(t0);
+    }, {threshold: .7}).observe(document.querySelector('.growbox'));
+  })();
+
+  /* any AI: the five places stay where they are */
+  var stay = $('stay'), rail = el('div', 'rail'), tags = el('div', 'tags'), ab = document.querySelectorAll('#ais button');
+  ORDER.forEach(function (k) { var i = el('i'), t = el('span', '', EX[k].name); i.style.cssText = 'left:' + POS[k] * 100 + '%;--c:var(--v-' + k + ')'; t.style.cssText = 'left:' + POS[k] * 100 + '%;color:var(--t-' + k + ')'; rail.append(i); tags.append(t); });
+  stay.append(rail, tags);
+  function pick(n) { Array.prototype.forEach.call(ab, function (b, i) { b.setAttribute('aria-pressed', i === n); }); }
+  Array.prototype.forEach.call(ab, function (b, n) { b.addEventListener('click', function () { pick(n); say(b.firstChild.textContent + ': the same writing data is used to draft your replies.'); }); });
+
+  /* ticks of the blend */
+  var tk = document.querySelector('.blend .ticks');
+  for (var t = 0; t <= 20; t++) { var p = document.createElementNS(NS, 'path'), x = 40 + t * 22; p.setAttribute('d', 'M' + x + ' 78v' + (t % 5 ? -7 : -13)); tk.append(p); }
+
+  /* questions: open on a wide screen, closed on a phone; a link to one opens it */
+  var qs = document.querySelectorAll('.qa details');
+  if (innerWidth < 900) Array.prototype.forEach.call(qs, function (d) { d.open = false; });
+  function openTarget() { var d = location.hash && document.querySelector('.qa details[id="' + location.hash.slice(1).replace(/[^\w-]/g, '') + '"]'); if (d) d.open = true; }
+  addEventListener('hashchange', openTarget); openTarget();
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="#faq-"]'), function (a) { a.addEventListener('click', function () { var d = $(a.getAttribute('href').slice(1)); if (d) d.open = true; }); });
+
+  /* tabs: click, arrow keys, and a link to one of them (#install-dots) */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#tabs [role=tab]'));
+  function tab(n, focus) { tabs.forEach(function (b, i) { b.setAttribute('aria-selected', i === n); b.tabIndex = i === n ? 0 : -1; $(b.getAttribute('aria-controls')).hidden = i !== n; }); if (focus) tabs[n].focus(); }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { tab(i); });
+    b.addEventListener('keydown', function (ev) { var d = {ArrowRight: 1, ArrowLeft: -1}[ev.key]; if (d) { ev.preventDefault(); tab((i + d + tabs.length) % tabs.length, true); } else if (ev.key === 'Home' || ev.key === 'End') { ev.preventDefault(); tab(ev.key === 'Home' ? 0 : tabs.length - 1, true); } });
+  });
+  var h = /^#install-(muse|dots|duet|mac)$/.exec(location.hash); if (h) { tab(['muse', 'dots', 'duet', 'mac'].indexOf(h[1])); $('install').scrollIntoView(); }
+
+  /* copying */
+  Array.prototype.forEach.call(document.querySelectorAll('.copy'), function (b) {
+    var use = b.querySelector('use'), lab = b.querySelector('span'), back;
+    function done(text, icon) { lab.textContent = text; use.setAttribute('href', icon); say(text); clearTimeout(back); back = setTimeout(function () { lab.textContent = 'Copy'; use.setAttribute('href', '#i-copy'); }, 2200); }
+    b.addEventListener('click', function () {
+      var src = $(b.dataset.copy), text = src.textContent.trim();
+      function hand() { var r = document.createRange(); r.selectNodeContents(src); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected', '#i-copy'); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done('Copied', '#i-check'); }, hand); else hand();
+    });
+  });
+})();
+</script>
+</body>
+</html>
