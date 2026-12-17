@@ -37,7 +37,7 @@ AI に Gmail と Google ドライブをつないでおきます。
 2. AI に渡します。
    - **MUSE**：Google ドライブの「マイドライブ」のいちばん上に「NijiLingo」フォルダを作り、zip を開かずに入れて、こう送ります。「Google ドライブの「NijiLingo」フォルダ（マイドライブのいちばん上）にある nijilingo-cloud.zip を、一時フォルダに取ってきて展開し、中の skills/nijilingo/SKILL.md を読んで、そのとおりに入れてください。スキルを入れる仕組みがあれば、これからの会話でも使えるように、そこに入れてください。出た文と選択肢は、書きかえずにそのまま見せてください。」
    - **ChatGPT の dots**：チャットに zip を添付して、こう送ります。「添付した nijilingo-cloud.zip を、一時フォルダに展開し、中の skills/nijilingo/SKILL.md を読んで、そのとおりに入れてください。スキルを入れる仕組みがあれば、これからの会話でも使えるように、そこに入れてください。出た文と選択肢は、書きかえずにそのまま見せてください。」
-   - **Claude Duet**：claude.ai の「プラグイン」を開き、「追加」から「プラグインをアップロード」で zip を選びます（Duet は招待制）。
+   - **Claude Duet**：claude.ai の「プラグイン」を開き、「追加」から「プラグインをアップロード」で zip を選びます（Duet は Claude の Pro・Max・Ultra・Team プランで使えます）。
 3. 「**NijiLingo はじめる**」と送ります。
 
 ### Mac 版

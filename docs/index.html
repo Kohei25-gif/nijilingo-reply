@@ -540,7 +540,7 @@ html:not(.js) .panel{display:block;margin-bottom:44px}
 html:not(.js) .panel::before{display:block;margin-bottom:16px;font:800 1.3rem/1.5 var(--head)}
 html:not(.js) #p-muse::before{content:"MUSE"}
 html:not(.js) #p-dots::before{content:"ChatGPT の dots"}
-html:not(.js) #p-duet::before{content:"Claude Duet（招待制）"}
+html:not(.js) #p-duet::before{content:"Claude Duet（Pro・Teamなど）"}
 html:not(.js) #p-mac::before{content:"Mac のアプリ"}
 @media (max-width:759px){html:not(.js) .hero{bottom:auto}html:not(.js) .bow{width:178%;height:auto;top:190px;bottom:auto}}
 html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.turn,.dims,.cue,.space .can){display:none}
@@ -586,7 +586,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
       <p class="lead"><span class="nb">相手ごとの距離感まで</span><span class="nb">再現するので、</span><span class="nb">ほとんど</span><span class="nb">手直しせずに</span><span class="nb">送れます。</span><span class="nb">毎日の返信が、ぐっと楽になります。</span></p>
       <p class="lead why"><span class="nb">特許技術で、あなたの書き方を</span><span class="nb">精密に再現。</span><span class="nb">使えば使うほど、</span><span class="nb">あなたの分身に近づきます。</span></p>
       <p class="acts"><a class="btn" id="dive" href="#space"><span class="inn">しくみを見る</span><span class="onn">つづきを見る</span><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></a><a class="btn ghost" href="#install">無料で入れてみる</a></p>
-      <p class="fact"><span class="nb">Gmail と、</span><span class="nb">MUSE（MetaのAI）・</span><span class="nb">ChatGPT dots</span><span class="nb">（Proなど）・</span><span class="nb">Claude Duet</span><span class="nb">（招待制）で</span><span class="nb">使えます。</span><span class="nb">利用無料・</span><span class="nb">会員登録も不要です。</span></p>
+      <p class="fact"><span class="nb">Gmail と、</span><span class="nb">MUSE（MetaのAI）・</span><span class="nb">ChatGPT dots</span><span class="nb">（Proなど）・</span><span class="nb">Claude Duet</span><span class="nb">（Pro・Teamなど）で</span><span class="nb">使えます。</span><span class="nb">利用無料・</span><span class="nb">会員登録も不要です。</span></p>
     </div>
     <p class="cue" id="cue"><a href="#space"><span class="tell"><span class="nb can">虹は<span class="byhand">ドラッグして</span><span class="byfinger">指で</span>回せます。</span><span class="nb">下へスクロールすると、</span><span class="nb">虹が「相手ごとの座標」に変わります。</span></span><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></a></p>
     <label class="turn"><span>回転させる</span><input type="range" id="turn" min="-100" max="100" value="0" step="1" aria-label="回転スライダー。中央で虹の形になり、左右に動かすと相手ごとに分かれます。"></label>
@@ -732,7 +732,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
     <div class="tabs" role="tablist" aria-label="導入するAIを選択" id="tabs">
       <button role="tab" id="t-muse" aria-controls="p-muse" aria-selected="true">MUSE<small>Meta・無料あり</small></button>
       <button role="tab" id="t-dots" aria-controls="p-dots" aria-selected="false" tabindex="-1">ChatGPT dots<small>Pro・Businessなど</small></button>
-      <button role="tab" id="t-duet" aria-controls="p-duet" aria-selected="false" tabindex="-1">Claude Duet<small>招待制</small></button>
+      <button role="tab" id="t-duet" aria-controls="p-duet" aria-selected="false" tabindex="-1">Claude Duet<small>Pro・Teamなど</small></button>
       <button role="tab" id="t-mac" aria-controls="p-mac" aria-selected="false" tabindex="-1">Macアプリ<small>ChatGPT・Claude</small></button>
     </div>
     <div class="panel" role="tabpanel" id="p-muse" aria-labelledby="t-muse">
@@ -755,7 +755,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
       </ol>
     </div>
     <div class="panel" role="tabpanel" id="p-duet" aria-labelledby="t-duet" hidden>
-      <p class="need">Claude Duet は、Pro・Max・Ultra プランのうち、招待された方から<span class="nb">順次利用できます。</span></p>
+      <p class="need">Claude Duet は、Claude の Pro・Max・Ultra・Team プランで利用できます（無料版では現在使えません。Team プランは、管理者が有効にしている場合に使えます）。詳しくは <a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">Claude の公式ヘルプ</a>（英語）を<span class="nb">ご覧ください。</span></p>
       <ol class="steps">
         <li><p><b>Claude に Gmail と Google ドライブを<span class="nb">連携します。</span></b></p><p>すでに連携済みなら次へ<span class="nb">進みます。</span></p></li>
         <li><p><b>プラグインの zip ファイルをダウンロー<span class="nb">ドします。</span></b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
