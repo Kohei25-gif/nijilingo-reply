@@ -559,7 +559,8 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
 @media (max-width:759px){.top nav .lang{display:none}}
 .foot ul a[lang]{font-weight:700}
 .hero .lead,.hero .fact{max-width:44rem;margin-inline:auto;text-wrap:balance}
-.row b,.meters dt{white-space:nowrap}
+.row b,.meters dt,.lines dt{white-space:nowrap}
+@media (min-width:760px){.lines>div{grid-template-columns:6.6em minmax(0,1fr)}}
 @media (min-width:900px){.row{grid-template-columns:6.4em minmax(0,1fr) 20.5em}.meters>div{grid-template-columns:9.4em minmax(0,1fr) 7.6em}}
 @media (max-width:759px){.who{flex-wrap:wrap}.who button{flex:0 1 auto;padding:4px 13px;white-space:nowrap}.meters>div{grid-template-columns:9em minmax(0,1fr) 5.2em}}
 </style>
