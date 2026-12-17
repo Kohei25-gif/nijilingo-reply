@@ -18,6 +18,8 @@ AI でも敬語やタメ口は書けます。でも、それはあなたの書�
 
 下書きのお手本は、その人に実際に送った文です。直して使った文が、次のお手本になります。
 
+英語のメールにも使えます（クラウド版 0.3.29 から）。英語では、短縮形（I'm / I am）、文頭の小文字、あいさつと結びの形、Please や Thank you の使い方などを、相手ごとに数えます。
+
 くわしくは [案内ページ](https://kohei25-gif.github.io/nijilingo-reply/) へ。
 
 ## 入れ方
@@ -139,6 +141,8 @@ NijiLingo drafts replies the way you write to each person. From the emails you h
 A draft starts from where you usually are with that person. That position is a weighted blend of how you reply in this kind of situation and how you reply to the person overall, and it is passed to the model as numbers. This is patented in Japan (Japanese Patent No. 7873950). Using NijiLingo is free under the [terms](LICENSE.md); it is not a license to redistribute it, to build it into other products or services, or to practise the patent in any other way. To license the technology, write to work@benystudio.net.
 
 The cloud edition runs inside your AI agent's own cloud workspace (MUSE, ChatGPT dots, Claude Duet) and keeps your data in your own Google Drive; once a week it sends usage numbers (no text, names or addresses) to the operator. The Mac edition keeps everything on your Mac and sends nothing. NijiLingo itself makes no network connections: your AI reads the mail, writes the text and sends it. Tuned for Japanese.
+
+English mail (cloud edition, 0.3.29 and later): NijiLingo also learns how you write in English. For each recipient it counts things like contractions (I'm vs. I am), sentences starting in lowercase, how you open and sign off, "please", "thank you" vs. "thanks", and softening phrases: 203 features, counted by rules. Say "Start NijiLingo" to your agent and the setup, notices and choices are shown in English. Ask for a draft, then say "more polite", "more casual", "warmer", "cooler", "shorter" or "longer"; each step is computed from how you have actually written to that person.
 
 Install: see the steps above (cloud: `nijilingo-cloud.zip` from Releases; Mac ChatGPT app: the one-line installer; Mac Claude app, beta: `nijilingo.mcpb`).
 

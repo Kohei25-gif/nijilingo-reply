@@ -1,6 +1,6 @@
 ---
 name: nijilingo
-description: NijiLingo クラウド版を入れた本人の、メールやメッセージへの返信の下書きを作るときに使う（本人がどう返すかだけを言ったときも、こちらからメールの話を始めたときも、同じ会話で続けて返すときも）。ほかに「NijiLingo はじめる」、「同じ人？」の知らせへの答え、返信案の変更・送信・採用、新着メールの返信案を先に作る設定（先回り）、「NijiLingo 感想を送る」のときに使う。NijiLingo はこのエージェントの作業場所で1回ずつ動くプログラムで、返信の作り方はこの文書の「返信を作る」にある。
+description: NijiLingo クラウド版を入れた本人の、メールやメッセージへの返信の下書きを作るときに使う（本人がどう返すかだけを言ったときも、こちらからメールの話を始めたときも、同じ会話で続けて返すときも）。ほかに「NijiLingo はじめる」、「同じ人？」の知らせへの答え、返信案の変更・送信・採用、新着メールの返信案を先に作る設定（先回り）、「NijiLingo 感想を送る」のときに使う。NijiLingo はこのエージェントの作業場所で1回ずつ動くプログラムで、返信の作り方はこの文書の「返信を作る」にある。 Start NijiLingo, draft and adjust email replies in English or Japanese, and handle feedback.
 ---
 
 # NijiLingo（クラウド版）
@@ -10,6 +10,8 @@ NijiLingo は、このエージェントのクラウドのコンピューター�
 `<NL>` は、dots なら `/workspace/shared/nijilingo`、MUSE なら `~/workspace/nijilingo`、Claude（Duet・チャット・Cowork）なら `~/duet/nijilingo`、ほかのエージェントなら `~/nijilingo`。`<NL>` が無いとき（はじめて、作業場所の入れ替わり、会話ごとに作業場所が新しくなる AI の新しい会話）は、先に「1. 置き場所」を読む。
 
 ## 返信を作る
+
+**Language** — Apply the same steps to English and Japanese. Use the language of the first start phrase for all notices, choices, confirmation, feedback, sync and weekly statistics messages. Use returned wording when available and translate any remaining fixed examples for the user. Never translate the sender’s text, command names, codes or JSON keys. Use the email language for the draft. Pass the author’s own message in receivedStart. If the user and email languages differ, show a close back-translation and a brief impression below the draft. In keep include backTranslation and impression for each displayed draft, including first as an object when revised. They never enter the outgoing text. “Send as is” requires the same explicit approval of the displayed draft and destination as 「このまま送信」. “Don’t send” stops sending.
 
 本人のメールやメッセージへの返信は、下書きを見せる前に必ず `brief` を呼び、返った材料で書く（こちらからメールの話を始めたときも、同じ会話の次の返信も、はじめての相手も。取り込みは先に要らない）。本人がどう返すかをもう言っているなら、メールを読むのと同じ手順で呼ぶ。以前「いいえ」を選んだ人には、その希望を引き継ぐ。
 
@@ -85,7 +87,7 @@ var p=load('nijilingo'), k=p?Function(p+';return nl')().decide(load,'191967-4821
 - `channel`：`gmail`・`line`・`discord`・`other`。
 - `responseActs`：この返信ですること（1つ以上）。`accept` 引き受ける／`decline` 断る／`answer` 答える／`acknowledge` 了解／`thank` お礼／`request` 頼む／`defer` 保留／`question` 聞き返す／`apology` 謝る／`greeting` 挨拶／`report` 報告／`other`。
 - `receivedStart`：受信文のはじめ（保存されない）。はじめての相手の語体を決めるのに使う。本人が「タメ口で」「敬語で」と言ったときは `"register":"casual"`（または `"polite"`）も入れる。
-- 日本語のほかで返すときは `"targetLanguage":"English"` のように入れる（このときは番号の無い返事になる）。
+- 英語のメールでも同じ番号と操作を使う。英語・日本語は受信文から判定する。言葉での同時調整（warmer and shorter など）も同じ together に全文を渡す。
 - 裏のタスクだけ、そのメールのメッセージ ID を `mailId` に入れる。
 
 ### 返事の使い方
@@ -185,9 +187,9 @@ NIJILINGO_EDITION=cloud NIJILINGO_TOOLS=fast node <NL>/mcp.mjs --call <道具名
 
 ## 4. はじめて（同意と取り込み）
 
-「NijiLingo はじめる」、または返信を頼まれて相手がまだ一人もいないとき：
+「NijiLingo はじめる」か “Start NijiLingo”、または初回の返信依頼で相手がいないとき。For “Start NijiLingo” or another English start, prefix both lab_start commands (first and consent) with NIJILINGO_OPENING=en. For a Japanese start use NIJILINGO_OPENING=ja. Never ask which language.Yes で同意、Stop で中止。取り込みでは日英を混ぜてよい。言語判定はプログラムに任せる。
 
-1. 「1. 置き場所」のとおりにプログラムを入れ直してから、`lab_start` を `--args '{}'` で呼ぶ。`sync` があれば、その `text` のとおりにする（データを探す `restore` は見せる前に、`save` は見せたあとに）。初回取り込みが必要なら `message` を書かれたとおりに見せ、続けて `choices` を押せる選択肢として出し（このアプリに無ければ短い一覧）、答えを待つ。
+1. 「1. 置き場所」のとおりにプログラムを入れ直してから、`lab_start` を上の環境変数と `--args '{}'` で呼ぶ。`sync` があれば、その `text` のとおりにする（データを探す `restore` は見せる前に、`save` は見せたあとに）。初回取り込みが必要なら `message` を書かれたとおりに見せ、続けて `choices` を押せる選択肢として出し（このアプリに無ければ短い一覧）、答えを待つ。
 2. 本人が「はい」を押すか言葉で同意したら、押した文字か本人の言葉そのままを `allow.words` に入れて `lab_start` をもう一度呼ぶ。「やめる」か断ったら止める（何も残らない）。
 3. `next` のとおり、このエージェントの Gmail で本人の送ったメールを読み、相手ごとに `lab_personal_import` を呼ぶ。Gmail がつながっていなければ、つなぐよう本人に頼む。双方がやりとりした送ったメールが1通も無ければ、`lab_start` を `import:{none:true}` で呼び、返事の `next` のとおりにする（夜のタスクを聞かずに作り、「まだ材料になるメールが無いので」で始まる `message` だけを見せる。タスクの指示文には「5」のとおり置き場所と呼び方などを書き込む）。
 4. 終わったら `lab_start` をもう一度。以後は返事のとおり。
