@@ -20,7 +20,7 @@ AI でも敬語やタメ口は書けます。でも、それはあなたの書�
 
 下書きのお手本は、その人に実際に送った文です。直して使った文が、次のお手本になります。
 
-英語のメールにも使えます（クラウド版 0.3.29 から）。英語では、短縮形（I'm / I am）、文頭の小文字、あいさつと結びの形、Please や Thank you の使い方などを、相手ごとに数えます。
+英語のメールにも使えます（クラウド版は 0.3.29 から、Mac 版は 0.3.32 から）。英語では、短縮形（I'm / I am）、文頭の小文字、あいさつと結びの形、Please や Thank you の使い方などを、相手ごとに数えます。
 
 くわしくは [案内ページ](https://kohei25-gif.github.io/nijilingo-reply/) へ。
 
@@ -169,8 +169,12 @@ A draft starts from where you usually are with that person. That position is a w
 
 The cloud edition runs inside your AI agent's own cloud workspace (MUSE, ChatGPT dots, Claude Duet) and keeps your data in your own Google Drive; once a week it sends usage numbers (no text, names or addresses) to the operator. The Mac edition keeps everything on your Mac and sends nothing. NijiLingo itself makes no network connections: your AI reads the mail, writes the text and sends it. Tuned for Japanese.
 
-English mail (cloud edition, 0.3.29 and later): NijiLingo also learns how you write in English. For each recipient it counts things like contractions (I'm vs. I am), sentences starting in lowercase, how you open and sign off, "please", "thank you" vs. "thanks", and softening phrases: 191 items, counted by rules. Say "Start NijiLingo" to your agent and the setup, notices and choices are shown in English. Ask for a draft, then say "more polite", "more casual", "warmer", "cooler", "shorter" or "longer"; each step is computed from how you have actually written to that person.
+English mail (cloud edition 0.3.29 and later, Mac edition 0.3.32 and later): NijiLingo also learns how you write in English. For each recipient it counts things like contractions (I'm vs. I am), sentences starting in lowercase, how you open and sign off, "please", "thank you" vs. "thanks", and softening phrases: 191 items, counted by rules. Say "Start NijiLingo" to your agent and the setup, notices and choices are shown in English. Ask for a draft, then say "more polite", "more casual", "warmer", "cooler", "shorter" or "longer"; each step is computed from how you have actually written to that person.
 
-Install: see the steps above (cloud: `nijilingo-cloud.zip` from Releases; Mac ChatGPT app: the one-line installer; Mac Claude app, beta: `nijilingo.mcpb`).
+Install:
+
+- Cloud edition (MUSE, ChatGPT dots, Claude Duet): download `nijilingo-cloud.zip` from [Releases](https://github.com/Kohei25-gif/nijilingo-reply/releases/latest) and hand it to your agent.
+- Mac, ChatGPT desktop app: open Terminal, paste `curl -fsSL https://raw.githubusercontent.com/Kohei25-gif/nijilingo-reply/main/install.sh | sh` and press return. Quit ChatGPT and open it again, then send "@NijiLingo Start NijiLingo" in a new chat.
+- Mac, Claude desktop app (beta): download [nijilingo.mcpb](https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo.mcpb), double-click it and press Install in Claude, then send "Start NijiLingo" in a new chat.
 
 This repository has the installer, the documentation and the released builds. The source code is not published.
