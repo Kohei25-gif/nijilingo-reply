@@ -1,0 +1,30 @@
+{
+  "name": "nijilingo",
+  "version": "0.3.31",
+  "description": "メールやチャットの返信を、自分の代わりに書きます。上司には「承知いたしました」、友達には「りょ」。その人との距離感まで合わせるので、ほとんど直さずに送れます。使えば使うほど、より自分の分身になります。",
+  "author": {
+    "name": "NijiLingo"
+  },
+  "homepage": "https://github.com/Kohei25-gif/nijilingo-reply",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "NijiLingo",
+    "shortDescription": "もう一人の自分が返信を書く",
+    "longDescription": "メールやチャットの返信を、自分の代わりに書きます。上司には「承知いたしました」。友達には「りょ」。NijiLingo は、今まで送ったメールを相手ごとに269項目で数えます。です・ますの割合、尊敬語、「！」の数、「様」か「さん」かまで数えます。数えるのは AI ではなくルールです。その数字から、その人へのいつもの書き方を特許の技術（特許第7873950号）でつくるので、ほとんど直さずに送れます。使えば使うほど、より自分の分身になります。NijiLingo は、このエージェントのクラウドの作業場所の中で動きます。書き方のデータは、あなたの Google ドライブの「NijiLingo」フォルダに置きます（作業場所にはその写しを置きます）。NijiLingo 自体はインターネットにつながりません。運営にはメールの中身は届きません。メール本文・名前・メールアドレスは送られず、サービス改善のため、利用回数などの統計データ（数字）だけを週に1回送信します。使うアプリは自分で選べます。送るのは本人が決めたときだけです。",
+    "developerName": "NijiLingo",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "logo": "./assets/nijilingo.png",
+    "composerIcon": "./assets/nijilingo.png",
+    "brandColor": "#667eea",
+    "websiteURL": "https://github.com/Kohei25-gif/nijilingo-reply",
+    "privacyPolicyURL": "https://github.com/Kohei25-gif/nijilingo-reply/blob/main/PRIVACY.md",
+    "defaultPrompt": [
+      "NijiLingo はじめる",
+      "NijiLingo でこのメールに返信して"
+    ]
+  }
+}
