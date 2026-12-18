@@ -589,7 +589,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
       <p class="lead"><span class="nb">相手ごとの距離感まで</span><span class="nb">再現するので、</span><span class="nb">ほとんど</span><span class="nb">手直しせずに</span><span class="nb">送れます。</span><span class="nb">毎日の返信が、ぐっと楽になります。</span></p>
       <p class="lead why"><span class="nb">特許技術で、あなたの書き方を</span><span class="nb">精密に再現。</span><span class="nb">使えば使うほど、</span><span class="nb">あなたの分身に近づきます。</span></p>
       <p class="acts"><a class="btn" id="dive" href="#space"><span class="inn">しくみを見る</span><span class="onn">つづきを見る</span><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></a><a class="btn ghost" href="#install">無料で入れてみる</a></p>
-      <p class="fact"><span class="nb">Gmail と、</span><span class="nb">MUSE（MetaのAI）・</span><span class="nb">ChatGPT dots</span><span class="nb">（Proなど）・</span><span class="nb">Claude Duet</span><span class="nb">（Pro・Teamなど）で</span><span class="nb">使えます。</span><span class="nb">利用無料・</span><span class="nb">会員登録も不要です。</span></p>
+      <p class="fact"><span class="nb">メールやチャットの返信に、</span><span class="nb">MUSE（MetaのAI）・</span><span class="nb">ChatGPT dots</span><span class="nb">（Proなど）・</span><span class="nb">Claude Duet</span><span class="nb">（Pro・Teamなど）で</span><span class="nb">使えます。</span><span class="nb">利用無料・</span><span class="nb">会員登録も不要です。</span></p>
     </div>
     <p class="cue" id="cue"><a href="#space"><span class="tell"><span class="nb can">虹は<span class="byhand">ドラッグして</span><span class="byfinger">指で</span>回せます。</span><span class="nb">下へスクロールすると、</span><span class="nb">虹が「相手ごとの座標」に変わります。</span></span><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></a></p>
     <label class="turn"><span>回転させる</span><input type="range" id="turn" min="-100" max="100" value="0" step="1" aria-label="回転スライダー。中央で虹の形になり、左右に動かすと相手ごとに分かれます。"></label>
@@ -741,7 +741,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
     <div class="panel" role="tabpanel" id="p-muse" aria-labelledby="t-muse">
       <p class="need">MUSE は Meta が提供するAIです。基本機能の多くは無料で、iPhone・AndroidアプリおよびWeb（muse.ai）から使えます。詳しくは <a href="https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/">Meta の公式案内</a>を<span class="nb">ご覧ください。</span></p>
       <ol class="steps">
-        <li><p><b>MUSE に Gmail と Google ドライブを<span class="nb">連携します。</span></b></p><p>すでに連携済みなら次へ<span class="nb">進みます。</span></p></li>
+        <li><p><b>MUSE に Google ドライブと使いたい<span class="nb">アプリをつなぎます。</span></b></p><p>すでに連携済みなら次へ<span class="nb">進みます。</span></p></li>
         <li><p><b>プラグインの zip ファイルをダウンロー<span class="nb">ドします。</span></b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
         <li><p><b>Google ドライブの「マイドライブ」直下に「NijiLingo」フォルダを作り、zip ファイルを解凍せずそのまま<span class="nb">入れます。</span></b></p><p>スマホの場合は、Google ドライブアプリの「＋」からフォルダを作成し、zip をアップロー<span class="nb">ドしてください。</span></p></li>
         <li><p><b>MUSE のチャットに、下の文章をそのままコピーして<span class="nb">送ります。</span></b></p><p>面倒な設定作業は MUSE が自動で<span class="nb">行います。</span></p><div class="msg"><p id="m1">Google ドライブの「NijiLingo」フォルダ（マイドライブのいちばん上）にある nijilingo-cloud.zip を、一時フォルダに取ってきて展開し、中の skills/nijilingo/SKILL.md を読んで、そのとおりに入れてください。スキルを入れる仕組みがあれば、これからの会話でも使えるように、そこに入れてください。出た文と選択肢は、書きかえずにそのまま<span class="nb">見せてください。</span></p><button type="button" class="copy" data-copy="m1"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>コピー</span></button></div></li>
@@ -751,7 +751,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
     <div class="panel" role="tabpanel" id="p-dots" aria-labelledby="t-dots" hidden>
       <p class="need">dots は、ChatGPT の Pro・Business・Enterprise プラン等で利用できます（無料版では現在使えません）。Plus プランでも順次対応が進んでいます（※Pro・Plus は18歳以上対象）。詳しくは <a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot">OpenAI の公式ヘルプ</a>（英語）を<span class="nb">ご覧ください。</span></p>
       <ol class="steps">
-        <li><p><b>dots に Gmail と Google ドライブを<span class="nb">連携します。</span></b></p><p>すでに連携済みなら次へ<span class="nb">進みます。</span></p></li>
+        <li><p><b>dots に Google ドライブと使いたい<span class="nb">アプリをつなぎます。</span></b></p><p>すでに連携済みなら次へ<span class="nb">進みます。</span></p></li>
         <li><p><b>プラグインの zip ファイルをダウンロー<span class="nb">ドします。</span></b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
         <li><p><b>dots のチャットに zip ファイルを添付し、下の文章をそのまま<span class="nb">送ります。</span></b></p><p>設定作業は dots が自動で<span class="nb">行います。</span></p><div class="msg"><p id="m2">添付した nijilingo-cloud.zip を、一時フォルダに展開し、中の skills/nijilingo/SKILL.md を読んで、そのとおりに入れてください。スキルを入れる仕組みがあれば、これからの会話でも使えるように、そこに入れてください。出た文と選択肢は、書きかえずにそのまま<span class="nb">見せてください。</span></p><button type="button" class="copy" data-copy="m2"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>コピー</span></button></div></li>
         <li><p><b><span class="nb">「NijiLingo はじめる」</span>と<span class="nb">送ります。</span></b></p><p>説明を読んで「はい」と答えると、過去の送信メールから相手ごとの書き方を分析し始めます。「設定が完了しました。」と表示されたら<span class="nb">完了です。</span></p></li>
@@ -760,7 +760,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
     <div class="panel" role="tabpanel" id="p-duet" aria-labelledby="t-duet" hidden>
       <p class="need">Claude Duet は、Claude の Pro・Max・Ultra・Team プランで利用できます（無料版では現在使えません。Team プランは、管理者が有効にしている場合に使えます）。詳しくは <a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">Claude の公式ヘルプ</a>（英語）を<span class="nb">ご覧ください。</span></p>
       <ol class="steps">
-        <li><p><b>Claude に Gmail と Google ドライブを<span class="nb">連携します。</span></b></p><p>すでに連携済みなら次へ<span class="nb">進みます。</span></p></li>
+        <li><p><b>Claude に Google ドライブと使いたい<span class="nb">アプリをつなぎます。</span></b></p><p>すでに連携済みなら次へ<span class="nb">進みます。</span></p></li>
         <li><p><b>プラグインの zip ファイルをダウンロー<span class="nb">ドします。</span></b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
         <li><p><b>claude.ai の「プラグイン」を開き、「追加」→「プラグインをアップロード」から zip ファイルを<span class="nb">選びます。</span></b></p></li>
         <li><p><b>Duet のチャットで<span class="nb">「NijiLingo はじめる」</span>と<span class="nb">送ります。</span></b></p><p>説明を読んで「はい」と答えると、過去の送信メールから相手ごとの書き方を分析し始めます。「設定が完了しました。」と表示されたら<span class="nb">完了です。</span></p></li>
@@ -775,7 +775,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
           <ol class="steps"><li><p><b><a href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo.mcpb">nijilingo.mcpb をダウンロード</a>して<span class="nb">ダブルクリックします。</span></b></p><p>※「署名のない拡張機能」という警告画面が<span class="nb">出ます。</span></p></li><li><p><b>Claude の画面で「インストール」を押し、新しいチャットで<span class="nb">「NijiLingo はじめる」</span>と<span class="nb">送ります。</span></b></p><p>説明を読んで「はい」と答えると分析が始まり、「設定が完了しました。」と表示されたら<span class="nb">完了です。</span></p></li></ol></div>
       </div>
     </div>
-    <p class="fine help">※新着の自動チェックと直接送信に対応しているのは Gmail のみです。他のメールや LINE でも、届いた文章をチャットに貼れば返信案を作れます。うまくいかないときは、GitHub の<a href="https://github.com/Kohei25-gif/nijilingo-reply/issues">「感想・困ったとき」</a>から<span class="nb">ご相談ください。</span></p>
+    <p class="fine help">※Gmail・Outlook・Teams のメッセージから返信案を作れます。ほかのアプリの文も貼って頼めます。うまくいかないときは、GitHub の<a href="https://github.com/Kohei25-gif/nijilingo-reply/issues">「感想・困ったとき」</a>から<span class="nb">ご相談ください。</span></p>
   </div>
 </section>
 
@@ -813,7 +813,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
       <details open><summary>お金はかかりますか？<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>NijiLingo 自体は無料で、会員登録も不要です。お使いのAIサービスの利用料だけがかかります。</p></details>
       <details open><summary>仕事のメールでも使えますか？<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>はい、個人でも仕事でも無料で使えます。会社のメールを連携する場合は、AIにメールを読ませてよいか、事前に社内規定を<span class="nb">ご確認ください。</span></p></details>
       <details open><summary><span>Windows やスマホでも<span class="nb">使えますか？</span></span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>クラウド版はAIのクラウド上で動くため、MUSE や dots が使えれば Windows でもスマホでも利用できます（端末へのインストール不要）。Mac版は<span class="nb">Mac専用です。</span></p></details>
-      <details open><summary><span>LINE や Gmail 以外のメールでも<span class="nb">使えますか？</span></span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>新着の自動チェックと直接送信は現在 Gmail のみ対応です。LINE や他のメールは、届いた文章をコピーして「NijiLingo で返信して」と頼めば返信案を<span class="nb">作れます。</span></p></details>
+      <details open><summary><span>LINE や Gmail 以外のメールでも<span class="nb">使えますか？</span></span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>クラウド版は Outlook・Teams などでも使えます。LINE や WhatsApp は、書き出したファイルからいつもの書き方を<span class="nb">覚えます。</span></p></details>
       <details open><summary><span>勝手にメールを送ってしまうことは<span class="nb">ありませんか？</span></span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>ありません。送信されるのは「このまま送信」ボタンを押したときと、チャットで送信を<span class="nb">指示したときだけです。</span></p></details>
       <details open><summary><span>初めてやりとりする相手には<span class="nb">どう書きますか？</span></span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>あなたのふだんの書き方をベースにし、敬語かタメ口かは届いたメールのトーンに合わせます。その返信が、その相手への最初のお手本になります。なお、お手本が少ないうちは「もう少し丁寧に」を押しても数値計算ができないことがあり、その場合は「一段だけ丁寧にして」とAIへ言葉で指示して<span class="nb">調整します。</span></p></details>
       <details open><summary>「同じ人？」と確認されました。<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>過去にやりとりした人と同じような名前で、初めてのメールアドレスから届いたときに確認します。「同じ人」と答えると、そのメールアドレスにもこれまでの書き方データが<span class="nb">適用されます。</span></p></details>

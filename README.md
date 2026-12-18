@@ -2,7 +2,7 @@
 
 English: [guide page](https://kohei25-gif.github.io/nijilingo-reply/en/) · [summary below](#english)
 
-メールの返信を、自分の代わりに書くプラグインです（MUSE・ChatGPT・Claude 用）。
+メールやチャットの返信を、自分の代わりに書くプラグインです（MUSE・ChatGPT・Claude 用）。
 
 上司には「承知いたしました」。友達には「りょ」。
 
@@ -35,7 +35,18 @@ NijiLingo には2つの版があります。
 
 ### クラウド版
 
-AI に Gmail と Google ドライブをつないでおきます。
+AI に Google ドライブと使いたいアプリをつなぎます。送った文を覚えるアプリは自分で選べます。
+
+| クラウド版で使うもの | 返信案の作り方 |
+|---|---|
+| Gmail と MUSE・ChatGPT dots | 新着を見て案を作ります。送る前に本人が確認します。 |
+| Outlook・Teams と dots・Claude | 1対1の会話に返信できます。dots では新着を確認する間隔も選べます。 |
+| Slack・Google Chat | AI が読める会話から作ります。返信には Slack 公式 MCP または Google Chat の送信権限が必要です。 |
+| LINE・WhatsApp | 1対1のトークを書き出したテキストから、いつもの書き方を覚えます。 |
+| Messenger・Instagram・Discord・Slack | 1対1の会話を書き出した JSON を使えます。Discord は送った文だけが対象です。 |
+| ほかのアプリ | チャットに届いた文を貼って頼めます。 |
+
+保存が許された接続で、本人として返信でき、宛先と結果を確認できるときだけ、送信ボタンが出ます。
 
 1. [nijilingo-cloud.zip](https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip) をダウンロードします。
 2. AI に渡します。
@@ -69,7 +80,7 @@ Node.js などは要りません。ChatGPT アプリに入っているものを�
 
 ## 使い方
 
-「NijiLingo はじめる」と送ると、何のデータを作ってどこに置くかの説明が出ます。いいと思ったらそう答えてください。AI があなたの送ったメールを読んで、相手ごとに数えます。
+「NijiLingo はじめる」と送ると、何のデータを作ってどこに置くかの説明が出ます。いいと思ったらそう答えてください。AI があなたの送った文を読んで、相手ごとに数えます。
 
 クラウド版では、そのあと AI が、選んだ間隔（15分・30分・1時間など）で新しいメールを見て、返信がいるものだけ返信案を作って知らせます。前にメールを送ったことのある人には、その人への書き方で。はじめての人には、あなたがいつも書く書き方で（敬語かタメ口かは届いたメールに合わせます）。送ったメールは毎日夜にデータに足されます。
 
@@ -94,7 +105,7 @@ Node.js などは要りません。ChatGPT アプリに入っているものを�
 | 置き場所 | あなたの Google ドライブの「NijiLingo」フォルダ。いま使っている AI の作業場所に写し | その Mac の `~/Library/Application Support/NijiLingoPlugin` |
 | 運営に届くもの | 利用回数などの数字だけを週に1回（本文・名前・メールアドレスは送りません） | 何も届きません |
 
-中身は、送ったメール（返信だったときは元のメールも）、そこから数えた相手ごとの書き方、相手の名前とメールアドレス、決めた返信などです。次の返信のお手本にするために置いています。
+中身は、送った文（返信だったときは相手の文も）、そこから数えた相手ごとの書き方、相手の名前とメールアドレス、決めた返信などです。次の返信のお手本にするために置いています。
 
 NijiLingo 自体はインターネットにつながりません。返信を書くときは、数えた書き方とお手本の文を、いつもの AI に渡します。メールを読んで文を書くのも、送るのも、その AI です。くわしくは [プライバシーポリシー](PRIVACY.md) に書きました。
 
@@ -138,9 +149,21 @@ NijiLingo を入れて使うと、[利用条件](LICENSE.md) に同意したこ�
 
 ## English
 
+Connect Google Drive and choose which apps NijiLingo can learn from. You can also paste a message and ask for a draft.
+
+| Cloud edition | Where drafts come from |
+|---|---|
+| Gmail with MUSE or ChatGPT dots | Get drafts for new mail and review them before sending. |
+| Outlook or Teams with dots or Claude | Reply to a direct message. In dots, you can also choose how often to check for messages. |
+| Slack or Google Chat | Draft from chats your AI can read. Sending requires permission in the official Slack MCP or Google Chat. |
+| LINE or WhatsApp | Share a plain text export of a one-to-one chat to teach NijiLingo your style. |
+| Messenger, Instagram, Discord or Slack | Use a direct conversation exported as JSON. Discord exports include only your own messages. |
+
+The send button appears only when the connection allows storage, can reply as you and can verify the recipient and the result.
+
 Guide page in English (how it works, a sample to try, install steps): https://kohei25-gif.github.io/nijilingo-reply/en/
 
-NijiLingo drafts replies the way you write to each person. From the emails you have sent, it counts 269 features separately for each recipient: how often you end sentences in desu/masu, honorifics, whether you use a full stop, how many exclamation marks you stack, "w" or "笑", "-sama" or "-san". The counting is rule-based (morphological analysis), not done by a model, so the same text always gives the same numbers.
+NijiLingo drafts replies the way you write to each person. From the messages you have sent, it counts 269 features separately for each recipient: how often you end sentences in desu/masu, honorifics, whether you use a full stop, how many exclamation marks you stack, "w" or "笑", "-sama" or "-san". The counting is rule-based (morphological analysis), not done by a model, so the same text always gives the same numbers.
 
 A draft starts from where you usually are with that person. That position is a weighted blend of how you reply in this kind of situation and how you reply to the person overall, and it is passed to the model as numbers. This is patented in Japan (Japanese Patent No. 7873950). Using NijiLingo is free under the [terms](LICENSE.md); it is not a license to redistribute it, to build it into other products or services, or to practise the patent in any other way. To license the technology, write to work@benystudio.net.
 

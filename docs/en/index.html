@@ -601,7 +601,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
       <p class="lead">It follows how you write to each person, so there is less to fix before you send.</p>
       <p class="lead why">A patented method turns your writing habits into numbers for your AI.</p>
       <p class="acts"><a class="btn" id="dive" href="#space"><span class="inn">See how it works</span><span class="onn">Keep reading</span><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></a><a class="btn ghost" href="#install">Install for free</a></p>
-      <p class="fact">For Gmail, with <span class="nb">MUSE (Meta’s AI),</span> <span class="nb">ChatGPT dots</span> or <span class="nb">Claude Duet.</span> <span class="nb">Free to use.</span> <span class="nb">No sign-up.</span></p>
+      <p class="fact">For email and chat with <span class="nb">MUSE (Meta’s AI),</span> <span class="nb">ChatGPT dots</span> or <span class="nb">Claude Duet.</span> <span class="nb">Free to use.</span> <span class="nb">No sign-up.</span></p>
     </div>
     <p class="cue" id="cue"><a href="#space"><span class="tell"><span class="nb can"><span class="byhand">Drag</span><span class="byfinger">Swipe</span> the rainbow to turn it.</span> <span class="nb">Scroll down and it becomes</span> <span class="nb">a map of the people you write to.</span></span><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></a></p>
     <label class="turn"><span>Turn</span><input type="range" id="turn" min="-100" max="100" value="0" step="1" aria-label="Turn the figure. In the middle it is a rainbow; to either side it comes apart into one cloud per person."></label>
@@ -752,7 +752,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
     <div class="panel" role="tabpanel" id="p-muse" aria-labelledby="t-muse">
       <p class="need">MUSE is an AI from Meta. Most of its basic features are free, and it runs in the iPhone and Android apps and on the web (muse.ai).</p>
       <ol class="steps">
-        <li><p><b>Connect Gmail and Google Drive to MUSE.</b></p><p>If they are already connected, go on to the next step.</p></li>
+        <li><p><b>Connect Google Drive and the apps you use to MUSE.</b></p><p>If they are already connected, go on to the next step.</p></li>
         <li><p><b>Download the plugin (a zip file).</b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
         <li><p><b>In Google Drive, make a folder named “NijiLingo” at the top of My Drive and put the zip file in it, without unzipping.</b></p><p>On a phone: in the Google Drive app, tap “+” to make the folder, then upload the zip.</p></li>
         <li><p><b>Copy the text below and send it to MUSE as it is.</b></p><p>MUSE does the setup work for you.</p><div class="msg"><p id="m1">In my Google Drive there is a folder named “NijiLingo” at the top of My Drive, with nijilingo-cloud.zip in it. Fetch that zip into a temporary folder, unpack it, read skills/nijilingo/SKILL.md inside, and install it exactly as it says. If you have a way to install skills, install it there so that it also works in later conversations. Show me the messages and choices it produces exactly as they are, without rewording them.</p><button type="button" class="copy" data-copy="m1"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div></li>
@@ -762,7 +762,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
     <div class="panel" role="tabpanel" id="p-dots" aria-labelledby="t-dots" hidden>
       <p class="need">dots is available on ChatGPT Pro, Business, Enterprise and similar plans (not on the free plan at present), and is being rolled out to Plus (Pro and Plus are for ages 18 and over). See <a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot">OpenAI’s help page</a>.</p>
       <ol class="steps">
-        <li><p><b>Connect Gmail and Google Drive to dots.</b></p><p>If they are already connected, go on to the next step.</p></li>
+        <li><p><b>Connect Google Drive and the apps you use to dots.</b></p><p>If they are already connected, go on to the next step.</p></li>
         <li><p><b>Download the plugin (a zip file).</b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
         <li><p><b>Attach the zip file to a dots chat and send the text below as it is.</b></p><p>dots does the setup work for you.</p><div class="msg"><p id="m2">Unpack the attached nijilingo-cloud.zip into a temporary folder, read skills/nijilingo/SKILL.md inside, and install it exactly as it says. If you have a way to install skills, install it there so that it also works in later conversations. Show me the messages and choices it produces exactly as they are, without rewording them.</p><button type="button" class="copy" data-copy="m2"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div></li>
         <li><p><b>Send <span class="nb">“Start NijiLingo”.</span></b></p><p>Read the explanation and answer “Yes”. It then starts learning how you write to each person from the emails you have sent. When “Setup is complete.” appears, you are done.</p></li>
@@ -771,13 +771,13 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
     <div class="panel" role="tabpanel" id="p-duet" aria-labelledby="t-duet" hidden>
       <p class="need">Claude Duet is available on Claude’s Pro, Max, Ultra and Team plans (not on the free plan at present; on Team, when an admin has turned it on). See <a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">Claude’s help page</a>.</p>
       <ol class="steps">
-        <li><p><b>Connect Gmail and Google Drive to Claude.</b></p><p>If they are already connected, go on to the next step.</p></li>
+        <li><p><b>Connect Google Drive and the apps you use to Claude.</b></p><p>If they are already connected, go on to the next step.</p></li>
         <li><p><b>Download the plugin (a zip file).</b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
         <li><p><b>On claude.ai, open Plugins, choose Add, then Upload plugin, and pick the zip file.</b></p></li>
         <li><p><b>In a Duet chat, send <span class="nb">“Start NijiLingo”.</span></b></p><p>Read the explanation and answer “Yes”. It then starts learning how you write to each person from the emails you have sent. When “Setup is complete.” appears, you are done.</p></li>
       </ol>
     </div>
-    <p class="fine help">Checking for new mail and sending directly work with Gmail only. For other mail or for chat apps, paste the message you received into the chat and ask for a reply. If something does not work, write to us under <a href="https://github.com/Kohei25-gif/nijilingo-reply/issues">Issues on GitHub</a>.</p>
+    <p class="fine help">Draft replies from Gmail, Outlook or Teams, or paste a message here. If something does not work, write to us under <a href="https://github.com/Kohei25-gif/nijilingo-reply/issues">Issues on GitHub</a>.</p>
   </div>
 </section>
 
@@ -815,7 +815,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
       <details open><summary>Does it cost anything?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>NijiLingo itself is free and needs no sign-up. You pay only for the AI service you use.</p></details>
       <details open><summary>Can I use it for work email?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. It is free for personal and work use. Before you connect a company mailbox, check your company’s rules on letting an AI read email.</p></details>
       <details open><summary>Does it work on Windows or on a phone?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. It runs in your AI’s own cloud workspace, so it works wherever MUSE or dots works, with nothing to install on your device.</p></details>
-      <details open><summary>Does it work with mail other than Gmail, or with chat apps?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Checking for new mail and sending directly work with Gmail only for now. For anything else, copy the message you received and ask “Reply with NijiLingo”.</p></details>
+      <details open><summary>Does it work with mail other than Gmail, or with chat apps?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The cloud edition works with Outlook and Teams. It can also learn from your LINE and WhatsApp chat exports.</p></details>
       <details open><summary>Will it ever send an email on its own?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. An email is sent only when you press “Send as is”, or tell your AI in the chat to send it.</p></details>
       <details open><summary>What does it count in English?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Contractions or full forms (I’m, I am), sentences that start in lowercase, how you open and how you sign off, “please”, “thank you” or “thanks”, softening phrases, “!”, emoji and emoticons, and more: 191 items, counted by rules. The more habits you have with a person, the more there is for the draft to follow.</p></details>
       <details open><summary>Which languages does it work in?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>It measures how you write in English and in Japanese, person by person. In other languages it can still draft a reply. When the email is in a language other than yours, it shows a back-translation and a short note on how the draft comes across.</p></details>

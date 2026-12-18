@@ -1,6 +1,6 @@
 # プライバシーポリシー
 
-最終更新：2026年12月2日
+最終更新：2026年12月18日
 
 NijiLingo には、AI のクラウドの中で動く「クラウド版」（MUSE・ChatGPT の dots・Claude Duet など）と、Mac の中で動く「Mac 版」があります。違うところは、分けて書きます。
 
@@ -10,16 +10,22 @@ NijiLingo には、AI のクラウドの中で動く「クラウド版」（MUSE
 
 あなたが使っている AI から渡された、次の情報を扱います。
 
-- あなたが自分で書いて送ったメールの本文と日時。返信だったときは、元のメールの本文。
+- あなたが自分で書いて送った文と日時。返信だったときは、相手から届いた文。
 - そこから数えた書き方（丁寧さ・温度感・文の長さ・絵文字などの数値と、よく使う言い回し）。
-- メールをやり取りした相手の名前（表示名）とメールアドレス。同じ人を見分けるためです。
+- やり取りした相手の名前（表示名）と、メールの場合はメールアドレス。同じ人を見分けるためです。
 - 返信を作るときに使った受信文・前後の文脈・下書き・あなたの修正と評価、送るときの宛先と件名。
 - 最初に「データを作っていい」と答えたときの言葉と日時（同意の記録）。
+
+クラウド版では Gmail のほか、選んだ Outlook・Teams・Google Chat・Slack の接続や、本人が渡した LINE・WhatsApp・Messenger・Instagram・Discord・Slack の書き出しも使います。保存が許された1対1のやりとりが対象です。
+
+送った文、その相手から届いた文、相手の名前は、あなたの Google ドライブとこの AI の作業場所に置きます。相手を見分けるためにアプリ名、接続や会話の識別子から作った値、選択の記録も置きます。「覚えるアプリを変えて」と頼み、選択を外すと新たな取り込みが止まります。保存済みの文は残ります。全部消す手順は第5節にあります。週1回の数字にアプリ名、相手、本文は含めません。
+
+覚えないと答えたアプリの文にも返信案は作れます。その返信は残しません。
 
 ## 2. 使う目的
 
 - あなたの書き方に合った返信の案を作るため。
-- あなたが送ると決めたメールを、決めたとおりに送るため（実際に送るのは、あなたの AI と、そこにつないだメールです）。
+- あなたが送ると決めた文を、あなたの AI がつないだアプリで送るため。
 - クラウド版の利用回数などの数字は、サービスをよくするため（4の「運営に届く数字」）。
 
 広告や販売には使いません。
@@ -90,9 +96,13 @@ NijiLingo のプログラムは、自分でインターネットにつながり�
 
 ## English summary
 
+In the cloud edition you can choose Outlook, Teams, Google Chat or Slack alongside Gmail, or provide a LINE, WhatsApp, Messenger, Instagram, Discord or Slack export. We use one-to-one conversations where storage is permitted. Your sent messages, messages from those contacts, their names, the app name, your choices and identifiers derived from the connection and conversation stay in your Google Drive and this AI’s workspace. Weekly counts exclude app names, contacts and message text. Ask to change which apps NijiLingo learns from. Deselecting an app stops future imports. To erase stored messages, delete NijiLingo from Drive and nijilingo from each AI workspace.
+
+You can still draft replies for apps you leave out. Those replies won’t be saved.
+
 NijiLingo comes in two editions. The cloud edition runs inside your AI agent's own cloud workspace (MUSE, ChatGPT dots, Claude Duet); the Mac edition runs on your Mac. The operator runs no server, and no email text, names or email addresses ever reach the operator.
 
-What is stored: the emails you wrote and sent (with the original when yours was a reply), the style measurements derived from them, the names and addresses of the people you exchanged mail with, the replies you decided on (with the received text they answered), and your consent words. Cloud edition: in the "NijiLingo" folder of your own Google Drive, with a copy in the agent's workspace; another AI connected to the same Google Drive uses the same data, with a copy in its own workspace, and does not ask again. Mac edition: in `~/Library/Application Support/NijiLingoPlugin`. It stays until you delete it.
+NijiLingo stores the messages you wrote and sent (with the original when yours was a reply), the style measurements derived from them, the names and addresses of the people you exchanged mail with, the replies you decided on (with the received text they answered), and your consent words. Cloud edition: in the "NijiLingo" folder of your own Google Drive, with a copy in the agent's workspace; another AI connected to the same Google Drive uses the same data, with a copy in its own workspace, and does not ask again. Mac edition: in `~/Library/Application Support/NijiLingoPlugin`. It stays until you delete it.
 
 Your AI service reads your mail, writes the text, and receives what NijiLingo returns to it (measurements, example sentences, the received texts behind them, names), under that service's own privacy policy.
 
