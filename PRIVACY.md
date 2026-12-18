@@ -1,6 +1,6 @@
 # プライバシーポリシー
 
-最終更新：2026年12月18日
+最終更新：2026年12月19日
 
 NijiLingo には、AI のクラウドの中で動く「クラウド版」（MUSE・ChatGPT の dots・Claude Duet など）と、Mac の中で動く「Mac 版」があります。違うところは、分けて書きます。
 
@@ -63,6 +63,8 @@ NijiLingo には、AI のクラウドの中で動く「クラウド版」（MUSE
 
 Mac 版は、この数字を送りません。
 
+案内ページ（GitHub Pages）ではプラグインの利用統計やメールの処理とは別に、Cookieや閲覧者を識別し続ける仕組みを使わないCloudflare Web Analyticsで閲覧ページ・参照元URL・読み込み時間などを送り、訪問回数・表示回数・国などを集計しています。Cloudflareの計測サービスは接続時のIPを処理後に破棄しますが、案内ページを配信するGitHubはセキュリティのため訪問者のIPを記録します。
+
 **感想・改善レポート（頼んだときだけ）**
 
 「NijiLingo 感想を送る」と頼むと、使った回数などの数字をまとめ、送る内容と送り先のリンクを見せます。文の中身・名前・メールアドレスは入りません。あなたがリンクを開いて、内容を確かめて「送信」を押したときだけ、GitHub の公開ページ（[Issues](https://github.com/Kohei25-gif/nijilingo-reply/issues)）を通じて運営に届きます。送るには GitHub のアカウントが要り、そのページは誰でも読めます。
@@ -96,6 +98,8 @@ NijiLingo のプログラムは、自分でインターネットにつながり�
 
 ## English summary
 
+Last updated December 19, 2026
+
 In the cloud edition you can choose Outlook, Teams, Google Chat or Slack alongside Gmail, or provide a LINE, WhatsApp, Messenger, Instagram, Discord or Slack export. We use one-to-one conversations where storage is permitted. Your sent messages, messages from those contacts, their names, the app name, your choices and identifiers derived from the connection and conversation stay in your Google Drive and this AI’s workspace. Weekly counts exclude app names, contacts and message text. Ask to change which apps NijiLingo learns from. Deselecting an app stops future imports. To erase stored messages, delete NijiLingo from Drive and nijilingo from each AI workspace.
 
 You can still draft replies for apps you leave out. Those replies won’t be saved.
@@ -107,5 +111,7 @@ NijiLingo stores the messages you wrote and sent (with the original when yours w
 Your AI service reads your mail, writes the text, and receives what NijiLingo returns to it (measurements, example sentences, the received texts behind them, names), under that service's own privacy policy.
 
 Cloud edition only: once a week your AI sends usage numbers to the operator through a Google Form (a random install number, which AI, versions, counts of drafts, decisions and presses). No text, names or addresses. There is no switch for these numbers alone; they stop when you stop using NijiLingo. The Mac edition sends nothing.
+
+Separate from plugin usage statistics and email processing, the guide page on GitHub Pages uses Cloudflare Web Analytics without cookies or persistent visitor identifiers, sending information such as visited pages, referrer URLs, and load times to aggregate metrics like visits, page views, and countries. Cloudflare's analytics service discards the connection IP address after processing, while GitHub, which serves the guide page, logs visitor IP addresses for security purposes.
 
 NijiLingo itself makes no network connections. To delete everything, remove the folders named above.
