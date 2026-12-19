@@ -16,7 +16,7 @@ NijiLingo には、AI のクラウドの中で動く「クラウド版」（MUSE
 - 返信を作るときに使った受信文・前後の文脈・下書き・あなたの修正と評価、送るときの宛先と件名。
 - 最初に「データを作っていい」と答えたときの言葉と日時（同意の記録）。
 
-クラウド版では Gmail のほか、選んだ Outlook・Teams・Google Chat・Slack の接続や、本人が渡した LINE・WhatsApp・Messenger・Instagram・Discord・Slack の書き出しも使います。保存が許された1対1のやりとりが対象です。
+クラウド版では Gmail のほか、選んだ Outlook・Teams・Google Chat・Slack などの接続や、本人が渡した LINE・WhatsApp・Messenger・Instagram・Discord・Slack の書き出しも使います。保存が許された1対1のやりとりが対象です。
 
 送った文、その相手から届いた文、相手の名前は、あなたの Google ドライブとこの AI の作業場所に置きます。相手を見分けるためにアプリ名、接続や会話の識別子から作った値、選択の記録も置きます。「覚えるアプリを変えて」と頼み、選択を外すと新たな取り込みが止まります。保存済みの文は残ります。全部消す手順は第5節にあります。週1回の数字にアプリ名、相手、本文は含めません。
 
@@ -30,12 +30,16 @@ NijiLingo には、AI のクラウドの中で動く「クラウド版」（MUSE
 
 広告や販売には使いません。
 
+NijiLingoが担当するのは、下書きと調整、および本人が「覚える」と決めた先の文の記録です。「このまま送信」はアプリ名・連携の種類・記憶の有無を問わず送り先のある下書きに表示され、送り先のない貼り付けには表示されません。本人がアプリ・宛先・本文を見てボタンまたは言葉で決めたときだけ、本人のAIが自身の接続で元の会話へそのまま送信します（送れないときはAIが理由を伝えます）。裏で自動送信することはありません。
+
+どのアプリでも、本人のAIが通知・既存の確認作業・本人の依頼で新着を読んだときに、返信が必要な1対1の文へ返信案を作ります。クラウド版では、夜の取り込み・バックアップと週1回の利用統計は引き続き行います。
+
 ## 3. 保存する場所と期間
 
 **クラウド版**
 
 - あなたの Google ドライブの「NijiLingo」フォルダ：送ったメール（返信なら元のメールも）、数えた書き方、相手の名前とメールアドレス、決めた返信（そのときの受信文と前後の文脈も）、同意の記録。共有の設定はしません。
-- いま使っている AI の作業場所の「nijilingo」フォルダ：上の写しと、下書き・設定・送信の途中経過。
+- いま使っている AI の作業場所の「nijilingo」フォルダ：上の写しと、下書き・設定。
 - 同じ Google ドライブをつないだ別の AI で NijiLingo を使うと、その AI でも同じデータを使います（その AI の作業場所にも写しを置きます）。そのとき、もう一度は聞きません。
 
 **Mac 版**
@@ -77,8 +81,8 @@ NijiLingo のプログラムは、自分でインターネットにつながり�
 
 - 始める前に断る：最初の質問に「やめる」と答えれば、何も保存されず、何も送られません。
 - 全部消す
-  - クラウド版：AI に「NijiLingo をやめます。新着を見る仕事と夜の仕事を止めて、作業場所の nijilingo フォルダと、NijiLingo のスキル（プラグイン）を消してください。」と送り、Google ドライブの「NijiLingo」フォルダを、ゴミ箱からも消します。いくつかの AI で使っていたら、それぞれの AI に送ります（Claude Duet は、使った会話ごとに送ります）。
-  - Mac 版：AI に「NijiLingo の新着を見る仕事と夜の仕事を止めてください。」と送り、次のフォルダを消すと、NijiLingo が保存したものは全部消えます。
+  - クラウド版：AI に「NijiLingo をやめます。夜の仕事を止めて、作業場所の nijilingo フォルダと、NijiLingo のスキル（プラグイン）を消してください。」と送り、Google ドライブの「NijiLingo」フォルダを、ゴミ箱からも消します。いくつかの AI で使っていたら、それぞれの AI に送ります（Claude Duet は、使った会話ごとに送ります）。
+  - Mac 版：AI に「NijiLingo の夜の仕事を止めてください。」と送り、次のフォルダを消すと、NijiLingo が保存したものは全部消えます。
 
     ```sh
     rm -rf ~/Library/Application\ Support/NijiLingoPlugin
@@ -100,9 +104,13 @@ NijiLingo のプログラムは、自分でインターネットにつながり�
 
 Last updated December 19, 2026
 
-In the cloud edition you can choose Outlook, Teams, Google Chat or Slack alongside Gmail, or provide a LINE, WhatsApp, Messenger, Instagram, Discord or Slack export. We use one-to-one conversations where storage is permitted. Your sent messages, messages from those contacts, their names, the app name, your choices and identifiers derived from the connection and conversation stay in your Google Drive and this AI’s workspace. Weekly counts exclude app names, contacts and message text. Ask to change which apps NijiLingo learns from. Deselecting an app stops future imports. To erase stored messages, delete NijiLingo from Drive and nijilingo from each AI workspace.
+In the cloud edition you can choose apps such as Outlook, Teams, Google Chat or Slack alongside Gmail, or provide a LINE, WhatsApp, Messenger, Instagram, Discord or Slack export. We use one-to-one conversations where storage is permitted. Your sent messages, messages from those contacts, their names, the app name, your choices and identifiers derived from the connection and conversation stay in your Google Drive and this AI’s workspace. Weekly counts exclude app names, contacts and message text. Ask to change which apps NijiLingo learns from. Deselecting an app stops future imports. To erase stored messages, delete NijiLingo from Drive and nijilingo from each AI workspace.
 
 You can still draft replies for apps you leave out. Those replies won’t be saved.
+
+NijiLingo only handles drafting, tone adjustments, and recording messages for destinations you chose to remember. "Send as is" appears on any draft with a destination—regardless of app name, connection type, or memory setting—and never on pasted text with no destination. Only when you review the app, recipient, and message body and confirm via button or words does your AI send the message to the original conversation over its own connection (if it cannot, your AI explains why). Nothing is sent in the background.
+
+For new messages in any app, replies are drafted for 1-on-1 messages that need one whenever your AI reads them through notifications, your existing checks, or your request. Nightly imports, backups, and weekly usage stats continue as before.
 
 NijiLingo comes in two editions. The cloud edition runs inside your AI agent's own cloud workspace (MUSE, ChatGPT dots, Claude Duet); the Mac edition runs on your Mac. The operator runs no server, and no email text, names or email addresses ever reach the operator.
 

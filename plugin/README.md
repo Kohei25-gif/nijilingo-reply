@@ -18,18 +18,20 @@ AI に Google ドライブと使いたいアプリをつなぎます。送った
 
 | クラウド版で使うもの | 返信案の作り方 |
 |---|---|
-| Gmail と MUSE・ChatGPT dots | 新着を見て案を作ります。送る前に本人が確認します。 |
-| Outlook・Teams と dots・Claude | 1対1の会話に返信できます。dots では新着を確認する間隔も選べます。 |
-| Slack・Google Chat | AI が読める会話から作ります。返信には Slack 公式 MCP または Google Chat の送信権限が必要です。 |
+| Gmail・Outlook・Teams・Slack・Google Chat など | 通知やいつもの確認、ご自身の依頼でAIが新着を読んだとき、返事が要る1対1のやりとりへ返信案を作ります。 |
 | LINE・WhatsApp | 1対1のトークを書き出したテキストから、いつもの書き方を覚えます。 |
 | Messenger・Instagram・Discord・Slack | 1対1の会話を書き出した JSON を使えます。Discord は送った文だけが対象です。 |
 | ほかのアプリ | チャットに届いた文を貼って頼めます。 |
 
-保存が許された接続で、本人として返信でき、宛先と結果を確認できるときだけ、送信ボタンが出ます。
+アプリを問わず、「このまま送信」を押すか言葉で送信を頼んだときだけ、お使いのAIが元の会話へ送ります。送り先のない貼り付けには送信ボタンが出ません。
+
+NijiLingoの担当は、下書きと調整、そして「覚える」と決めた先の文の記録までです。
+
+毎晩、その日に送った文を取り込んで保存します。クラウド版だけは週に1回、利用回数などの数字だけを送ります（文・名前・アドレスは入りません）。
 
 「NijiLingo はじめる」と送ると、何のデータを作ってどこに置くかの説明が出ます。いいと思ったらそう答えてください。AI があなたの送った文を読んで、相手ごとに数えます。
 
-自動通知に対応しているのは MUSE と ChatGPT dots です。どのAIでも「◯◯さんからの最新メールに返信して」と頼めば、いつでも返信案を作れます。
+「◯◯さんからの最新メッセージに返信して」と頼めば、いつでもその場で作ることもできます。
 
 返信案には「🌈 NijiLingo の返信案」と付きます。その下に選択肢が出ます。
 
@@ -55,7 +57,7 @@ AI に Google ドライブと使いたいアプリをつなぎます。送った
 
 ## 外し方
 
-**クラウド版**：AI に「NijiLingo をやめます。新着を見る仕事と夜の仕事を止めて、作業場所の nijilingo フォルダと、NijiLingo のスキル（プラグイン）を消してください。」と送ります。データも消すときは、そのあと Google ドライブの「NijiLingo」フォルダを、ゴミ箱からも消します。いくつかの AI で使っていたら、それぞれの AI に送ります（Claude Duet は、使った会話ごとに送ります）。
+**クラウド版**：AI に「NijiLingo をやめます。夜の仕事を止めて、作業場所の nijilingo フォルダと、NijiLingo のスキル（プラグイン）を消してください。」と送ります。データも消すときは、そのあと Google ドライブの「NijiLingo」フォルダを、ゴミ箱からも消します。いくつかの AI で使っていたら、それぞれの AI に送ります（Claude Duet は、使った会話ごとに送ります）。
 
 ## 利用条件
 
@@ -67,12 +69,12 @@ Connect Google Drive and choose which apps NijiLingo can learn from. You can als
 
 | Cloud edition | Where drafts come from |
 |---|---|
-| Gmail with MUSE or ChatGPT dots | Get drafts for new mail and review them before sending. |
-| Outlook or Teams with dots or Claude | Reply to a direct message. In dots, you can also choose how often to check for messages. |
-| Slack or Google Chat | Draft from chats your AI can read. Sending requires permission in the official Slack MCP or Google Chat. |
+| Gmail, Outlook, Teams, Slack, Google Chat, … | Drafts replies for 1-on-1 messages that need one whenever your AI reads new messages from notifications, regular checks, or your request. |
 | LINE or WhatsApp | Share a plain text export of a one-to-one chat to teach NijiLingo your style. |
 | Messenger, Instagram, Discord or Slack | Use a direct conversation exported as JSON. Discord exports include only your own messages. |
 
-The send button appears only when the connection allows storage, can reply as you and can verify the recipient and the result.
+Regardless of the app, your AI sends to the original conversation only when you hit "Send as is" or ask it to send. No send button shows up for pasted text with no destination. NijiLingo only handles drafting, tone adjustments, and saving messages for destinations you chose to remember.
+
+Every night, it imports and saves the messages you sent that day. In the cloud edition only, it sends numeric stats like usage counts once a week (never your text, names, or addresses).
 
 NijiLingo drafts replies the way you write to each person. From the messages you have sent, it counts 269 features separately for each recipient: how often you end sentences in desu/masu, honorifics, whether you use a full stop, how many exclamation marks you stack, "w" or "笑", "-sama" or "-san". The counting is rule-based (morphological analysis), not done by a model, so the same text always gives the same numbers.
