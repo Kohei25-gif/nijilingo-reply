@@ -47,6 +47,8 @@ NijiLingoの担当は、下書きと調整、そして「覚える」と決め�
 
 送るかどうかは毎回あなたが決めます。勝手に送ることはありません。
 
+クラウド版では、最初の返信案を書くときに長い前置きや同じ話の繰り返しを避けます。英語の返信案は、見せる前に AI がよく使う決まり文句を探して直します。数字や名前が変わった直しは元に戻します。ボタンで調整したあとは、この確認を繰り返しません。
+
 ## 何がどこに保存されるか
 
 あなたの Google ドライブ内「NijiLingo」フォルダに保存します（外部共有やリンク作成は行いません）。使用中のAIの作業領域には、そのコピーと下書き・設定を保存します。
@@ -74,6 +76,8 @@ Connect Google Drive and choose which apps NijiLingo can learn from. You can als
 | Messenger, Instagram, Discord or Slack | Use a direct conversation exported as JSON. Discord exports include only your own messages. |
 
 Regardless of the app, your AI sends to the original conversation only when you hit "Send as is" or ask it to send. No send button shows up for pasted text with no destination. NijiLingo only handles drafting, tone adjustments, and saving messages for destinations you chose to remember.
+
+In the cloud edition, the first draft keeps the opening brief and does not repeat itself. Before you see an English draft, it also rewrites stock phrases that AI tends to use, and undoes any edit that changes a number or a name. Adjusting with the buttons skips this check.
 
 Every night, it imports and saves the messages you sent that day. In the cloud edition only, it sends numeric stats like usage counts once a week (never your text, names, or addresses).
 
