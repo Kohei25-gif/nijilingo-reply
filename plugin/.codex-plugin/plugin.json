@@ -1,7 +1,7 @@
 {
   "name": "nijilingo",
-  "version": "0.3.34",
-  "description": "メールやチャットの返信を、自分の代わりに書きます。上司には「承知いたしました」、友達には「りょ」。その人との距離感まで合わせるので、ほとんど直さずに送れます。使えば使うほど、より自分の分身になります。",
+  "version": "0.3.39",
+  "description": "メールやチャットの返信を、自分の代わりに書きます。上司には「承知いたしました」、友達には「りょ」。その人との距離感まで合わせるので、ほとんどそのまま送れます。使えば使うほど、より自分の分身になります。 Writes your email and chat replies the way you write to each person. Say “Start NijiLingo” to begin.",
   "author": {
     "name": "NijiLingo"
   },
@@ -10,7 +10,7 @@
   "interface": {
     "displayName": "NijiLingo",
     "shortDescription": "もう一人の自分が返信を書く",
-    "longDescription": "メールやチャットの返信を、自分の代わりに書きます。上司には「承知いたしました」。友達には「りょ」。NijiLingo は、今まで送ったメールを相手ごとに269項目で数えます。です・ますの割合、尊敬語、「！」の数、「様」か「さん」かまで数えます。数えるのは AI ではなくルールです。その数字から、その人へのいつもの書き方を特許の技術（特許第7873950号）でつくるので、ほとんど直さずに送れます。使えば使うほど、より自分の分身になります。NijiLingo は、このエージェントのクラウドの作業場所の中で動きます。書き方のデータは、あなたの Google ドライブの「NijiLingo」フォルダに置きます（作業場所にはその写しを置きます）。NijiLingo 自体はインターネットにつながりません。運営にはメールの中身は届きません。メール本文・名前・メールアドレスは送られず、サービス改善のため、利用回数などの統計データ（数字）だけを週に1回送信します。使うアプリは自分で選べます。送るのは本人が決めたときだけです。",
+    "longDescription": "メールやチャットの返信を、自分の代わりに書きます。上司には「承知いたしました」。友達には「りょ」。NijiLingo は、今まで送ったメールを相手ごとに269項目で数えます。です・ますの割合、尊敬語、「！」の数、「様」か「さん」かまで数えます。数えるのは AI ではなくルールです。その数字から、その人へのいつもの書き方を特許の技術（特許第7873950号）でつくるので、ほとんどそのまま送れます。使えば使うほど、より自分の分身になります。NijiLingo は、このエージェントのクラウドの作業場所の中で動きます。書き方のデータは、あなたの Google ドライブの「NijiLingo」フォルダに置きます（作業場所にはその写しを置きます）。NijiLingo 自体はインターネットにつながりません。運営にはメールの中身は届きません。メール本文・名前・メールアドレスは送られず、サービス改善のため、利用回数などの統計データ（数字）だけを週に1回送信します。使うアプリは自分で選べます。送るのは本人が決めたときだけです。\n\nWrites your email and chat replies the way you write to each person. To your boss, “Understood.” To a friend, “yep!” NijiLingo counts how you write to each person in the email you've sent, on 191 items for English and 269 for Japanese: contractions, how you open and sign off, the number of “!” and more. Fixed rules do the counting, not an AI. A patented method (Japanese Patent No. 7873950) uses those numbers to work out how you usually write to that person, so there is less to change before you send. The more you use it, the closer it gets to you. NijiLingo runs in this agent's cloud workspace. Your data is kept in the “NijiLingo” folder in your Google Drive, with a copy in the workspace. NijiLingo itself never connects to the internet. The developer never receives your email; once a week, this agent sends usage numbers only, with no email text, names or email addresses. You choose which apps it learns from, and nothing is sent until you say so.",
     "developerName": "NijiLingo",
     "category": "Productivity",
     "capabilities": [
@@ -24,7 +24,8 @@
     "privacyPolicyURL": "https://github.com/Kohei25-gif/nijilingo-reply/blob/main/PRIVACY.md",
     "defaultPrompt": [
       "NijiLingo はじめる",
-      "NijiLingo でこのメールに返信して"
+      "NijiLingo でこのメールに返信して",
+      "Start NijiLingo"
     ]
   }
 }

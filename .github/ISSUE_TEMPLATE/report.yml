@@ -1,32 +1,34 @@
-name: 感想・改善レポート
-description: 使ってみた感想と、改善のための数字（文の中身・名前・メールアドレスは入りません）
-title: "感想・改善レポート"
+name: 感想・改善レポート / Feedback
+description: 使ってみた感想と、改善のための数字（文の中身・名前・メールアドレスは入りません） / What you think, and numbers that help improve it (no text, names or email addresses)
+title: "感想・改善レポート / Feedback"
 body:
   - type: markdown
     attributes:
       value: |
         送っていただいた内容は、NijiLingo をよくするためだけに使います。このページは公開されるので、文の中身・名前・メールアドレスは書かないでください。
+
+        What you send is used only to improve NijiLingo. This page is public, so please leave out message text, names and email addresses.
   - type: dropdown
     id: rating
     attributes:
-      label: 使ってみてどうでしたか？
+      label: 使ってみてどうでしたか？ / How was it?
       options:
-        - 👍 よかった
-        - 👎 いまいち
-        - どちらでもない
+        - 👍 よかった / Good
+        - 👎 いまいち / Not good
+        - どちらでもない / In between
     validations:
       required: false
   - type: textarea
     id: comment
     attributes:
-      label: よかったところ・困ったところ（自由に）
+      label: よかったところ・困ったところ（自由に） / What you liked, and what gave you trouble
     validations:
       required: false
   - type: textarea
     id: numbers
     attributes:
-      label: 改善のための数字
-      description: 「NijiLingo 感想を送る」と頼むと、AI がここに入れたリンクを出します。数字だけで、文の中身は入っていません。
+      label: 改善のための数字 / Numbers
+      description: 「NijiLingo 感想を送る」と頼むと、AI がここに入れたリンクを出します。数字だけで、文の中身は入っていません。 / Say “Send NijiLingo feedback” and your AI gives you a link that fills this in. It holds numbers only, no message text.
       render: text
     validations:
       required: false

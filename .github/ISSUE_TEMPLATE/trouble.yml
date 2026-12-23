@@ -1,25 +1,30 @@
-name: うまく動かない
-description: 入れ方や動きで困ったこと
-title: "うまく動かない："
+name: うまく動かない / Something isn't working
+description: 入れ方や動きで困ったこと / Trouble with installing or using it
+title: "うまく動かない / Not working："
 body:
   - type: markdown
     attributes:
       value: |
         このページは公開されます。メールの中身・名前・メールアドレスは書かないでください。
+
+        This page is public. Please leave out message text, names and email addresses.
   - type: dropdown
     id: app
     attributes:
-      label: どのアプリで使いましたか？
+      label: どのアプリで使いましたか？ / Which app did you use?
       options:
+        - MUSE
+        - ChatGPT dots
+        - Claude Duet
         - ChatGPT（Mac）
         - Claude（Mac）
-        - そのほか
+        - そのほか / Other
     validations:
       required: true
   - type: textarea
     id: what
     attributes:
-      label: 何をしたら、どうなりましたか？
-      description: ターミナルに出たメッセージがあれば、そのまま貼ってください。
+      label: 何をしたら、どうなりましたか？ / What did you do, and what happened?
+      description: 出たメッセージがあれば、そのまま貼ってください。 / If you saw a message, paste it as it is.
     validations:
       required: true

@@ -717,7 +717,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
         <tr><th scope="row">運営に届く情報</th><td>サービス改善のため、利用回数などの統計データ（数値）のみを週1回送信します（<a href="#faq-num">送信内容の詳細</a>）。メール本文・氏名・メールアドレスは<span class="nb">一切送信されません。</span></td><td>何も<span class="nb">送信されません。</span></td></tr>
         <tr><th scope="row">データの保存場所</th><td>あなたの Google ドライブ内「NijiLingo」フォルダに保存します（外部共有やリンク作成は行いません）。使用中のAIの作業領域には、そのコピーと下書き・設定を<span class="nb">保存します。</span></td><td>お使いのMacの中だけに<span class="nb">保存します。</span></td></tr>
         <tr><th scope="row">保存する内容</th><td colspan="2">過去の送信メール（返信の場合は元の受信メールも含む）、数値化した書き方データ、相手の氏名・メールアドレス、確定した返信と元のメール、下書き・設定、同意の<span class="nb">記録。</span></td></tr>
-        <tr><th scope="row">AIがメールを読むタイミング</th><td colspan="2">初回設定時に過去の送信メールを読み込みます。通知やいつもの確認、またはご自身で頼んだときに新着を<span class="nb">読みます。</span></td></tr>
+        <tr><th scope="row">AIがメールを読むタイミング</th><td colspan="2">初回設定時に過去の送信メールを読み込み、そのあとは毎晩、その日に送った文を読みます。通知やいつもの確認、またはご自身で頼んだときに新着を<span class="nb">読みます。</span></td></tr>
         <tr><th scope="row">返信作成時にAIへ渡す情報</th><td colspan="2">数値化した書き方データ、お手本となる過去の文、よく使う言い回しを渡します。お手本には、元の受信メールと相手の氏名も<span class="nb">含まれます。</span></td></tr>
         <tr><th scope="row">返信の送信</th><td colspan="2">「このまま送信」ボタンを押すか、言葉で送るよう頼んだときだけ、お使いのAIが元の会話へ<span class="nb">送ります。</span></td></tr>
         <tr><th scope="row">やめるとき（削除方法）</th><td>AIに終了用の1文を送り、Google ドライブの「NijiLingo」フォルダを削除するだけです（<a href="#faq-stop">送る文を見る</a>）。</td><td>プログラムをアンインストールし、専用フォルダを1つ削除するだけです（<a href="#faq-stop">手順を見る</a>）。</td></tr>
@@ -745,7 +745,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
         <li><p><b>プラグインの zip ファイルをダウンロー<span class="nb">ドします。</span></b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
         <li><p><b>Google ドライブの「マイドライブ」直下に「NijiLingo」フォルダを作り、zip ファイルを解凍せずそのまま<span class="nb">入れます。</span></b></p><p>スマホの場合は、Google ドライブアプリの「＋」からフォルダを作成し、zip をアップロー<span class="nb">ドしてください。</span></p></li>
         <li><p><b>MUSE のチャットに、下の文章をそのままコピーして<span class="nb">送ります。</span></b></p><p>面倒な設定作業は MUSE が自動で<span class="nb">行います。</span></p><div class="msg"><p id="m1">Google ドライブの「NijiLingo」フォルダ（マイドライブのいちばん上）にある nijilingo-cloud.zip を、一時フォルダに取ってきて展開し、中の skills/nijilingo/SKILL.md を読んで、そのとおりに入れてください。スキルを入れる仕組みがあれば、これからの会話でも使えるように、そこに入れてください。出た文と選択肢は、書きかえずにそのまま<span class="nb">見せてください。</span></p><button type="button" class="copy" data-copy="m1"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>コピー</span></button></div></li>
-        <li><p><b><span class="nb">「NijiLingo はじめる」</span>と<span class="nb">送ります。</span></b></p><p>データの扱いと保存場所の説明が表示されるので、確認して「はい」と答えてください。過去の送信メールから相手ごとの書き方を分析し始め、「設定が完了しました。」と表示されたら<span class="nb">完了です。</span></p></li>
+        <li><p><b><span class="nb">「NijiLingo はじめる」</span>と<span class="nb">送ります。</span></b></p><p>データの扱いと保存場所の説明が表示されるので、確認して「はい」と答えてください。過去の送信メールから相手ごとの書き方を分析し始め、「準備ができました。」と表示されたら<span class="nb">完了です。</span></p></li>
       </ol>
     </div>
     <div class="panel" role="tabpanel" id="p-dots" aria-labelledby="t-dots" hidden>
@@ -754,7 +754,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
         <li><p><b>dots に Google ドライブと使いたい<span class="nb">アプリをつなぎます。</span></b></p><p>すでに連携済みなら次へ<span class="nb">進みます。</span></p></li>
         <li><p><b>プラグインの zip ファイルをダウンロー<span class="nb">ドします。</span></b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
         <li><p><b>dots のチャットに zip ファイルを添付し、下の文章をそのまま<span class="nb">送ります。</span></b></p><p>設定作業は dots が自動で<span class="nb">行います。</span></p><div class="msg"><p id="m2">添付した nijilingo-cloud.zip を、一時フォルダに展開し、中の skills/nijilingo/SKILL.md を読んで、そのとおりに入れてください。スキルを入れる仕組みがあれば、これからの会話でも使えるように、そこに入れてください。出た文と選択肢は、書きかえずにそのまま<span class="nb">見せてください。</span></p><button type="button" class="copy" data-copy="m2"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>コピー</span></button></div></li>
-        <li><p><b><span class="nb">「NijiLingo はじめる」</span>と<span class="nb">送ります。</span></b></p><p>説明を読んで「はい」と答えると、過去の送信メールから相手ごとの書き方を分析し始めます。「設定が完了しました。」と表示されたら<span class="nb">完了です。</span></p></li>
+        <li><p><b><span class="nb">「NijiLingo はじめる」</span>と<span class="nb">送ります。</span></b></p><p>説明を読んで「はい」と答えると、過去の送信メールから相手ごとの書き方を分析し始めます。「準備ができました。」と表示されたら<span class="nb">完了です。</span></p></li>
       </ol>
     </div>
     <div class="panel" role="tabpanel" id="p-duet" aria-labelledby="t-duet" hidden>
@@ -763,19 +763,19 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
         <li><p><b>Claude に Google ドライブと使いたい<span class="nb">アプリをつなぎます。</span></b></p><p>すでに連携済みなら次へ<span class="nb">進みます。</span></p></li>
         <li><p><b>プラグインの zip ファイルをダウンロー<span class="nb">ドします。</span></b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
         <li><p><b>claude.ai の「プラグイン」を開き、「追加」→「プラグインをアップロード」から zip ファイルを<span class="nb">選びます。</span></b></p></li>
-        <li><p><b>Duet のチャットで<span class="nb">「NijiLingo はじめる」</span>と<span class="nb">送ります。</span></b></p><p>説明を読んで「はい」と答えると、過去の送信メールから相手ごとの書き方を分析し始めます。「設定が完了しました。」と表示されたら<span class="nb">完了です。</span></p></li>
+        <li><p><b>Duet のチャットで<span class="nb">「NijiLingo はじめる」</span>と<span class="nb">送ります。</span></b></p><p>説明を読んで「はい」と答えると、過去の送信メールから相手ごとの書き方を分析し始めます。「準備ができました。」と表示されたら<span class="nb">完了です。</span></p></li>
       </ol>
     </div>
     <div class="panel" role="tabpanel" id="p-mac" aria-labelledby="t-mac" hidden>
       <p class="need">Mac 版は Google ドライブが<span class="nb">要りません。</span></p>
       <div class="pair">
         <div><h3>ChatGPT デスクトップアプリ<span class="nb">（Mac）</span></h3>
-          <ol class="steps"><li><p><b>Macの「ターミナル」を開き、下の1行を貼り付けて return キーを<span class="nb">押します。</span></b></p><div class="msg code"><p id="m3">curl -fsSL https://raw.githubusercontent.com/Kohei25-gif/nijilingo-reply/main/install.sh | sh</p><button type="button" class="copy" data-copy="m3"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>コピー</span></button></div></li><li><p><b>ChatGPT を再起動し、新しいチャットで<span class="nb">「@NijiLingo はじめる」</span>と<span class="nb">送ります。</span></b></p><p>説明を読んで「はい」と答えると分析が始まり、「設定が完了しました。」と表示されたら<span class="nb">完了です。</span></p></li></ol></div>
+          <ol class="steps"><li><p><b>Macの「ターミナル」を開き、下の1行を貼り付けて return キーを<span class="nb">押します。</span></b></p><div class="msg code"><p id="m3">curl -fsSL https://raw.githubusercontent.com/Kohei25-gif/nijilingo-reply/main/install.sh | sh</p><button type="button" class="copy" data-copy="m3"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>コピー</span></button></div></li><li><p><b>ChatGPT を再起動し、新しいチャットで<span class="nb">「@NijiLingo はじめる」</span>と<span class="nb">送ります。</span></b></p><p>説明を読んで「はい」と答えると分析が始まり、「準備ができました。」と表示されたら<span class="nb">完了です。</span></p></li></ol></div>
         <div><h3><span class="nb">Claude デスクトップアプリ</span><span class="nb">（Mac・試験中）</span></h3>
-          <ol class="steps"><li><p><b><a href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo.mcpb">nijilingo.mcpb をダウンロード</a>して<span class="nb">ダブルクリックします。</span></b></p><p>※「署名のない拡張機能」という警告画面が<span class="nb">出ます。</span></p></li><li><p><b>Claude の画面で「インストール」を押し、新しいチャットで<span class="nb">「NijiLingo はじめる」</span>と<span class="nb">送ります。</span></b></p><p>説明を読んで「はい」と答えると分析が始まり、「設定が完了しました。」と表示されたら<span class="nb">完了です。</span></p></li></ol></div>
+          <ol class="steps"><li><p><b><a href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo.mcpb">nijilingo.mcpb をダウンロード</a>して<span class="nb">ダブルクリックします。</span></b></p><p>※「署名のない拡張機能」という警告画面が<span class="nb">出ます。</span></p></li><li><p><b>Claude の画面で「インストール」を押し、新しいチャットで<span class="nb">「NijiLingo はじめる」</span>と<span class="nb">送ります。</span></b></p><p>説明を読んで「はい」と答えると分析が始まり、「準備ができました。」と表示されたら<span class="nb">完了です。</span></p></li></ol></div>
       </div>
     </div>
-    <p class="fine help">※ほかのアプリから届いた文をそのまま貼って、返信案を頼むこともできます。うまくいかないときは、GitHub の<a href="https://github.com/Kohei25-gif/nijilingo-reply/issues">「感想・困ったとき」</a>から<span class="nb">ご相談ください。</span></p>
+    <p class="fine help">うまくいかないときは、GitHubの<a href="https://github.com/Kohei25-gif/nijilingo-reply/issues">「感想・困ったとき」</a>から<span class="nb">ご相談ください。</span></p>
   </div>
 </section>
 
@@ -814,14 +814,14 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
       <details open><summary>仕事のメールでも使えますか？<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>はい、個人でも仕事でも無料で使えます。会社のメールを連携する場合は、AIにメールを読ませてよいか、事前に社内規定を<span class="nb">ご確認ください。</span></p></details>
       <details open><summary><span>Windows やスマホでも<span class="nb">使えますか？</span></span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>クラウド版はAIのクラウド上で動くため、MUSE や dots が使えれば Windows でもスマホでも利用できます（端末へのインストール不要）。Mac版は<span class="nb">Mac専用です。</span></p></details>
       <details open><summary><span>LINE や Gmail 以外のメールでも<span class="nb">使えますか？</span></span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>はい。お使いのAIがつないで読めるアプリなら、Gmail以外でも使えます。LINE や WhatsApp は、書き出したファイルからいつもの書き方を<span class="nb">覚えます。</span></p></details>
-      <details open><summary><span>どのアプリから送れますか？勝手に送信されることはありませんか？</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>アプリを問わず、「このまま送信」を押すか言葉で頼んだときだけ、お使いのAIが元の会話へ送ります。文を貼っただけで送り先がないときは、送信ボタン自体が<span class="nb">出ません。</span></p></details>
+      <details open><summary><span>どのアプリから送れますか？勝手に送信されることはありませんか？</span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>アプリを問わず、「このまま送信」を押すか言葉で頼んだときだけ、お使いのAIが元の会話へ<span class="nb">送ります。</span></p></details>
       <details open><summary><span>初めてやりとりする相手には<span class="nb">どう書きますか？</span></span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>あなたのふだんの書き方をベースにし、敬語かタメ口かは届いたメールのトーンに合わせます。その返信が、その相手への最初のお手本になります。なお、お手本が少ないうちは「もう少し丁寧に」を押しても数値計算ができないことがあり、その場合は「一段だけ丁寧にして」とAIへ言葉で指示して<span class="nb">調整します。</span></p></details>
       <details open><summary>「同じ人？」と確認されました。<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>過去にやりとりした人と同じような名前で、初めてのメールアドレスから届いたときに確認します。「同じ人」と答えると、そのメールアドレスにもこれまでの書き方データが<span class="nb">適用されます。</span></p></details>
       <details open><summary>日本語以外の言語でも返信できますか？<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>はい。日本語と英語は、相手ごとの書き方まで合わせます。ほかの言語でも返信案を作れます。あなたの言葉と違う言語のときは、訳と「相手にどう伝わるか」もいっしょに<span class="nb">出ます。</span></p></details>
       <details open id="faq-read"><summary>どの範囲のメールを読み込みますか？<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>初回は、やりとりのある相手ごとに最新150通までを読み込みます。以降は毎晩その日の送信分を追加し、相手ごとに最新300通までを学習対象にします（※数値化するのは日本語と英語の文章です）。</p></details>
-      <details open id="faq-jobs"><summary>自動で動く処理はありますか？<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>毎晩、その日に送った文を取り込んで保存します。クラウド版だけは週に1回、利用回数などの数字だけを送ります（文・名前・アドレスは入りません）。処理のぶんAIの利用枠を少し使います。<a href="#faq-stop">止め方はこちら</a>を<span class="nb">ご覧ください。</span></p></details>
+      <details open id="faq-jobs"><summary>自動で動く処理はありますか？<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>毎晩、その日に送った文を取り込んで保存します。クラウド版だけは週に1回、利用回数などの数字だけを送ります（文・名前・アドレスは入りません）。新着のお知らせをAIに頼んでいる場合は、その指示文の最後に「返信案を付けて」という文も足します。処理のぶんAIの利用枠を少し使います。<a href="#faq-stop">止め方はこちら</a>を<span class="nb">ご覧ください。</span></p></details>
       <details open id="faq-num"><summary>運営側にはどんな情報が送られますか？<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>クラウド版のみ、利用回数などの統計データが週1回、お使いのAIから運営の Google フォームへ送信されます。内容は、導入時のランダムID、AIの種類、NijiLingo・OS・Node.js のバージョン、登録相手数、読み込みメール数、返信案の作成数・採用数、調整ボタンの利用回数、満足度などです。メール本文・氏名・メールアドレスは一切含まれません。統計送信のみを止める設定はないため、送信したくない場合は NijiLingo を削除してください（※Mac版は一切送信しません）。</p></details>
-      <details open id="faq-stop"><summary><span>やめるときや、<span class="nb">データを消したいときは？</span></span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>クラウド版は、AIに次の文章を送ってください。「NijiLingo をやめます。夜の仕事を止めて、作業場所の nijilingo フォルダと、NijiLingo のスキル（プラグイン）を消してください。」そのあと、Google ドライブの「NijiLingo」フォルダをゴミ箱からも完全に削除します。複数のAIで使っていた場合は、それぞれのAIに送ってください（Claude Duet は使用した会話ごとに送信）。</p><p>Mac版は、まずAIに「NijiLingo の夜の仕事を止めてください。」と送ります。次に、導入時のコマンドの末尾を <code>| sh -s -- --uninstall</code> に変えて実行します（Claude の場合は「設定 → 拡張機能 → NijiLingo → アンインストール」）。残ったデータは <code>rm -rf ~/Library/Application\ Support/NijiLingoPlugin</code> で<span class="nb">削除できます。</span></p></details>
+      <details open id="faq-stop"><summary><span>やめるときや、<span class="nb">データを消したいときは？</span></span><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>クラウド版は、AIに次の文章を送ってください。「NijiLingoをやめます。夜の仕事を止めて、新着のお知らせに足した文と、作業場所のnijilingoフォルダと、NijiLingoのスキル（プラグイン）を消してください。」そのあと、Google ドライブの「NijiLingo」フォルダをゴミ箱からも完全に削除します。複数のAIで使っていた場合は、それぞれのAIに送ってください（Claude Duet は使用した会話ごとに送信）。</p><p>Mac版は、まずAIに「NijiLingoの夜の仕事を止めて、新着のお知らせに足した文を消してください。」と送ります。次に、導入時のコマンドの末尾を <code>| sh -s -- --uninstall</code> に変えて実行します（Claude の場合は「設定 → 拡張機能 → NijiLingo → アンインストール」）。残ったデータは <code>rm -rf ~/Library/Application\ Support/NijiLingoPlugin</code> で<span class="nb">削除できます。</span></p></details>
     </div>
   </div>
 </section>

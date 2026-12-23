@@ -30,9 +30,9 @@ NijiLingo には、AI のクラウドの中で動く「クラウド版」（MUSE
 
 広告や販売には使いません。
 
-NijiLingoが担当するのは、下書きと調整、および本人が「覚える」と決めた先の文の記録です。「このまま送信」はアプリ名・連携の種類・記憶の有無を問わず送り先のある下書きに表示され、送り先のない貼り付けには表示されません。本人がアプリ・宛先・本文を見てボタンまたは言葉で決めたときだけ、本人のAIが自身の接続で元の会話へそのまま送信します（送れないときはAIが理由を伝えます）。裏で自動送信することはありません。
+NijiLingoが担当するのは、下書きと調整、および本人が「覚える」と決めた先の文の記録です。「このまま送信」はアプリ名・連携の種類・記憶の有無を問わず送り先のある下書きに表示されます。本人がアプリ・宛先・本文を見てボタンまたは言葉で決めたときだけ、本人のAIが自身の接続で元の会話へそのまま送信します（送れないときはAIが理由を伝えます）。裏で自動送信することはありません。
 
-どのアプリでも、本人のAIが通知・既存の確認作業・本人の依頼で新着を読んだときに、返信が必要な1対1の文へ返信案を作ります。クラウド版では、夜の取り込み・バックアップと週1回の利用統計は引き続き行います。
+どのアプリでも、本人のAIが通知・既存の確認作業・本人の依頼で新着を読んだときに、返信が必要な1対1の文へ返信案を作ります。毎晩、その日に送った文を取り込みます。クラウド版では、控えをGoogleドライブに保存し、週に1回、利用回数などの数字を送ります。新着のお知らせをAIに頼んでいる場合は、その指示文の最後に「返信案を付けて」という文も足します。
 
 ## 3. 保存する場所と期間
 
@@ -81,8 +81,8 @@ NijiLingo のプログラムは、自分でインターネットにつながり�
 
 - 始める前に断る：最初の質問に「やめる」と答えれば、何も保存されず、何も送られません。
 - 全部消す
-  - クラウド版：AI に「NijiLingo をやめます。夜の仕事を止めて、作業場所の nijilingo フォルダと、NijiLingo のスキル（プラグイン）を消してください。」と送り、Google ドライブの「NijiLingo」フォルダを、ゴミ箱からも消します。いくつかの AI で使っていたら、それぞれの AI に送ります（Claude Duet は、使った会話ごとに送ります）。
-  - Mac 版：AI に「NijiLingo の夜の仕事を止めてください。」と送り、次のフォルダを消すと、NijiLingo が保存したものは全部消えます。
+  - クラウド版：AI に「NijiLingoをやめます。夜の仕事を止めて、新着のお知らせに足した文と、作業場所のnijilingoフォルダと、NijiLingoのスキル（プラグイン）を消してください。」と送り、Google ドライブの「NijiLingo」フォルダを、ゴミ箱からも消します。いくつかの AI で使っていたら、それぞれの AI に送ります（Claude Duet は、使った会話ごとに送ります）。
+  - Mac 版：AI に「NijiLingoの夜の仕事を止めて、新着のお知らせに足した文を消してください。」と送り、次のフォルダを消すと、NijiLingo が保存したものは全部消えます。
 
     ```sh
     rm -rf ~/Library/Application\ Support/NijiLingoPlugin
@@ -108,11 +108,11 @@ In the cloud edition you can choose apps such as Outlook, Teams, Google Chat or 
 
 You can still draft replies for apps you leave out. Those replies won’t be saved.
 
-NijiLingo only handles drafting, tone adjustments, and recording messages for destinations you chose to remember. "Send as is" appears on any draft with a destination—regardless of app name, connection type, or memory setting—and never on pasted text with no destination. Only when you review the app, recipient, and message body and confirm via button or words does your AI send the message to the original conversation over its own connection (if it cannot, your AI explains why). Nothing is sent in the background.
+NijiLingo only handles drafting, tone adjustments, and recording messages for destinations you chose to remember. "Send as is" appears on any draft with a destination—regardless of app name, connection type, or memory setting. Only when you review the app, recipient, and message body and confirm via button or words does your AI send the message to the original conversation over its own connection (if it cannot, your AI explains why). Nothing is sent in the background.
 
-For new messages in any app, replies are drafted for 1-on-1 messages that need one whenever your AI reads them through notifications, your existing checks, or your request. Nightly imports, backups, and weekly usage stats continue as before.
+For new messages in any app, replies are drafted for 1-on-1 messages that need one whenever your AI reads them through notifications, your existing checks, or your request. Every night, your AI imports what you sent that day. In the cloud edition, it also saves a backup to your Google Drive and sends usage numbers once a week. If you already have a task that tells you about new messages, your AI also adds a short note to it that asks for drafts.
 
-NijiLingo comes in two editions. The cloud edition runs inside your AI agent's own cloud workspace (MUSE, ChatGPT dots, Claude Duet); the Mac edition runs on your Mac. The operator runs no server, and no email text, names or email addresses ever reach the operator.
+NijiLingo comes in two editions. The cloud edition runs inside your AI agent's own cloud workspace (MUSE, ChatGPT dots, Claude Duet); the Mac edition runs on your Mac. The operator (the developer of NijiLingo) runs no server, and no email text, names or email addresses ever reach the operator.
 
 NijiLingo stores the messages you wrote and sent (with the original when yours was a reply), the style measurements derived from them, the names and addresses of the people you exchanged mail with, the replies you decided on (with the received text they answered), and your consent words. Cloud edition: in the "NijiLingo" folder of your own Google Drive, with a copy in the agent's workspace; another AI connected to the same Google Drive uses the same data, with a copy in its own workspace, and does not ask again. Mac edition: in `~/Library/Application Support/NijiLingoPlugin`. It stays until you delete it.
 
@@ -122,4 +122,9 @@ Cloud edition only: once a week your AI sends usage numbers to the operator thro
 
 Separate from plugin usage statistics and email processing, the guide page on GitHub Pages uses Cloudflare Web Analytics without cookies or persistent visitor identifiers, sending information such as visited pages, referrer URLs, and load times to aggregate metrics like visits, page views, and countries. Cloudflare's analytics service discards the connection IP address after processing, while GitHub, which serves the guide page, logs visitor IP addresses for security purposes.
 
-NijiLingo itself makes no network connections. To delete everything, remove the folders named above.
+NijiLingo itself makes no network connections. To stop, tell your AI:
+
+- Cloud: “I'm done with NijiLingo. Stop its nightly task, remove the notes you added to my notification tasks, and delete the nijilingo folder in your workspace and the NijiLingo skill (plugin).”
+- Mac: “Stop the NijiLingo nightly task and remove the notes you added to my notification tasks.”
+
+To delete everything, remove the folders named above.

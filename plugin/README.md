@@ -10,7 +10,7 @@ AI でも敬語やタメ口は書けます。でも、それはあなたの書�
 
 返信案の真ん中は、その人へのいつもの書き方です。この真ん中は、いまの場面での返し方と、その人への返し方全体を重みで混ぜてつくり、数字のまま AI に渡します。この仕組みは特許です（特許第7873950号）。
 
-下書きのお手本は、その人に実際に送った文です。直して使った文が、次のお手本になります。
+下書きのお手本は、その人に実際に送った文です。変えて使った文が、次のお手本になります。
 
 ## 使い方
 
@@ -21,9 +21,8 @@ AI に Google ドライブと使いたいアプリをつなぎます。送った
 | Gmail・Outlook・Teams・Slack・Google Chat など | 通知やいつもの確認、ご自身の依頼でAIが新着を読んだとき、返事が要る1対1のやりとりへ返信案を作ります。 |
 | LINE・WhatsApp | 1対1のトークを書き出したテキストから、いつもの書き方を覚えます。 |
 | Messenger・Instagram・Discord・Slack | 1対1の会話を書き出した JSON を使えます。Discord は送った文だけが対象です。 |
-| ほかのアプリ | チャットに届いた文を貼って頼めます。 |
 
-アプリを問わず、「このまま送信」を押すか言葉で送信を頼んだときだけ、お使いのAIが元の会話へ送ります。送り先のない貼り付けには送信ボタンが出ません。
+アプリを問わず、「このまま送信」を押すか言葉で送信を頼んだときだけ、お使いのAIが元の会話へ送ります。
 
 NijiLingoの担当は、下書きと調整、そして「覚える」と決めた先の文の記録までです。
 
@@ -41,13 +40,13 @@ NijiLingoの担当は、下書きと調整、そして「覚える」と決め�
 - もう少し短く／もっと長く
 - もう少し暖かく
 
-押すと、先に NijiLingo が、あなたがその人に書いてきた文から行き先を計算します。その数字を見て AI が書き直します。意味も立場もそのまま、動くのは言い方だけです。選択肢以外の直しは、チャットに書いて頼みます。
+押すと、先に NijiLingo が、あなたがその人に書いてきた文から行き先を計算します。その数字を見て AI が書き換えます。意味も立場もそのまま、動くのは言い方だけです。ほかに変えたいことは、チャットに書いて頼みます。
 
 「◯◯さんからの最新のメールに返信して」と頼むこともできます。時刻のように、あなたにしか決められないことは、空欄にして聞いてきます。知っている名前の人が知らないアドレスから送ってきたときは、「同じ人？」と聞きます。
 
 送るかどうかは毎回あなたが決めます。勝手に送ることはありません。
 
-クラウド版では、最初の返信案を書くときに長い前置きや同じ話の繰り返しを避けます。英語の返信案は、見せる前に AI がよく使う決まり文句を探して直します。数字や名前が変わった直しは元に戻します。ボタンで調整したあとは、この確認を繰り返しません。
+クラウド版では、最初の返信案を書くときに長い前置きや同じ話の繰り返しを避けます。英語の返信案は、見せる前に AI がよく使う決まり文句を探して書き換えます。数字や名前まで変わったときは、変えた所を元に戻します。ボタンで調整したあとは、この確認を繰り返しません。
 
 ## 何がどこに保存されるか
 
@@ -59,26 +58,62 @@ NijiLingoの担当は、下書きと調整、そして「覚える」と決め�
 
 ## 外し方
 
-**クラウド版**：AI に「NijiLingo をやめます。夜の仕事を止めて、作業場所の nijilingo フォルダと、NijiLingo のスキル（プラグイン）を消してください。」と送ります。データも消すときは、そのあと Google ドライブの「NijiLingo」フォルダを、ゴミ箱からも消します。いくつかの AI で使っていたら、それぞれの AI に送ります（Claude Duet は、使った会話ごとに送ります）。
+**クラウド版**：AI に「NijiLingoをやめます。夜の仕事を止めて、新着のお知らせに足した文と、作業場所のnijilingoフォルダと、NijiLingoのスキル（プラグイン）を消してください。」と送ります。データも消すときは、そのあと Google ドライブの「NijiLingo」フォルダを、ゴミ箱からも消します。いくつかの AI で使っていたら、それぞれの AI に送ります（Claude Duet は、使った会話ごとに送ります）。
 
 ## 利用条件
 
-NijiLingo を入れて使うと、[利用条件](LICENSE.md) に同意したことになります。無料で使えますが、配り直し、ほかの製品やサービスへの組み込み、NijiLingo を使う以外の方法での特許第7873950号の実施は、許可していません。
+NijiLingo を入れて使うと、[利用条件](LICENSE.md) に同意したことになります。無料で使えますが、再配布、ほかの製品やサービスへの組み込み、NijiLingo を使う以外の方法での特許第7873950号の実施は、許可していません。
 
 ## English
 
-Connect Google Drive and choose which apps NijiLingo can learn from. You can also paste a message and ask for a draft.
+NijiLingo writes your email and chat replies the way you write to each person. It is a free plugin for MUSE (Meta's AI), ChatGPT and Claude.
 
-| Cloud edition | Where drafts come from |
-|---|---|
-| Gmail, Outlook, Teams, Slack, Google Chat, … | Drafts replies for 1-on-1 messages that need one whenever your AI reads new messages from notifications, regular checks, or your request. |
-| LINE or WhatsApp | Share a plain text export of a one-to-one chat to teach NijiLingo your style. |
-| Messenger, Instagram, Discord or Slack | Use a direct conversation exported as JSON. Discord exports include only your own messages. |
+To your boss, “Understood.” To a friend, “yep!”
 
-Regardless of the app, your AI sends to the original conversation only when you hit "Send as is" or ask it to send. No send button shows up for pasted text with no destination. NijiLingo only handles drafting, tone adjustments, and saving messages for destinations you chose to remember.
+The [guide page](https://kohei25-gif.github.io/nijilingo-reply/en/) has a sample you can try.
 
-In the cloud edition, the first draft keeps the opening brief and does not repeat itself. Before you see an English draft, it also rewrites stock phrases that AI tends to use, and undoes any edit that changes a number or a name. Adjusting with the buttons skips this check.
+### How it works
 
-Every night, it imports and saves the messages you sent that day. In the cloud edition only, it sends numeric stats like usage counts once a week (never your text, names, or addresses).
+Any AI can write formal or casual, but that still isn't how you write. NijiLingo measures how you write to each person, using the messages you have sent: contractions (I'm or I am), sentences that start in lowercase, how you open and sign off, “please”, “thank you” or “thanks”, and more. It counts 191 items in English and 269 in Japanese. Fixed rules do the counting, so the same text gives the same numbers every time.
 
-NijiLingo drafts replies the way you write to each person. From the messages you have sent, it counts 269 features separately for each recipient: how often you end sentences in desu/masu, honorifics, whether you use a full stop, how many exclamation marks you stack, "w" or "笑", "-sama" or "-san". The counting is rule-based (morphological analysis), not done by a model, so the same text always gives the same numbers.
+A draft starts from your usual style with that person. That starting point is a weighted blend of how you reply in this kind of situation and how you reply to them overall, and your AI gets it as numbers. The method is patented in Japan (Japanese Patent No. 7873950).
+
+### Install
+
+Send your AI this zip file and ask it to install NijiLingo. The [guide page](https://kohei25-gif.github.io/nijilingo-reply/en/#install) has the text to send. Then send “Start NijiLingo”.
+
+Your data is kept in the “NijiLingo” folder in your Google Drive, with a copy in your AI's workspace.
+
+### Using it
+
+“Start NijiLingo” first explains what data it makes and where the data is kept. If you agree, your AI reads the messages you have sent, and NijiLingo measures how you write to each person.
+
+From then on, when your AI tells you about a message that needs a reply, a draft comes with it. It works with any app your AI can connect to and read: Gmail, Outlook, Teams, Slack, Google Chat and others. You can also say “Reply to the latest email from [name].”
+
+Each draft is marked “🌈 NijiLingo draft”. Under it you can press “Send as is”, “More polite”, “More casual”, “Shorter”, “Longer”, “Warmer” or “Cooler”. NijiLingo sets the size of each step from what you have written to that person, and your AI rewrites the draft to match. The meaning stays the same. Your AI sends a reply only when you press “Send as is” or tell it to.
+
+In the cloud edition, the first draft has a short opening and avoids repeating itself. In English drafts, stock phrases that AI tends to overuse are replaced before you see them, without changing a number or a name. Drafts you adjust with the buttons skip this check.
+
+NijiLingo can also learn from a one-to-one chat you export from LINE or WhatsApp (text) or from Messenger, Instagram, Discord or Slack (JSON). A Discord export holds only your own messages.
+
+Every night, your AI also reads what you sent that day. In the cloud edition, it sends usage numbers to the developer once a week. They include no text, names or email addresses.
+
+### Stopping
+
+To stop, send your AI the text below. To delete your data too, delete the “NijiLingo” folder in Google Drive, then empty it from the trash. If you used more than one AI, send the text to each of them (in Claude Duet, in each conversation where you used it).
+
+> I'm done with NijiLingo. Stop its nightly task, remove the notes you added to my notification tasks, and delete the nijilingo folder in your workspace and the NijiLingo skill (plugin).
+
+### Problems and feedback
+
+Tell us on the [Issues page](https://github.com/Kohei25-gif/nijilingo-reply/issues). “It didn't work”, “this part is odd” and “better than I expected” all help.
+
+If you say “Send NijiLingo feedback”, your AI shows you numbers such as how many drafts it made and how many you used as they were, with a link for sending them. They include no text, names or email addresses.
+
+### For companies
+
+If you want to build this into your own product or service, write to work@benystudio.net. We license Japanese Patent No. 7873950.
+
+### Terms
+
+By installing and using NijiLingo you agree to the [terms](LICENSE.md). It is free to use. You may not redistribute it, build it into another product or service, or use the patent except by using NijiLingo.

@@ -1,7 +1,7 @@
 {
   "name": "nijilingo",
-  "version": "0.3.34",
-  "description": "メールやチャットの返信を、自分の代わりに書きます。上司には「承知いたしました」、友達には「りょ」。その人との距離感まで合わせるので、ほとんど直さずに送れます。使えば使うほど、より自分の分身になります。",
+  "version": "0.3.39",
+  "description": "メールやチャットの返信を、自分の代わりに書きます。上司には「承知いたしました」、友達には「りょ」。その人との距離感まで合わせるので、ほとんどそのまま送れます。使えば使うほど、より自分の分身になります。 Writes your email and chat replies the way you write to each person. Say “Start NijiLingo” to begin.",
   "author": {
     "name": "NijiLingo"
   },
