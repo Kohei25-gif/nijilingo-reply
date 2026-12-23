@@ -22,6 +22,8 @@ AI でも敬語やタメ口は書けます。でも、それはあなたの書�
 
 英語のメールにも使えます（クラウド版は 0.3.29 から、Mac 版は 0.3.32 から）。英語では、短縮形（I'm / I am）、文頭の小文字、あいさつと結びの形、Please や Thank you の使い方などを、相手ごとに数えます。
 
+外国語のメールには、届いた文の訳、返信案、返信案の逆翻訳、「相手への伝わり方」を一緒に出します（0.3.46 から）。どう受け取られそうかを、送る前に自分の言葉で読めます。相手に送るのは返信案の本文だけです。
+
 くわしくは [案内ページ](https://kohei25-gif.github.io/nijilingo-reply/) へ。
 
 ## 入れ方
@@ -164,6 +166,8 @@ The [guide page](https://kohei25-gif.github.io/nijilingo-reply/en/) has a sample
 Any AI can write formal or casual, but that still isn't how you write. NijiLingo measures how you write to each person, using the messages you have sent: contractions (I'm or I am), sentences that start in lowercase, how you open and sign off, “please”, “thank you” or “thanks”, and more. It counts 191 items in English and 269 in Japanese. Fixed rules do the counting, so the same text gives the same numbers every time.
 
 A draft starts from your usual style with that person. That starting point is a weighted blend of how you reply in this kind of situation and how you reply to them overall, and your AI gets it as numbers. The method is patented in Japan (Japanese Patent No. 7873950).
+
+When an email is in another language, you also see a translation of it, a back-translation of the draft, and “How it comes across” (from 0.3.46). You can read, in your own language, how your reply is likely to sound before you send it. Only the draft itself is sent.
 
 ### Install
 

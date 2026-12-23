@@ -6,7 +6,7 @@
 
 ## 返信を作る
 
-**Language** — Apply the same steps to English and Japanese. Use the language of the first start phrase for all notices, choices, confirmation, feedback, sync and weekly statistics messages. Use returned wording when available and translate any remaining fixed examples for the user. Never translate the sender’s text, command names, codes or JSON keys. Use the email language for the draft. Pass the author’s own message in receivedStart. If the user and email languages differ, show a close back-translation and a brief impression below the draft. In keep include backTranslation and impression for each displayed draft, including first as an object when revised. They never enter the outgoing text. “Send as is” requires the same explicit approval of the displayed draft and destination as 「このまま送信」. “Don’t send” stops sending.
+**Language** — Apply the same steps to every language. Use the language of the first start phrase for all notices, choices, confirmation, feedback, sync and weekly statistics messages. Use returned wording when available and translate any remaining fixed examples for the user. Never translate command names, codes or JSON keys, and always show the sender’s text as it is. Use the email language for the draft: read which one it is and pass it in targetLanguage, with the author’s own message in receivedStart. When the answer has startIn, the user and the sender write in different languages: follow 「本人と相手の言語が違う返信」 for every draft. “Send as is” requires the same explicit approval of the displayed draft and destination as 「このまま送信」. “Don’t send” stops sending.
 
 本人のメールやメッセージへの返信は、下書きを見せる前に必ず `brief` を呼び、返った材料で書く（こちらからメールの話を始めたときも、同じ会話の次の返信も、はじめての相手も。取り込みは先に要らない）。本人がどう返すかをもう言っているなら、メールを読むのと同じ手順で呼ぶ。以前「いいえ」を選んだ人には、その希望を引き継ぐ。
 
@@ -35,7 +35,54 @@
 - 英語は表示用に整えるときに、下書き本文だけを `{"firstDraft":{"lang":"en","text":"下書き全文"}}` として作業用 JSON に入れ、`node <NL>/polish.mjs <ファイル>` を呼ぶ。`next` が `show` ならそのまま表示する。`quoted` は各行に `>` を付けた表示用本文。訳・記録には行頭に付いた `> ` を一つずつ外した本文を使う。`reverted` は照合で元に戻した箇所の番号と理由。そこは返った本文のままにし、再度直さず、本人にはこの知らせを見せない。
 - `review` のときだけ `sites` にある箇所を前後に照らす。話の対象、肯定と否定、誰が何をしたか、条件と範囲、断定の強さ、数値・名前・時期を読み比べ、意味が大きく変わる案を見送る。実際の質問や本人の言い方は残す。直す所がなければそのまま表示する。初稿の直しに理由は不要。直す場合だけ、同じ入力の `firstDraft` に `"decisions":[{"id":1,"after":"直した文"}]` を原文順に足して一度呼び、返った本文を使う。連続した候補の範囲は最後の番号を `through` に入れる。
 
-途中の文や候補を見せず、表示した文を訳、印象、カード、記録に使う。ボタン、自由入力、立場・語体の変更、空欄への返事、再表示ではこの手順を繰り返さない。番号が変わっても同じ返信なら同様。
+途中の文や候補を見せず、表示した文を訳、伝わり方、カード、記録に使う。ボタン、自由入力、立場・語体の変更、空欄への返事、再表示ではこの手順を繰り返さない。番号が変わっても同じ返信なら同様。
+
+### 本人と相手の言語が違う返信（返事に `startIn` がある）
+
+どの言語でも、この形で見せる（例は、本人が日本語、相手が英語）。引用の中は、送る文だけ。
+
+```md
+📩 **Casey Reed さんからメールが届きました**
+**件名　Design mockups**
+
+Hey Sora, sorry we're running a little behind on the mockups. Could I send them over on Monday instead of Friday?
+
+Casey
+
+🇯🇵 ソラさん、すみません。デザイン案の作成が少し遅れていて、金曜日ではなく月曜日に送っても大丈夫ですか？
+
+宛先：Casey Reed <casey.reed@mail.example>（Gmail）
+
+### 🌈 NijiLingo の返信案 191967
+
+> Hey Casey,
+>
+> No worries at all! Monday works for me. Thanks for the heads-up!
+>
+> Sora
+
+**🇯🇵 逆翻訳**
+
+全然大丈夫です！！月曜日でお願いします！連絡ありがとうございます！
+
+**💭 相手への伝わり方**
+
+遅れてしまったことを気にしている相手も、これならホッとすると思います。「No worries at all!」からは本当に気にしていない感じが伝わり、むしろ早めに連絡してくれたことへの感謝も感じられます。
+```
+
+最初の返信案とお知らせでは、受信文のすぐ下に、その全文の訳を本人の言語で必ず付ける。変えたあとは宛先から下だけを、逆翻訳と伝わり方も新しくして見せる。`sampleNote` と空欄の質問は、伝わり方のあと、選択肢の前に置く。
+
+書く順番：
+
+1. `startIn` の言語（`Japanese`・`English`）で返信を書く。`lines`・`examples` は、その言語での本人の書き方。
+2. `startIn` が相手の言語なら、それが送る文。違えば、相手の言語にする（その言語でふつうに使う形で）：
+   - 受信文に宛名・挨拶・結び・名前があれば、送る文にも付ける（`Dear Sora, … Best regards, Daniel` には `Dear Daniel, … Best regards, Sora`）。
+   - 「！！」は「!」1つにする。改まった相手なら「.」にする。
+   - その言語での本人の書き方（`other`）があれば、上の2つより、そちらに合わせる。
+3. 送る文が決まったら（英語の最初の返信案は `polish.mjs` のあと）、逆翻訳を書く。送る文と1文ずつ同じ意味にそろえ（足さない・落とさない・強さを変えない。送る文に「!」が無ければ、「！」も付けない）、言葉づかいは本人のまま（`lines` か `other` の、本人の言語のほう）。宛名・挨拶・結び・名前は入れない。
+4. 相手への伝わり方を書く。相手が読むのは、いまの送る文だけ（変えたあとも、前の案は知らない）。その相手にどう伝わりそうかを、上の例のように、本人の言語の自然な文章で1〜3文、率直に。相手の気持ちは言い切らない。言葉を引くときは、送る文のまま引く（訳や逆翻訳からは引かない）。受信文の質問や不満で触れていない物、急な断り方、短すぎて冷たく見える所があれば、それも書く。
+
+変えるときは、先に `startIn` の言語の文を変え（頼まれていない文は残す）、2〜4 をもう一度する。`press` に渡す文と `shown`（`together` も）、`either` を選ぶときの文の数は、`startIn` の言語の文で。英語で使う人には英語で書く（相手は he・she ではなく名前で）：`📩 **New mail from …**`、`**Subject: …**`、`In English: …`、`To: …`、`**Back-translation**`、`**💭 How it comes across**`。
 
 ### 自由入力で同時に調整するとき
 
@@ -65,7 +112,7 @@ var a=JSON.parse(o.slice(o.indexOf('{'))); try{if(a.press)store('nijilingo',a.pr
 var p=load('nijilingo'), a=p?Function(p+';return nl')().press(load,store,'191967','P+'):{error:{code:'no-kit'}};
 ```
 
-3. **見せる**（「見せ方」の 2・3 の代わり）：下書きを書くのと見せるのを、JavaScript の道具の1回で続けて行う（`'191967-4821'` は、その下書きの番号＝返事の `no`）。`c.text`（`mark` の行と、引用の形にした下書き）と `c.choices`（選択肢）を1枚のカードで出し、`c.note` を1行で出す。最初の下書きと知らせも、この形で出す（受信文は、その前に出す）。「見せ方」の 4 のほかの返し方を足すときは、終わりに `['断る','聞き返す']` のように入れる。空欄が開いている間は、そこに候補（`['15時']`）を入れ、質問を `c.text` のあとに書く。
+3. **見せる**（「見せ方」の 2・3 の代わり）：下書きを書くのと見せるのを、JavaScript の道具の1回で続けて行う（`'191967-4821'` は、その下書きの番号＝返事の `no`）。`c.text`（`mark` の行と、引用の形にした下書き）と `c.choices`（選択肢）を1枚のカードで出し、`c.note` を1行で出す。最初の下書きと知らせも、この形で出す。カードの前に、受信文と宛先を出す（変えたあとは、宛先だけ）。「見せ方」の 4 のほかの返し方を足すときは、終わりに `['断る','聞き返す']` のように入れる。空欄が開いている間は、そこに候補（`['15時']`）を入れ、質問を `c.text` のあとに書く。本人と相手の言語が違う返信では、`"下書きの本文"` の代わりに `{"backTranslation":"…","text":"…","impression":"…"}` を入れる。
 
 ```js
 var p=load('nijilingo'), c=p?Function(p+';return nl')().card(load,store,'191967-4821',"下書きの本文"):{error:{code:'no-kit'}};
@@ -84,7 +131,7 @@ var p=load('nijilingo'), k=p?Function(p+';return nl')().decide(load,'191967-4821
 ### brief のファイル
 
 ```json
-{"recipient":{"address":"相手のアドレス","name":"相手の表示名"},"signed":"相手が名乗っている名前","channel":"gmail","hasDestination":true,"responseActs":["accept"],"receivedStart":"受信文のはじめ"}
+{"recipient":{"address":"相手のアドレス","name":"相手の表示名"},"signed":"相手が名乗っている名前","channel":"gmail","hasDestination":true,"responseActs":["accept"],"targetLanguage":"Japanese","receivedStart":"受信文のはじめ"}
 ```
 
 - `recipient`：メールは `address` と `name`。名前しか分からないときは `{"name":"…"}`。
@@ -92,8 +139,9 @@ var p=load('nijilingo'), k=p?Function(p+';return nl')().decide(load,'191967-4821
 - `channel`：`gmail`・`line`・`discord`・`other`。文体を選ぶ区分で、送れるかとは別。
 - 元の会話に送り先があるときは `"hasDestination":true`。Gmail では省略しても元のメールが送り先。送り先のない貼り付けは Gmail でも `"hasDestination":false`。
 - `responseActs`：この返信ですること（1つ以上）。`accept` 引き受ける／`decline` 断る／`answer` 答える／`acknowledge` 了解／`thank` お礼／`request` 頼む／`defer` 保留／`question` 聞き返す／`apology` 謝る／`greeting` 挨拶／`report` 報告／`other`。
+- `targetLanguage`：返信を書く言語の、英語での名前（`Japanese`・`English`・`Korean` など）。ふつうは受信文の言語。読んで判断し、毎回入れる。
 - `receivedStart`：受信文のはじめ（保存されない）。はじめての相手の語体を決めるのに使う。本人が「タメ口で」「敬語で」と言ったときは `"register":"casual"`（または `"polite"`）も入れる。
-- 英語のメールでも同じ番号と操作を使う。英語・日本語は受信文から判定する。言葉での同時調整（warmer and shorter など）も同じ together に全文を渡す。
+- 言葉での同時調整（warmer and shorter など）も同じ together に全文を渡す。
 - 裏のタスクだけ、そのメールのメッセージ ID を `mailId` に入れる。
 
 ### 返事の使い方
@@ -108,7 +156,7 @@ var p=load('nijilingo'), k=p?Function(p+';return nl')().decide(load,'191967-4821
 - `newPerson`：はじめての相手。本人のほかの相手への書き方を使う。履歴がなければ届いた文の敬語・タメ口に合わせる。言葉は受信文と本人の頼みから書く。
 - `handled`（裏のタスク）：そのメールの知らせはもう出ている。そのメールは出さない。`latestSentAt` も裏のタスクだけが使う。
 - `question`（「同じ人？」の質問）：チャットでは、`question` と `choices` を書かれたとおりに出して、答えを待つ。裏のタスクでは、知らせとして1回だけ出して終わる（「〈表示名〉 からメールが届きました」、届いたメール〔差出人とアドレス・件名・本文〕、`question` と `choices`。返信案はまだ出さない）。本人が答えたら、チャットで、そのメールの `brief` のファイルを同じ中身で書き直し（`signed` も。`mailId` は入れない）、`"answer":"押された選択肢の言葉そのまま"`（言葉で答えたときは、それに当たる選択肢の言葉）を足して、`brief` をもう一度。
-- 番号（`no`）が無いほかの返事（相手がいない、`how` のある材料など）は、返事の `next`・`how` のとおりにする。`how` のある返事は、その先（変更・決定）も `how` のとおり `lab_brief`・`lab_keep` を「2. 道具の呼び方」で呼ぶ（番号が無いので `press`・`keep` は使わない。外国語の返信の逆翻訳と印象もそこで渡す。返事に `newRecipient` があれば、それもそのまま入れる）。「同じ人？」の答え（`answer`・`confirmRecipientId`）は、番号が付いたあとの `press`・`keep` には要らない。
+- 番号（`no`）が無いほかの返事（相手がいない、`how` のある材料など）は、返事の `next`・`how` のとおりにする。`how` のある返事は、その先（変更・決定）も `how` のとおり `lab_brief`・`lab_keep` を「2. 道具の呼び方」で呼ぶ（番号が無いので `press`・`keep` は使わない。外国語の返信の逆翻訳と伝わり方もそこで渡す。返事に `newRecipient` があれば、それもそのまま入れる）。「同じ人？」の答え（`answer`・`confirmRecipientId`）は、番号が付いたあとの `press`・`keep` には要らない。
 
 ### Gmail 以外の返信
 
@@ -120,7 +168,7 @@ var p=load('nijilingo'), k=p?Function(p+';return nl')().decide(load,'191967-4821
 
 ### 見せ方
 
-- 最初の返信案に `sampleNote` があれば、下書きのすぐ下、引用の外にそのまま1行だけ出す。変更後には出さない。dots のカードには含まれるので重ねない。
+- 最初の返信案に `sampleNote` があれば、選択肢の前、引用の外にそのまま1行だけ出す。変更後には出さない。dots のカードには含まれるので重ねない。
 
 1. はじめに受信文：差出人・件名・相手が今回書いた本文の全部をそのまま（引用された前のやりとりは省く。要約や言い換えをしない）。
 2. 送り先があれば、直したあともアプリと宛先を本文と一緒に表示する。続けて `mark` の行、下書き、選択肢。直したあとは `mark`・新しい下書き・選択肢。見せる下書きは今の1つだけ。下書きの本文だけを、引用の形で出す（本文のどの行も、空の行も、行の頭に `> ` を付ける）。どこが返信案かがひと目で分かるようにするため。`mark` の行・受信文・選択肢・`note` は引用にしない。引用の中は本文だけで、ほかの言葉や記号を足さない。`> ` は見せ方で、本文の一部ではない（ファイルに書く・送る・残すときは付けない）。
@@ -136,7 +184,7 @@ var p=load('nijilingo'), k=p?Function(p+';return nl')().decide(load,'191967-4821
 
 ### keep のファイル
 
-- 母語と返信言語が異なる場合は `backTranslation`（母語への逆翻訳）と `impression`（相手に伝わる印象）を text と同じ階層に入れる。変更前の first もこの3項目のオブジェクトにする。
+- 本人と相手の言語が違う返信では、画面に出した逆翻訳を `backTranslation` として、`text` と同じ階層に入れる。変えたあとの `first` も、この2項目のオブジェクトにする。
 
 ```json
 {"no":番号,"text":"画面の下書き","instruction":"本人が最初に頼んだ言葉（無ければ、この返信ですることを一言で）","received":"受信文の本文の全部","decision":{"kind":"adopt","approval":{"kind":"chose-send-as-is"}}}
@@ -146,7 +194,7 @@ var p=load('nijilingo'), k=p?Function(p+';return nl')().decide(load,'191967-4821
 - 最初の下書きから変えたあと（変更を押した・頼みを打った・空欄を埋めた）は、`"first":"この返信の最初の下書き"` も入れる。
 - `custom`：code にならなかった頼み（中身の頼み）を、本人の言葉のまま。いくつかあれば「／」でつないで1つにする。変更（code または together）・立場・語体で `press` したものは NijiLingo が覚えているので、書かない。
 - `no` に「-」があるときは、文字列で書く（`"no":"191967-4821"`）。Gmail 以外で調整を重ねたときや `shown` を求められたときは、最後の変更を押す前に画面にあった下書きを入れる。
-- `filled`：埋めた空欄。`[{"slot":"時刻","value":"15時"}]` のように、`slot` は空欄の名前（【時刻？】なら `時刻`）、`value` は入れた言葉（決めた文の中にそのまま入っていること）。
+- `filled`：埋めた空欄。`[{"slot":"時刻","value":"15時"}]` のように、`slot` は空欄の名前（【時刻？】なら `時刻`）、`value` は入れた言葉（送る文の中にそのまま入っていること）。
 - 覚える先だけで呼ぶ。送信の依頼や結果を記録する道具ではない。
 - `decision`：「このまま送信」は上のとおり。言葉で送ると決めたときは `"approval":{"kind":"explicit-words","words":"本人の言葉","send":true}`。送らずに残すときは `{"kind":"adopt","approval":{"kind":"explicit-words","words":"本人の言葉"}}`。本人が手で直した文は `decision.body` に入れる。渡すのは、本人が見た文・書いた文だけ。
 - 決めるのは、1つの返信（最初の `brief`）につき1回。
