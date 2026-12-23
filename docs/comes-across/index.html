@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>英語の返信がどう伝わりそうか、送る前に日本語で読める｜NijiLingo</title>
+<meta name="description" content="英語のメールへの返信案に、逆翻訳と「相手への伝わり方」が日本語で付きます。「少しそっけなく聞こえるかもしれません」と送る前に分かり、ボタンを押すと文と伝わり方が一緒に変わります。お使いのAIに入れて使う、無料のプラグインです。">
+<link rel="canonical" href="https://kohei25-gif.github.io/nijilingo-reply/comes-across/">
+<link rel="alternate" hreflang="ja" href="https://kohei25-gif.github.io/nijilingo-reply/comes-across/">
+<link rel="alternate" hreflang="en" href="https://kohei25-gif.github.io/nijilingo-reply/en/comes-across/">
+<link rel="alternate" hreflang="x-default" href="https://kohei25-gif.github.io/nijilingo-reply/en/comes-across/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NijiLingo">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://kohei25-gif.github.io/nijilingo-reply/comes-across/">
+<meta property="og:title" content="この英語、冷たく聞こえない？">
+<meta property="og:description" content="送る前に、相手にどう伝わりそうかを日本語で教えます。英語の返信案も作る、無料のAIプラグインです。">
+<meta property="og:image" content="https://kohei25-gif.github.io/nijilingo-reply/comes-across/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="英語の返信「Monday is fine.」から黄色いふきだしが出て、「少しそっけなく聞こえるかもしれません。」と書いてある絵">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#93D3F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F2431" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="fonts/head-74494979.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/reply-0a8f8cb3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/voice-49f017f4.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'M PLUS 1';src:url(fonts/head-74494979.woff2) format('woff2');font-weight:800;font-display:swap}
+@font-face{font-family:'M PLUS 1';src:url(fonts/reply-0a8f8cb3.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Shippori Antique';src:url(fonts/voice-49f017f4.woff2) format('woff2');font-weight:400;font-display:swap}</style>
+<style>/* One idea: in a comic, what is said sits in a white balloon and what is felt sits in a cloud.
+   White = the words that reach the other person. Yellow = how they come across, which only you read. Nothing else on the page is yellow.
+   One thing to a screen: a heading, at most one sentence, and the picture that shows it. The rest opens when it is asked for. */
+:root{
+  color-scheme:light dark;
+  --sky:#93D3F5; --mist:#E4F3FC; --page:#FFFFFF; --deep:#12212B;
+  --ink:#12212B; --soft:#2C4350; --pen:#12212B; --rule:#12212B;
+  --paper:#FFFFFF; --sun:#FFDB33; --on:#12212B;
+  --fill:#12212B; --onfill:#FFFFFF; --ondeep:#EAF4FA; --bar:var(--mist); --drop:2.5px 4px;
+  --gut:max(clamp(20px,4.4vw,64px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px)); --gap:clamp(56px,min(8.6vw,9.4svh),116px); --cut:clamp(22px,4.4vw,64px);
+  --out:cubic-bezier(.23,1,.32,1);
+  --text:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  --head:"M PLUS 1","Hiragino Sans","Noto Sans JP",sans-serif;
+  --voice:"Shippori Antique","Hiragino Sans","Noto Sans JP",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --sky:#0F2431; --mist:#0B1C27; --page:#07141C; --deep:#143346;
+  --ink:#EAF4FA; --soft:#B9CEDB; --pen:#4E9DC6; --rule:#EAF4FA;
+  --paper:#F4FAFD; --fill:#EAF4FA; --onfill:#0F2431; --ondeep:#EAF4FA; --bar:#1B4056;
+}}
+@media (min-width:98em){:root{--gut:calc(50vw - 720px)}}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:20px}
+html,body{overflow-x:clip}
+body{background:var(--page);color:var(--ink);font:400 1rem/1.8 var(--text);line-break:strict;text-spacing-trim:trim-start;overflow-wrap:anywhere;font-synthesis:none;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--rule);outline-offset:3px;border-radius:6px}
+.js [hidden]{display:none!important}:root:not(.js) .panel{display:block} /* without scripts, the steps for every AI stand one after another */
+.nb{display:inline-block}
+:lang(ja) :is(h1,h2,h3,.sub,.back,.lede,.feel,.thought,.speech,.last,.fine,.then,.chat,summary),:lang(en) [lang=ja]{word-break:keep-all}
+p{text-wrap:pretty}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.skip{position:absolute;left:var(--gut);top:-80px;z-index:9;background:var(--fill);color:var(--onfill);padding:12px 20px;border-radius:0 0 12px 12px}
+.skip:focus{top:0}
+section,.top,.hero,.foot{padding-inline:var(--gut)}
+section{padding-block:var(--gap)}
+h1,h2,h3{font-family:var(--head);font-weight:800;font-feature-settings:"palt"}
+h2{font-size:clamp(1.5rem,7.5vw,2.75rem);line-height:1.28;letter-spacing:-.01em}:lang(ja) h2{text-wrap:balance}
+@media (min-width:56.25em){h2{font-size:min(4.5vw,3.75rem)}}
+h3{font-size:clamp(1.3125rem,2vw,1.75rem);line-height:1.42}
+.lede{margin-top:16px;font-size:clamp(1rem,1.4vw,1.25rem)}
+.more{margin-top:26px}
+.more a{display:inline-flex;align-items:center;min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 30px;border-radius:999px;background:var(--fill);color:var(--onfill);font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .14s var(--out)}
+.btn:active,.key:active,.copy:active{transform:scale(.97)}
+
+/* ---- balloons ---- */
+.speech,.thought{position:relative;isolation:isolate;color:var(--on)}
+.speech{background:var(--paper);border-radius:26px}
+.thought{background:var(--sun);border-radius:36px}
+.drawn{background:none}
+.shape{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1}
+.pen{fill:var(--pen);stroke:var(--pen);stroke-width:3;stroke-linejoin:round;translate:var(--drop)}
+.tone{fill:url(#tone);transform:translate(15px,17px)}
+#tone circle{fill:var(--pen)}
+.skin{fill:var(--paper)}
+.thought .skin,.trail .skin{fill:var(--sun)}
+mark{position:relative;z-index:-1;background:linear-gradient(var(--sun),var(--sun)) 0 50%/100% 100% no-repeat;color:var(--on);border-radius:.26em;padding:.05em .2em .09em;margin:0 -.2em;-webkit-box-decoration-break:clone;box-decoration-break:clone}[lang=ja] mark{padding-inline:.1em;margin-inline:-.1em}
+
+/* ---- first screen: the question, one sentence, and the answer to try ---- */
+.hero{background:var(--sky);padding-bottom:clamp(28px,4vw,64px)}
+.top{display:flex;align-items:center;gap:4px;padding-block:8px 10px;background:var(--sky)}
+.logo{display:flex;align-items:center;gap:8px;margin-right:auto;min-height:44px;white-space:nowrap;font:800 1.125rem/1 var(--head);text-decoration:none}
+.logo svg{width:34px;height:27px}
+.top a:not(.logo){display:inline-flex;align-items:center;min-height:44px;padding:0 clamp(6px,3vw,12px);font-size:.9375rem;white-space:nowrap;text-decoration:none}
+.top a.go{padding:0 18px;border-radius:999px;background:var(--fill);color:var(--onfill);font-weight:700}
+@media (max-width:24em){:lang(ja) .sub{font-size:.9rem}:lang(en) .sub{font-size:.875rem;line-height:1.48}:lang(en) .top a:not(.logo){padding-inline:6px}:lang(en) .top a.go{padding-inline:12px}}
+@media (max-width:22.4em){:lang(en) .logo{min-width:44px;font-size:0}} /* the mark alone; the name stands in the sentence below */
+.say{display:grid;gap:8px 40px;align-items:center}
+h1{font-weight:900;font-size:clamp(1.875rem,9.2vw,3.5rem);line-height:1.13;letter-spacing:-.02em;margin-left:-.05em}
+:lang(en) h1{font-size:clamp(1.6rem,8.9vw,3.5rem);letter-spacing:-.035em;line-height:1.12}
+.sub{font-size:.9375rem;line-height:1.6;text-wrap:balance}:lang(ja) .sub>span{display:block}
+.say .btn{display:none}
+.demo{--arc:clamp(48px,14.4vw,124px);position:relative;margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr)}
+.stack{display:grid;align-items:center}
+.stack>*{text-wrap:balance}
+.stack>*{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .12s ease-out,visibility 0s .12s}
+.stack>.on{opacity:1;visibility:visible;transition:opacity .22s ease-out .12s,visibility 0s .12s}
+#said{padding:12px 22px 15px}
+#said blockquote{margin-top:6px;font:700 min(1.5rem,6.2vw)/1.3 var(--head)}:lang(en) #said blockquote{font-size:min(1.4rem,5.75vw)}
+.back{display:flex;gap:.9em;margin-top:10px;padding-right:44px;font-size:.875rem;line-height:1.5}
+.back b{flex:none}.back .stack{align-items:start}
+.lab{font-weight:700;font-size:.9375rem;line-height:1.5}
+.feel{font:900 min(1.75rem,6.3vw)/1.34 var(--head);letter-spacing:-.01em;font-feature-settings:"palt"}
+#lands{margin:calc(var(--arc)*.02) calc(var(--gut)*-1 + 2px) 0;padding:calc(var(--arc)*.92) calc(var(--arc)*.56) calc(var(--arc)*.96) calc(var(--arc)*.91)}
+#lands .feel{margin-top:5px}
+.trail{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.keys{display:none}.js .keys{display:flex;align-items:center;gap:8px;margin-top:calc(var(--arc)*.3 + 2px)}
+.key{flex:1 1 0;min-height:50px;padding:6px;border:2px solid var(--rule);border-radius:999px;font-weight:700;font-size:1rem;line-height:1.3;white-space:nowrap;transition:transform .14s var(--out)}
+.key[aria-pressed=true]{background:var(--paper);border-color:var(--on);color:var(--on);box-shadow:var(--drop) 0 var(--pen)}
+@media (min-width:56.25em){
+  .hero{display:grid;grid-template-rows:auto 1fr;align-items:center;min-height:min(calc(100svh - 60px),62vw)}
+  .top a.go{display:none}.top a:not(.logo){margin-right:-12px}
+  .say{grid-template-columns:minmax(0,1fr) auto;gap:14px 40px}
+  h1{grid-column:1/-1;font-size:min(6.62vw,6.5rem)}:lang(en) h1{font-size:min(7.4vw,7.25rem);line-height:1.2}
+  .sub{font-size:clamp(1.0625rem,1.4vw,1.25rem)}.sub.sub>span{display:block}
+  .say .btn{display:inline-flex}
+  .demo{--arc:clamp(80px,8.8vw,124px);grid-template-columns:minmax(0,41fr) minmax(0,59fr);column-gap:clamp(60px,7vw,116px);margin-top:clamp(18px,2.2vw,40px);align-items:center}
+  #said{padding:clamp(22px,2.1vw,32px) clamp(26px,2.5vw,38px) clamp(28px,2.6vw,40px)}
+  #said blockquote{margin-top:10px;font-size:clamp(1.125rem,2.4vw,2.4rem)}
+  :lang(en) #said blockquote{font-size:clamp(1.125rem,2.25vw,2.25rem)}
+  .back{margin-top:22px;padding-right:0;font-size:1rem}
+  #lands{margin:0 calc(var(--gut)*-.72) 0 0;padding:calc(var(--arc)*.86) calc(var(--arc)*.7) calc(var(--arc)*.9) calc(var(--arc)*.9)}
+  .demo .lab{font-size:1.0625rem}
+  .feel{font-size:clamp(1.75rem,3.1vw,3.25rem);line-height:1.3}
+  .keys.keys{grid-column:2;gap:12px;margin-top:clamp(18px,2vw,34px);padding-left:calc(var(--arc)*.9)}
+  .keys .key{flex:none;min-width:10.4em;min-height:56px;padding:6px 28px;font-size:1.0625rem}
+}
+
+/* ---- one translation, three ways it lands: sentence, the shared translation, impression ---- */
+.three{display:grid;grid-template-columns:52px minmax(0,1fr);gap:28px 16px;margin-top:22px}
+.tr{grid-row:1/span 3;padding:24px 10px;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;gap:16px;border-radius:26px;background:var(--bar);font:800 1.25rem/1 var(--head);letter-spacing:.1em}
+.tr small{font:400 .9375rem/1 var(--text)}
+:lang(en) .tr{writing-mode:horizontal-tb;letter-spacing:0;text-align:center;overflow-wrap:normal}
+:lang(en) .tr small{line-height:1.4}
+@media (max-width:56.24em){:lang(en) .three{grid-template-columns:minmax(0,1fr)}:lang(en) .tr{grid-row:auto;flex-wrap:wrap;gap:0 10px;padding:12px 18px}}
+.en{font:800 clamp(1.1875rem,6.1vw,2.25rem)/1.25 var(--head);letter-spacing:-.015em}
+.three .thought{margin:6px calc(6px - var(--gut)) 0 -6px;padding:clamp(35px,8.6vw,62px) 34px clamp(37px,9vw,64px);font:800 clamp(1rem,4.6vw,1.125rem)/1.5 var(--head);text-align:center;text-wrap:balance}
+.js .three .thought::before,.js .three .thought::after{content:"";position:absolute;z-index:1;border-radius:50%;background:var(--sun);box-shadow:1.4px 2.2px 0 1.4px var(--pen)}
+.three .thought::before{width:9px;height:9px;left:30px;top:-7px}
+.three .thought::after{width:17px;height:17px;left:42px;top:5px}
+@media (min-width:56.25em){
+  .three{grid-template-columns:minmax(0,1fr) clamp(84px,8.4vw,128px) minmax(0,1fr);gap:clamp(8px,1.8svh,30px) clamp(24px,3.4vw,56px);align-items:center;margin-top:clamp(24px,4.6svh,64px)}
+  :lang(en) .three{grid-template-columns:minmax(0,1fr) clamp(132px,13vw,196px) minmax(0,1fr)}
+  .row{display:contents}
+  .tr{grid-column:2;grid-row:1/span 3;align-self:stretch;font-size:clamp(1.5rem,2.3vw,2.25rem);gap:26px;border-radius:999px}
+  .tr small{font-size:1rem}
+  :lang(en) .tr{flex-direction:column;gap:12px;font-size:clamp(1.5rem,2.1vw,2rem);line-height:1.2}
+  .en{grid-column:1;text-align:right;font-size:clamp(2rem,3.5vw,3.5rem)}:lang(en) .en{font-size:clamp(1.75rem,3.05vw,3rem)}
+  .three .thought{grid-column:3;margin:0 calc(var(--gut)*-.4) 0 0;padding:clamp(38px,min(3.9vw,5.6svh),66px) clamp(56px,5vw,84px) clamp(40px,min(4.1vw,5.8svh),68px);font-size:clamp(1.25rem,1.9vw,1.75rem)}
+  .three .thought::before{width:11px;height:11px;left:-20px;top:calc(50% + 8px)}
+  .three .thought::after{width:21px;height:21px;left:0;top:calc(50% - 8px)}
+}
+
+/* ---- two panels, cut on a slant like a comic page: the draft is ready; only the reply goes out ---- */
+.ready,.goes{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding-block:calc(var(--cut) + 5.6svh);background:var(--sky);clip-path:polygon(0 var(--cut),100% 0,100% calc(100% - var(--cut)),0 100%)}
+.goes{--pen:#4E9DC6;margin-top:calc(12px - var(--cut));background:var(--deep);color:var(--ondeep)}
+.chat{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:20px 20px 12px;border-radius:24px;background:var(--page);font-size:.875rem;line-height:1.65}
+.chat .thought{margin:0 -14px;padding:clamp(42px,8.4vw,74px) clamp(36px,8vw,72px) clamp(46px,8.8vw,78px) clamp(52px,8.6vw,78px)}
+.chat p:not(.lab,.feel)+p,.chat .all+p{margin-top:8px}
+.open{display:none}
+.chat .feel,.js .chat:not(.full) .all{display:none}
+.js .chat:not(.full) .feel{display:block}
+.js .chat:not(.full) .all+p{margin-top:0}
+.chat .feel{margin-top:4px;font-size:min(1.5rem,6vw)}
+@media (max-width:37.49em){:lang(en) .chat .feel{font-size:min(1.25rem,5.2vw)}}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts span{padding:4px 11px;border-radius:9px;background:var(--mist);font-size:.8125rem}
+.js .open{display:inline-flex;align-items:center;justify-self:center;min-height:44px;padding:0 16px;font-weight:700;font-size:.9375rem;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+.out{position:relative;display:grid;gap:14px}
+.out .thought{justify-self:start;max-width:300px;margin-left:-14px;padding:48px 50px 52px;font:900 min(1.5rem,6vw)/1.4 var(--head);font-feature-settings:"palt"}
+.out .speech{justify-self:end;max-width:270px;margin:-14px -40px 0 0;padding:20px 30px 24px;font:700 1.25rem/1.4 var(--head);rotate:-5deg}
+@media (min-width:37.5em) and (max-width:56.24em){.out .thought{max-width:440px;padding:64px 72px 68px}.out .speech{max-width:420px;margin-top:-34px;text-wrap:balance}}
+@media (min-width:56.25em){
+  .ready,.goes{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(48px,6vw,104px);align-items:center}
+  .ready h2,.goes h2{font-size:min(3.9vw,3.5rem)}
+  .ready{align-items:start}.ready>div{margin-top:min(15vw,190px)} /* opening the chat must not move the words beside it */
+  .chat{padding:clamp(28px,2.6vw,38px);gap:22px;font-size:.9375rem}
+  .chat .thought{margin:4px calc(clamp(28px,2.6vw,38px)*-1.6) 0 calc(clamp(28px,2.6vw,38px)*-.6);padding:clamp(66px,4.8vw,90px) clamp(60px,4.4vw,84px) clamp(70px,5vw,94px) clamp(72px,5.2vw,98px)}
+  .chat .feel{font-size:clamp(1.625rem,2.5vw,2.375rem)}
+  .out{grid-template-columns:minmax(0,1fr);gap:0}
+  .out .thought{max-width:none;margin:0;padding:clamp(70px,6.4vw,96px) clamp(70px,6.4vw,100px);font-size:clamp(1.625rem,2.5vw,2.375rem)}
+  .out .speech{max-width:17em;margin:-26px 0 0;padding:28px 48px 34px 42px;font-size:clamp(1.5rem,2.3vw,2.25rem);text-wrap:balance}
+}
+
+/* ---- replies in your own language ---- */
+.own{background:var(--mist);margin-top:calc(var(--cut)*-1);padding-top:calc(var(--gap) + var(--cut))}
+.two{display:grid;gap:30px;margin-top:32px}
+.two .speech{width:fit-content;margin-top:18px;padding:18px 28px 21px;font:700 clamp(1.25rem,2.4vw,2.25rem)/1.4 var(--head)}
+.fine{font-size:.875rem;line-height:1.75;color:var(--soft)}
+@media (min-width:56.25em){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(36px,4vw,64px);margin-top:clamp(36px,4vw,60px)}.two .speech{padding:clamp(26px,2.6vw,38px) clamp(32px,3vw,46px) clamp(30px,2.9vw,42px)}}
+
+/* ---- what happens to your mail: one sentence ---- */
+.data{padding-bottom:0}.data h2{font-size:clamp(1.375rem,6vw,2.25rem)}
+@media (min-width:56.25em){.data{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(36px,4vw,64px);align-items:start}.data h2{font-size:min(3.4vw,3rem)}.data .lede{margin-top:8px}.data .more{margin-top:14px}}
+
+/* ---- how to install (the steps themselves come from the homepage) ---- */
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:32px}:lang(en) .tabs{grid-template-columns:minmax(0,1fr)}
+@media (min-width:40em){.tabs.tabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}}
+.tabs [role=tab]{min-height:76px;padding:12px 6px;border:2px solid var(--rule);border-radius:24px;font-weight:700;font-size:clamp(1rem,1.5vw,1.25rem);line-height:1.35;transition:transform .14s var(--out)}
+.tabs [role=tab]:active{transform:scale(.97)}
+.tabs small{display:block;margin-top:2px;font-weight:400;font-size:.8125rem;color:var(--soft)}
+.tabs [aria-selected=true]{background:var(--paper);border-color:var(--on);color:var(--on);box-shadow:var(--drop) 0 var(--pen)}
+.tabs [aria-selected=true] small{color:inherit}
+.panel{margin-top:28px;max-width:52rem}
+.need{color:var(--soft);font-size:.9375rem}
+.steps{counter-reset:n;margin-top:26px;display:grid;gap:26px}
+.steps>li{counter-increment:n;position:relative;padding-left:48px}
+.steps>li::before{content:counter(n);position:absolute;left:0;top:-1px;width:32px;height:32px;border-radius:50%;background:var(--mist);font:800 1rem/32px var(--head);text-align:center}
+.steps b{font-weight:700}
+.steps p+p{margin-top:6px}
+.btn.small{min-height:46px;padding:0 20px;margin-top:4px;font-size:.9375rem;white-space:normal;overflow-wrap:anywhere}
+.msg{display:grid;gap:12px;margin-top:14px;padding:18px 20px;border-radius:18px;background:var(--mist);font-size:.9375rem;line-height:1.75}
+.msg.code p{font:400 .875rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.copy{display:inline-flex;align-items:center;gap:8px;justify-self:start;min-height:44px;padding:0 18px;border:2px solid var(--rule);border-radius:999px;font-weight:700;font-size:.9375rem;transition:transform .14s var(--out)}
+.panel .pair{display:grid;gap:40px;margin-top:26px}
+.panel h3+.steps{margin-top:18px}
+.install .help{margin-top:28px}.help a{white-space:nowrap}.terms{margin-top:20px}.then{margin-top:28px;max-width:44em}.then b{display:block}.js .install:not(:has([aria-selected=true])) :is(.terms,.then,.help),.js .install:not(:has(#t-duet[aria-selected=true])) .duet,.js .install:not(:has(#t-dots[aria-selected=true])) .dots{display:none}
+@media (min-width:56.25em){.panel:has(.pair){max-width:none}.panel .pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}}
+
+/* ---- questions ---- */
+.faq{background:var(--mist);padding-bottom:calc(var(--gap) + var(--cut))}
+.qa{margin-top:20px}
+@media (min-width:56.25em){.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);column-gap:clamp(40px,5vw,80px)}.faq>*{grid-column:2}.faq>h2{grid-column:1;grid-row:1/span 2;font-size:min(3.4vw,3rem)}.qa{margin-top:-14px}}
+@media (min-width:56.25em){.tabs [role=tab]{min-height:104px}}
+.qa details+details{border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:64px;padding:12px 0;font-weight:700;line-height:1.6;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .i{transition:transform .2s var(--out)}
+.qa details[open] summary .i{transform:rotate(45deg)}
+.qa details p{padding-bottom:22px;max-width:42em}
+
+/* ---- the end ---- */
+.foot{position:relative;isolation:isolate;margin-top:calc(var(--cut)*-1);padding-block:calc(var(--cut) + clamp(64px,8vw,120px)) 40px}
+.foot::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sky);clip-path:polygon(0 var(--cut),100% 0,100% 100%,0 100%)}
+.end{display:grid;gap:22px}
+.end .thought{order:-1;justify-self:end;margin:-110px calc(var(--gut)*-.5) 0 0;padding:44px 50px 48px;font:400 4.5rem/1 var(--voice)}
+.end .big{font:800 min(3.75rem,15vw)/1 var(--head);letter-spacing:-.02em}
+.last{font:800 clamp(1.5rem,7.5vw,2.75rem)/1.3 var(--head);font-feature-settings:"palt"}
+@media (min-width:56.25em){.last{font-size:min(4.5vw,3.75rem)}.end{grid-template-columns:minmax(0,1fr) auto;align-items:center}.end .thought{order:0;margin:-60px 0 -40px;padding:clamp(76px,8vw,120px) clamp(84px,9vw,132px) clamp(80px,8.4vw,126px);font-size:clamp(5rem,9vw,8.5rem)}.end .big{font-size:clamp(4rem,6.6vw,6.5rem)}}
+.foot .btn{margin-top:28px}
+.foot ul{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:clamp(48px,6vw,88px);font-size:.9375rem}
+.foot li a{display:inline-flex;align-items:center;min-height:44px}
+.foot .fine{margin-top:26px}
+.copyright{margin-top:14px;font-size:.8125rem;color:var(--soft)}
+
+/* ---- motion: only when something is pressed or first comes into view ---- */
+@media (prefers-reduced-motion:no-preference){
+  .run mark{animation:sweep .34s var(--out) both}
+  .run .trail circle{transform-box:fill-box;transform-origin:center;animation:pop .42s var(--out) both}
+  .run .trail circle:nth-child(1){animation-delay:.05s}.run .trail circle:nth-child(2){animation-delay:.11s}.run .trail circle:nth-child(3){animation-delay:.17s}.run .trail circle:nth-child(4){animation-delay:.23s}
+  @keyframes sweep{from{background-size:0 100%}}
+  @keyframes pop{from{transform:scale(.2);opacity:0}}
+  .js .out .speech.wait{translate:-40px -14px;rotate:0deg}
+  .js .out .speech{transition:translate .8s var(--out),rotate .8s var(--out)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media (forced-colors:active){.key,.btn,.tabs [role=tab]{border:1px solid}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><pattern id="tone" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="4" cy="4" r="2.1"/></pattern></defs>
+<symbol id="mark" viewBox="0 0 40 32"><g fill="none" stroke-width="3.4" stroke-linecap="round"><path stroke="#E6284B" d="M2.6 24a17.4 17.4 0 0 1 34.8 0"/><path stroke="#02985F" d="M8.6 24a11.4 11.4 0 0 1 22.8 0"/><path stroke="#007DF3" d="M14.6 24a5.4 5.4 0 0 1 10.8 0"/></g><path fill="#E6284B" d="M.9 24h3.4v2.1c0 2.5-1.5 4.5-3.9 5.3.3-1.1.5-2.2.5-3.4z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M7 9.667a2.667 2.667 0 0 1 2.667-2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1-2.667 2.667h-8.666a2.667 2.667 0 0 1-2.667-2.667z"/><path d="M4.012 16.737a2.005 2.005 0 0 1-1.012-1.737v-10c0-1.1.9-2 2-2h10c.75 0 1.158.385 1.5 1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10-10"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M7 11l5 5l5-5"/><path d="M12 4v12"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+</svg>
+<header class="top">
+  <a class="logo" href="../" translate="no"><svg aria-hidden="true"><use href="#mark"/></svg>NijiLingo</a>
+  <a href="../en/comes-across/" lang="en" hreflang="en">English</a>
+  <a class="go" href="#install">入れ方</a>
+</header>
+<main id="main">
+<div class="hero">
+<div class="say">
+  <h1><span class="nb">この英語、</span><span class="nb">冷たく聞こえない？</span></h1>
+  <p class="sub"><span>メールの<wbr>返信案を<wbr>作り、<wbr>伝わり方も<wbr>教えます。</span><span>無料です。<span class="nb">ChatGPT Pro</span><span class="nb">（Plusは順に対応中）、</span><span class="nb">Claude Pro、</span><span class="nb">無料のMUSEに</span><span class="nb">入れます。</span></span></p>
+  <a class="btn" href="#install">AIへの入れ方を見る</a>
+</div>
+<div class="demo" id="demo">
+  <div class="write">
+    <div class="speech" id="said" data-tail="tl"><p class="lab">🌈 <wbr>NijiLingo の<wbr>返信案</p><blockquote class="stack" lang="en"><p data-k="first" class="on"><mark>Monday <wbr>is fine.</mark></p><p data-k="polite">Monday <wbr><mark>would <wbr>be fine.</mark></p><p data-k="warm">Monday’s <wbr><mark>great!</mark></p></blockquote></div>
+    <div class="back"><b>逆翻訳</b><div class="stack"><p data-k="first" class="on">月曜日で<wbr>大丈夫です。</p><p data-k="polite">月曜日で<wbr>問題ありません。</p><p data-k="warm">月曜日でばっ<wbr>ちりです！</p></div></div>
+  </div>
+  <div class="thought" id="lands" data-edge="1" data-tone><p class="lab">💭 相手への<wbr>伝わり方</p><div class="feel stack"><p data-k="first" class="on">少しそっけなく<wbr>聞こえる<wbr>かもしれません。</p><p data-k="polite">丁寧ですが、<wbr>少し距離を<wbr>感じます。</p><p data-k="warm">明るく、<wbr>親しみやすく<wbr>聞こえます。</p></div></div>
+  <div class="keys" role="group" aria-label="返信案を変える"><button type="button" class="key" data-k="polite" data-edge="0.42" aria-pressed="false">もう少し丁寧に</button><button type="button" class="key" data-k="warm" data-edge="-0.35" aria-pressed="false">もう少し暖かく</button></div>
+  <svg class="trail" id="trail" aria-hidden="true"></svg>
+</div>
+</div>
+
+<section aria-labelledby="h-same">
+  <h2 id="h-same"><span class="nb">訳すと同じでも、</span><span class="nb">伝わり方は違います。</span></h2>
+  <div class="three">
+    <p class="tr"><small>訳すと三つとも</small><span>月曜日で大丈夫です。</span></p>
+    <div class="row"><p class="en" lang="en">Monday works for me!</p><p class="thought" data-edge="-0.35">気持ちよく<wbr>引き受けた<wbr>感じがします。</p></div>
+    <div class="row"><p class="en" lang="en">Monday works.</p><p class="thought" data-edge="0.42">事務的で、<wbr>あっさり<wbr>聞こえます。</p></div>
+    <div class="row"><p class="en" lang="en">Monday will do.</p><p class="thought" data-edge="1">しぶしぶ<wbr>受けたようにも<wbr>聞こえます。</p></div>
+  </div>
+</section>
+
+<section class="ready" aria-labelledby="h-ready">
+  <div><h2 id="h-ready"><span class="nb">頼む前に</span><span class="nb">返信案ができています。</span></h2><p class="lede">「メールが<wbr>届いたら<wbr>教えて」とAIに<wbr>一度言っておくと、<wbr>返信案も<wbr>付いてきます。</p></div>
+  <figure class="chat" id="chat">
+    <div><p class="lab">📩 Casey Reed さんから<wbr>メールが<wbr>届きました</p><div class="all"><p><b>件名　Design mockups</b></p><p lang="en">Hey Nao, sorry we're running a little behind on the mockups. Could I send them over on Monday instead of Friday?</p></div><p>🇯🇵 ナオさん、<wbr>すみません。<wbr>デザイン案の<wbr>作成が<wbr>少し遅れていて、<wbr>金曜日ではなく<wbr>月曜日に<wbr>送っても<wbr>大丈夫ですか？</p></div>
+    <div><p class="lab">🌈 NijiLingo の<wbr>返信案</p><blockquote lang="en"><p class="all">Hey Casey,</p><p>No worries at all! Monday works for me.<span class="all"> Thanks for the heads-up!</span></p></blockquote></div>
+    <div><p class="lab">🇯🇵 逆翻訳</p><p>全然大丈夫です！！<wbr>月曜日で<wbr>お願いします！<span class="all">連絡ありがとう<wbr>ございます！</span></p></div>
+    <div class="thought" data-edge="0"><p class="lab">💭 相手への<wbr>伝わり方</p><p class="feel">遅れてしまった<wbr>ことを<wbr>気にしている<wbr>相手も、<wbr>これなら<wbr>ホッとすると<wbr>思います。</p><p class="all">遅れてしまった<wbr>ことを<wbr>気にしている<wbr>相手も、<wbr>これなら<wbr>ホッとすると<wbr>思います。<wbr>「<span lang="en">No worries <wbr>at all!</span>」からは<wbr>本当に<wbr>気にしていない<wbr>感じが<wbr>伝わり、<wbr>むしろ<wbr>早めに<wbr>連絡してくれた<wbr>ことへの<wbr>感謝も<wbr>感じられます。</p></div>
+    <div class="all"><p class="opts"><span>このまま<wbr>送信</span><span>もう少し<wbr>丁寧に</span><span>もっとくだけた<wbr>文面に</span><span>もう少し<wbr>短く</span><span>もう少し<wbr>暖かく</span></p><p class="fine">※選択肢以外の<wbr>修正は<wbr>チャット欄に<wbr>書いてね<wbr>☆</p></div>
+    <button type="button" class="open" id="open" aria-expanded="false" aria-controls="chat" data-close="閉じる">全文を<wbr>見る</button>
+  </figure>
+</section>
+
+<section class="goes" aria-labelledby="h-goes">
+  <div><h2 id="h-goes"><span class="nb">相手に届くのは</span><span class="nb">返信だけです。</span></h2><p class="lede">AIに<wbr>「このまま<wbr>送信」と<wbr>伝えるまで、<wbr>送られません。</p></div>
+  <div class="out"><p class="thought" data-edge="0">伝わり方は<wbr>自分にしか<wbr>見えません。</p><p class="speech" lang="en">No worries at all! <wbr>Monday works for me.</p></div>
+</section>
+
+<section class="own" aria-labelledby="h-own">
+  <h2 id="h-own"><span class="nb">日本語のメールも</span><span class="nb">相手ごとに</span><span class="nb">書き分けます。</span></h2>
+  <p class="lede">これまでに<wbr>送った<wbr>メールから、<wbr>いつもの<wbr>書き方を<wbr>覚えます。</p>
+  <div class="two">
+    <div><h3>取引先へ</h3><p class="speech" data-tail="tl">木曜の<wbr>午後で<wbr>問題ございません。</p></div>
+    <div><h3>友達へ</h3><p class="speech" data-tail="tl">りょ！<wbr>木曜いけるよ〜</p></div>
+  </div>
+  <p class="more"><a href="../">相手ごとの書き方をくわしく見る</a></p>
+</section>
+
+<section class="data" aria-labelledby="h-data">
+  <h2 id="h-data"><span class="nb">メールの中身は</span><span class="nb">運営に届きません。</span></h2>
+  <div><p class="lede">読むのは<wbr>お使いのAIです。<wbr>運営に<wbr>届くのは<wbr>利用回数などの<wbr>数字だけです。</p><p class="more"><a href="../#data">データの扱いをくわしく見る</a></p></div>
+</section>
+
+<section class="install" id="install" aria-labelledby="h-install">
+  <h2 id="h-install"><span class="nb">AIへの</span><span class="nb">入れ方</span></h2>
+  <p class="lede">今は<wbr>試験版です。<wbr>会員登録はいりません。<wbr>お使いのAIを<wbr>押すと、<wbr>手順が<wbr>出ます。<wbr>ChatGPTやClaudeが<wbr>無料プランなら、<wbr>MetaのMUSEで<wbr>使えます。</p>
+  <div class="tabs" role="tablist" aria-label="導入するAIを選択" id="tabs">
+      <button role="tab" id="t-muse" aria-controls="p-muse" aria-selected="true">MUSE<small>Meta・無料あり</small></button>
+      <button role="tab" id="t-dots" aria-controls="p-dots" aria-selected="false" tabindex="-1">ChatGPT dots<small>Pro・Plusなど</small></button>
+      <button role="tab" id="t-duet" aria-controls="p-duet" aria-selected="false" tabindex="-1">Claude Duet<small>Pro・Teamなど</small></button>
+      <button role="tab" id="t-mac" aria-controls="p-mac" aria-selected="false" tabindex="-1">Macアプリ<small>ChatGPT・Claude</small></button>
+    </div>
+    <p class="then dots">dotsはChatGPTアプリの<span class="nb">「dot」タブか</span>サイドバーから開きます。Plusでまだ見当たらなければ、MUSEを選んでください。</p>
+    <p class="then duet">DuetはClaudeの専用アプリです。</p>
+    <p class="fine terms">現在は<wbr>試験版として<wbr>公開しており、<wbr>導入・利用をもって<a href="https://github.com/Kohei25-gif/nijilingo-reply/blob/main/LICENSE.md">利用条件</a>に<wbr>同意したものとみなします。</p>
+    <div class="panel" role="tabpanel" id="p-muse" aria-labelledby="t-muse">
+      <p class="need">MUSE は Meta が提供するAIです。基本機能の多くは無料で、iPhone・AndroidアプリおよびWeb（muse.ai）から使えます。詳しくは <a href="https://about.fb.com/ja/news/2026/10/muse-personal-ai-agent-launches-in-japan/">Meta の公式案内</a>をご覧ください。</p>
+      <ol class="steps">
+        <li><p><b>MUSE に Google ドライブと使いたいアプリをつなぎます。</b></p><p>すでに連携済みなら次へ進みます。</p></li>
+        <li><p><b>プラグインの zip ファイルをダウンロードします。</b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
+        <li><p><b>Google ドライブの「マイドライブ」直下に「NijiLingo」フォルダを作り、zip ファイルを解凍せずそのまま入れます。</b></p><p>スマホの場合は、Google ドライブアプリの「＋」からフォルダを作成し、zip をアップロードしてください。</p></li>
+        <li><p><b>MUSE のチャットに、下の文章をそのままコピーして送ります。</b></p><p>面倒な設定作業は MUSE が自動で行います。</p><div class="msg"><p id="m1">Google ドライブの「NijiLingo」フォルダ（マイドライブのいちばん上）にある nijilingo-cloud.zip を、一時フォルダに取ってきて展開し、中の skills/nijilingo/SKILL.md を読んで、そのとおりに入れてください。スキルを入れる仕組みがあれば、これからの会話でも使えるように、そこに入れてください。出た文と選択肢は、書きかえずにそのまま見せてください。</p><button type="button" class="copy" data-copy="m1"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>コピー</span></button></div></li>
+        <li><p><b><span class="nb">「NijiLingo はじめる」</span>と送ります。</b></p><p>データの扱いと保存場所の説明が表示されるので、確認して「はい」と答えてください。過去の送信メールから相手ごとの書き方を分析し始め、「準備ができました。」と表示されたら完了です。</p></li>
+      </ol>
+    </div>
+    <div class="panel" role="tabpanel" id="p-dots" aria-labelledby="t-dots" hidden>
+      <p class="need">dots は、ChatGPT の Pro・Business・Enterprise プラン等で利用できます（無料版では現在使えません）。Plus プランでも順次対応が進んでいます（※Pro・Plus は18歳以上対象）。詳しくは <a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot">OpenAI の公式ヘルプ</a>（英語）をご覧ください。</p>
+      <ol class="steps">
+        <li><p><b>dots に Google ドライブと使いたいアプリをつなぎます。</b></p><p>すでに連携済みなら次へ進みます。</p></li>
+        <li><p><b>プラグインの zip ファイルをダウンロードします。</b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
+        <li><p><b>dots のチャットに zip ファイルを添付し、下の文章をそのまま送ります。</b></p><p>設定作業は dots が自動で行います。</p><div class="msg"><p id="m2">添付した nijilingo-cloud.zip を、一時フォルダに展開し、中の skills/nijilingo/SKILL.md を読んで、そのとおりに入れてください。スキルを入れる仕組みがあれば、これからの会話でも使えるように、そこに入れてください。出た文と選択肢は、書きかえずにそのまま見せてください。</p><button type="button" class="copy" data-copy="m2"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>コピー</span></button></div></li>
+        <li><p><b><span class="nb">「NijiLingo はじめる」</span>と送ります。</b></p><p>説明を読んで「はい」と答えると、過去の送信メールから相手ごとの書き方を分析し始めます。「準備ができました。」と表示されたら完了です。</p></li>
+      </ol>
+    </div>
+    <div class="panel" role="tabpanel" id="p-duet" aria-labelledby="t-duet" hidden>
+      <p class="need">Claude Duet は、Claude の Pro・Max・Ultra・Team プランで利用できます（無料版では現在使えません。Team プランは、管理者が有効にしている場合に使えます）。詳しくは <a href="https://support.claude.com/en/articles/17631495-get-started-with-claude-duet">Claude の公式ヘルプ</a>（英語）をご覧ください。</p>
+      <ol class="steps">
+        <li><p><b>Claude に Google ドライブと使いたいアプリをつなぎます。</b></p><p>すでに連携済みなら次へ進みます。</p></li>
+        <li><p><b>プラグインの zip ファイルをダウンロードします。</b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
+        <li><p><b>claude.ai の「プラグイン」を開き、「追加」→「プラグインをアップロード」から zip ファイルを選びます。</b></p></li>
+        <li><p><b>Duet のチャットで<span class="nb">「NijiLingo はじめる」</span>と送ります。</b></p><p>説明を読んで「はい」と答えると、過去の送信メールから相手ごとの書き方を分析し始めます。「準備ができました。」と表示されたら完了です。</p></li>
+      </ol>
+    </div>
+    <div class="panel" role="tabpanel" id="p-mac" aria-labelledby="t-mac" hidden>
+      <p class="need">Mac 版は Google ドライブが要りません。</p>
+      <div class="pair">
+        <div><h3>ChatGPT デスクトップアプリ<span class="nb">（Mac）</span></h3>
+          <ol class="steps"><li><p><b>Macの「ターミナル」を開き、下の1行を貼り付けて return キーを押します。</b></p><div class="msg code"><p id="m3">curl -fsSL https://raw.githubusercontent.com/Kohei25-gif/nijilingo-reply/main/install.sh | sh</p><button type="button" class="copy" data-copy="m3"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>コピー</span></button></div></li><li><p><b>ChatGPT を再起動し、新しいチャットで<span class="nb">「@NijiLingo はじめる」</span>と送ります。</b></p><p>説明を読んで「はい」と答えると分析が始まり、「準備ができました。」と表示されたら完了です。</p></li></ol></div>
+        <div><h3><span class="nb">Claude デスクトップアプリ</span><span class="nb">（Mac・試験中）</span></h3>
+          <ol class="steps"><li><p><b><a href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo.mcpb">nijilingo.mcpb をダウンロード</a>してダブルクリックします。</b></p><p>※「署名のない拡張機能」という警告画面が出ます。</p></li><li><p><b>Claude の画面で「インストール」を押し、新しいチャットで<span class="nb">「NijiLingo はじめる」</span>と送ります。</b></p><p>説明を読んで「はい」と答えると分析が始まり、「準備ができました。」と表示されたら完了です。</p></li></ol></div>
+      </div>
+    </div>
+    <p class="then"><b>入れたら、AIに「メールが届いたら教えて」と伝えてください。</b>返事が必要なメールには、返信案が付きます。</p>
+    <p class="fine help">うまくいかないときは、<wbr>GitHubの<a href="https://github.com/Kohei25-gif/nijilingo-reply/issues">「感想・困ったとき」</a>から<wbr>ご相談ください。</p>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="h-faq">
+  <h2 id="h-faq"><span class="nb">よく</span><span class="nb">聞かれること</span></h2>
+  <div class="qa">
+    <details id="faq-ask"><summary>AIにそのつど<wbr>聞くのと、<wbr>何が<wbr>違いますか？<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>聞かなくても、外国語の返信案には伝わり方が毎回付きます。「もう少し暖かく」などを押すと両方が一緒に変わるので、見比べてから送れます。</p></details>
+    <details id="faq-when"><summary>新着の<wbr>メールは、<wbr>いつ<wbr>読みますか？<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>お使いのAIが新着を知らせるときと、「新着を見て」と頼まれたときです。返信案が付くのは、返事が必要な1対1のメールです。</p></details>
+    <details id="faq-right"><summary>伝わり方は、<wbr>どのくらい<wbr>当たりますか？<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>AIの見立てなので、外れることもあります。自分では気づきにくい響きを、送る前に確かめるために使ってください。</p></details>
+    <details id="faq-read"><summary>英語が<wbr>読めなくても<wbr>使えますか？<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>使えます。メールの訳も逆翻訳も伝わり方も日本語で出ます。返したいことも日本語で頼めます。</p></details>
+    <details id="faq-app"><summary>どの<wbr>アプリで<wbr>使えますか？<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>GmailのほかSlackやTeamsなど、お使いのAIがつないで読めるアプリなら使えます。</p></details>
+    <details id="faq-lang"><summary>ほかの<wbr>言語でも<wbr>使えますか？<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>使えます。フランス語や韓国語などの返信案にも、逆翻訳と伝わり方が付きます。相手ごとの書き方まで合わせるのは、日本語と英語だけです。</p></details>
+  </div>
+  <p class="more"><a href="../#faq">ほかの質問を見る</a></p>
+</section>
+</main>
+<footer class="foot">
+  <div class="end"><div><p class="last"><span class="nb">次に来る</span><span class="nb">英語のメールから</span><span class="nb">使えます。</span></p><a class="btn" href="#install">AIへの入れ方を見る</a></div><p class="sound thought" data-edge="-0.35" aria-hidden="true">ホッ</p></div>
+  <ul><li><a href="../">NijiLingoのHP</a></li><li><a href="https://github.com/Kohei25-gif/nijilingo-reply">GitHub</a></li><li><a href="https://github.com/Kohei25-gif/nijilingo-reply/issues">感想・困ったとき</a></li><li><a href="https://github.com/Kohei25-gif/nijilingo-reply/blob/main/PRIVACY.md">プライバシーポリシー</a></li><li><a href="https://github.com/Kohei25-gif/nijilingo-reply/blob/main/LICENSE.md">利用条件</a></li></ul>
+  <p class="fine">NijiLingo は<wbr>特許第7873950号の<wbr>技術を<wbr>使っています。<br>特許第7873950号の<wbr>ライセンスの<wbr>ご相談を<wbr>受け付けています<wbr>（<a href="mailto:work@benystudio.net">work@benystudio.net</a>）。<br>この<wbr>ページの<wbr>メールと<wbr>人物は<wbr>架空です。</p>
+  <p class="copyright" translate="no">© 2026 NijiLingo（ニジリンゴ）</p>
+</footer>
+<p class="vh" id="live" role="status" data-copied="コピーしました" data-selected="選択しました"></p>
+<script>/* The page reads without this file. It draws the balloons, and lets two buttons change the reply, its translation and how it comes across together. */
+(function () {
+  'use strict';
+  var calm = matchMedia('(prefers-reduced-motion:reduce)'), wide = matchMedia('(min-width:56.25em)');
+  function $(id) { return document.getElementById(id); }
+
+  /* Drawing the balloons. Used by the page (app.js) and by the picture for sharing (og.src.html). */
+  var NS = 'http://www.w3.org/2000/svg';
+  function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function svg(tag, box) { return box.appendChild(document.createElementNS(NS, tag)); }
+
+  /* A thought. Joints sit at even steps round a soft shape, and an arc runs from joint to joint.
+     edge below 0: extra round. 0: puffy. 1: the arcs turn inward and the joints stick out, as in a comic when a line has a sting (squarer too, so the words keep their room).
+     Whatever the edge, the outline ends up exactly as large as its box, so it never lies over the words around it. */
+  function thought(w, h, edge, n, room) {
+    var hard = Math.max(0, Math.min(1.15, edge)), m = room * (1 - .45 * Math.min(1, hard)), a = w / 2 - m, b = h / 2 - m, pow = 2 / (5.8 + 1.5 * hard), N = 480, ring = [], run = 0, i, x, y, last;
+    for (i = 0; i <= N; i++) {
+      var th = i / N * 2 * Math.PI - Math.PI / 2, c = Math.cos(th), s = Math.sin(th);
+      x = a * Math.sign(c) * Math.pow(Math.abs(c), pow); y = b * Math.sign(s) * Math.pow(Math.abs(s), pow);
+      if (last) run += Math.hypot(x - last[0], y - last[1]);
+      ring.push([x, y, run]); last = [x, y];
+    }
+    var step = run / n, joints = [], j = 0;
+    for (i = 0; i < n; i++) {
+      var at = (i + .2 * Math.sin(i * 2.4 + .6)) / n * run; if (at < 0) at += run;
+      j = 0; while (j < N && ring[j][2] < at) j++;
+      var p = ring[j], q = ring[(j + 3) % N], o = ring[(j - 3 + N) % N], nx = q[1] - o[1], ny = o[0] - q[0], len = Math.hypot(nx, ny) || 1, out = hard * step * .17 * (1 + .5 * Math.sin(i * 1.9 + 1));
+      nx /= len; ny /= len; joints.push([a + p[0] + nx * out, b + p[1] + ny * out, nx, ny]);
+    }
+    var swell = edge < 0 ? .37 - .12 * edge : .37 - .5 * hard, lean = .02 + .26 * hard, arcs = [], lo = [1e9, 1e9], hi = [-1e9, -1e9];
+    for (i = 0; i < n; i++) {
+      var f = joints[i], t = joints[(i + 1) % n], dx = t[0] - f[0], dy = t[1] - f[1], mx = f[2] + t[2], my = f[3] + t[3], ml = Math.hypot(mx, my) || 1, up = swell * Math.hypot(dx, dy) * (1 + .12 * Math.sin(i * 3.1)) * 1.32;
+      mx = mx / ml * up; my = my / ml * up;
+      var c = [f[0], f[1], f[0] + dx * lean + mx, f[1] + dy * lean + my, t[0] - dx * lean + mx, t[1] - dy * lean + my, t[0], t[1]]; arcs.push(c);
+      for (j = 0; j < 2; j++) [c[j], (27 * c[j] + 27 * c[j + 2] + 9 * c[j + 4] + c[j + 6]) / 64, (c[j] + 3 * c[j + 2] + 3 * c[j + 4] + c[j + 6]) / 8, (c[j] + 9 * c[j + 2] + 27 * c[j + 4] + 27 * c[j + 6]) / 64].forEach(function (v) { lo[j] = Math.min(lo[j], v); hi[j] = Math.max(hi[j], v); });
+    }
+    function fit(v, k) { k %= 2; return ((v - lo[k]) / (hi[k] - lo[k]) * (k ? h : w)).toFixed(1); }
+    return 'M' + arcs[0].slice(0, 2).map(fit).join(' ') + arcs.map(function (c) { return 'C' + c.slice(2).map(fit).join(' '); }).join('') + 'Z';
+  }
+  /* Something said: a soft box, its sides a little bowed, with a small tail towards whoever says it. */
+  function speech(w, h, tail) {
+    var r = Math.min(36, h * .46), k = r * .36, b = Math.min(4, w / 90), e = Math.min(4, (h - 2 * r) * .07), m = {tl: 'M27 9C25 0 19 -9 8 -16C31 -16 53 -9 70 3Z', br: 'M' + (w - 22) + ' ' + (h - 9) + 'C' + (w - 20) + ' ' + h + ' ' + (w - 14) + ' ' + (h + 8) + ' ' + (w - 4) + ' ' + (h + 13) + 'C' + (w - 22) + ' ' + (h + 13) + ' ' + (w - 40) + ' ' + (h + 7) + ' ' + (w - 50) + ' ' + (h - 3) + 'Z'}[tail] || '';
+    return 'M' + r + ' 0Q' + w / 2 + ' ' + -b + ' ' + (w - r) + ' 0C' + (w - k) + ' 0 ' + w + ' ' + k + ' ' + w + ' ' + r + 'Q' + (w + e) + ' ' + h / 2 + ' ' + w + ' ' + (h - r) + 'C' + w + ' ' + (h - k) + ' ' + (w - k) + ' ' + h + ' ' + (w - r) + ' ' + h +
+      'Q' + w / 2 + ' ' + (h + b) + ' ' + r + ' ' + h + 'C' + k + ' ' + h + ' 0 ' + (h - k) + ' 0 ' + (h - r) + 'Q' + -e + ' ' + h / 2 + ' 0 ' + r + 'C0 ' + k + ' ' + k + ' 0 ' + r + ' 0Z' + m;
+  }
+  function draw(el, h) {
+    var w = el.offsetWidth, d; h = h || el.offsetHeight; if (!w) return;
+    if (el.edge === undefined) d = speech(w, h, el.dataset.tail);
+    else {
+      /* One size for the arcs and for the room they need. It is kept while only the height changes, so no arc jumps when the words do. */
+      if (el.arcs !== w) { var arc = Math.max(50, Math.min(124, w / 6.8, h / 2)); el.arcs = w; el.room = arc * .4; el.n = Math.max(9, Math.round(1.84 * (w + h - 4 * el.room) / arc)); }
+      d = thought(w, h, el.edge, el.n, el.room);
+    }
+    el.layers.forEach(function (p) { p.setAttribute('d', d); });
+  }
+  function shape(el) {
+    var box = document.createElementNS(NS, 'svg'); box.setAttribute('aria-hidden', 'true'); box.setAttribute('class', 'shape');
+    if (el.classList.contains('thought')) el.edge = +el.dataset.edge;
+    el.layers = (el.dataset.tone === undefined ? ['pen', 'skin'] : ['tone', 'pen', 'skin']).map(function (c) { var g = svg('g', box); g.setAttribute('class', c); return svg('path', g); });
+    el.insertBefore(box, el.firstChild); el.classList.add('drawn'); draw(el);
+  }
+
+  var shapes = all('.thought,.speech'), sizes = new ResizeObserver(function (list) { list.forEach(function (x) { if (!x.target.busy) draw(x.target); }); trail(); });
+  /* From one edge to another, with a little give at the end. */
+  function morph(el, edge) {
+    cancelAnimationFrame(el.busy); var from = el.edge, t0 = performance.now();
+    if (calm.matches) { el.edge = edge; el.busy = 0; draw(el); return; }
+    (function frame(t) {
+      var k = Math.min(1, Math.max(0, (t - t0) / 680));
+      el.edge = k === 1 ? edge : from + (edge - from) * (1 - Math.pow(2, -9 * k) * Math.cos(k * 7.2)); draw(el);
+      el.busy = k < 1 ? requestAnimationFrame(frame) : 0;
+    })(t0);
+  }
+
+  /* ---- the sample: every text is already on the page, and the pressed button decides which one shows ---- */
+  var demo = $('demo'), lands = $('lands'), said = $('said'), live = $('live'), keys = all('.key', demo), dots = [[], [], [], []];
+  function run() { demo.classList.remove('run'); void demo.offsetWidth; demo.classList.add('run'); }
+  function show(k) { all('.stack>*', demo).forEach(function (x) { x.classList.toggle('on', x.dataset.k === k); }); keys.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === k); }); }
+  /* the row of circles from the reply to the thought */
+  function trail() {
+    var B = demo.getBoundingClientRect(), s = said.getBoundingClientRect(), c = lands.getBoundingClientRect(), a, z, mid, R, T;
+    if (wide.matches) { a = [s.right - B.left + 18, s.top + s.height / 2 - B.top]; z = [c.left - B.left + 34, c.top + c.height * .46 - B.top]; mid = [(a[0] + z[0]) / 2, Math.min(a[1], z[1]) - 26]; R = [6, 10, 15, 21]; T = [0, .28, .6, .97]; }
+    else { a = [B.width - 36, s.bottom - B.top + 15]; z = [B.width - 72, c.top - B.top + 22]; mid = [B.width - 18, (a[1] + z[1]) / 2]; R = [4, 8, 15, 0]; T = [0, .45, .97, 1]; }
+    dots.forEach(function (d, i) { var t = T[i], u = 1 - t; d.forEach(function (o) { o.setAttribute('cx', u * u * a[0] + 2 * u * t * mid[0] + t * t * z[0]); o.setAttribute('cy', u * u * a[1] + 2 * u * t * mid[1] + t * t * z[1]); o.setAttribute('r', R[i]); }); });
+  }
+  ['pen', 'skin'].forEach(function (c) { var g = svg('g', $('trail')); g.setAttribute('class', c); dots.forEach(function (d) { d.push(svg('circle', g)); }); });
+  keys.forEach(function (b) {
+    b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; show(on ? b.dataset.k : 'first'); morph(lands, +(on ? b : lands).dataset.edge); run(); /* a second press goes back to the first draft */ live.textContent = all('.on', demo).map(function (x) { return x.textContent; }).join(' '); });
+  });
+
+  shapes.forEach(function (el) { shape(el); sizes.observe(el); });
+  if (!calm.matches) { lands.edge = 0; draw(lands); }
+  trail(); addEventListener('resize', trail);
+  document.fonts.ready.then(function () {
+    shapes.forEach(function (s) { draw(s); }); trail();
+    setTimeout(function () { if (!lands.busy && lands.edge === 0) { morph(lands, +lands.dataset.edge); run(); } }, 420); /* the first reply lands: the cloud turns thorny */
+  });
+
+  /* the balloons further down take their shape when they come into view */
+  if (!calm.matches && 'IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (list) { list.forEach(function (x) { if (x.isIntersecting) { seen.unobserve(x.target); morph(x.target, +x.target.dataset.edge); } }); }, {rootMargin: '0px 0px -22% 0px'});
+    var out = document.querySelector('.out .speech'), leave = new IntersectionObserver(function (list) { if (list[0].isIntersecting) { leave.disconnect(); setTimeout(function () { out.classList.remove('wait'); }, 300); } }, {rootMargin: '0px 0px -30% 0px'});
+    out.classList.add('wait'); leave.observe(out.parentNode);
+    all('.thought').forEach(function (t) { if (t !== lands && t.getBoundingClientRect().top > innerHeight) { t.edge = .3; draw(t); seen.observe(t); } });
+  }
+
+  /* ---- the chat: only the part this page is about, until someone asks for the rest ---- */
+  var open = $('open'), words = open.textContent;
+  open.addEventListener('click', function () { var full = $('chat').classList.toggle('full'); open.setAttribute('aria-expanded', full); open.textContent = full ? open.dataset.close : words; });
+
+  /* ---- install: no steps until someone picks their AI (click, arrow keys, and links such as #install-dots) ---- */
+  var tabs = all('#tabs [role=tab]');
+  function tab(n, focus) { tabs.forEach(function (b, i) { b.setAttribute('aria-selected', i === n); b.tabIndex = i === Math.max(0, n) ? 0 : -1; $(b.getAttribute('aria-controls')).hidden = i !== n; }); if (focus) tabs[n].focus(); if (n >= 0) try { history.replaceState(null, '', '#install-' + tabs[n].id.slice(2)); } catch (e) {} }
+  tabs.forEach(function (b, i) {
+    b.addEventListener('click', function () { tab(i); });
+    b.addEventListener('keydown', function (ev) { var n = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[ev.key]; if (n !== undefined) { ev.preventDefault(); tab((n + tabs.length) % tabs.length, true); } });
+  });
+  function fromHash() { var i = tabs.findIndex(function (b) { return '#install-' + b.id.slice(2) === location.hash; }); if (i >= 0) { tab(i); $('install').scrollIntoView(); } var q = /^#faq-[\w-]+$/.test(location.hash) && $(location.hash.slice(1)); if (q) q.open = true; }
+  tab(-1); addEventListener('hashchange', fromHash); fromHash();
+
+  /* ---- copying ---- */
+  all('.copy').forEach(function (b) {
+    var use = b.querySelector('use'), label = b.querySelector('span'), first = label.textContent, timer;
+    function done(text, icon) { label.textContent = text; use.setAttribute('href', icon); live.textContent = text; clearTimeout(timer); timer = setTimeout(function () { label.textContent = first; use.setAttribute('href', '#i-copy'); }, 2200); }
+    b.addEventListener('click', function () {
+      var src = $(b.dataset.copy);
+      function hand() { var r = document.createRange(); r.selectNodeContents(src); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done(live.dataset.selected, '#i-copy'); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(src.textContent.trim()).then(function () { done(live.dataset.copied, '#i-check'); }, hand); else hand();
+    });
+  });
+})();
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "48e5c46f35f740ef8d6cd90ca9fe556d", "spa": false}'></script>
+</body>
+</html>
