@@ -22,7 +22,7 @@ AI でも敬語やタメ口は書けます。でも、それはあなたの書�
 
 英語のメールにも使えます（クラウド版は 0.3.29 から、Mac 版は 0.3.32 から）。英語では、短縮形（I'm / I am）、文頭の小文字、あいさつと結びの形、Please や Thank you の使い方などを、相手ごとに数えます。
 
-外国語のメールには、届いた文の訳、返信案、返信案の逆翻訳、「相手への伝わり方」を一緒に出します（0.3.46 から）。どう受け取られそうかを、送る前に自分の言葉で読めます。相手に送るのは返信案の本文だけです。文を変えると伝わり方がどう変わるかは、[見本のページ](https://kohei25-gif.github.io/nijilingo-reply/comes-across/) で試せます。
+外国語のメールには、届いた文の訳、返信案、返信案の逆翻訳、「相手への伝わり方」を一緒に出します（0.3.46 から）。どう受け取られそうかを、送る前に自分の言葉で読めます。クラウド版では、日本語と英語のほかの言葉でも出ます（0.3.47 から）。AI にスペイン語で話しかけていれば、英語のメールの訳も伝わり方もスペイン語です。相手に送るのは返信案の本文だけです。文を変えると伝わり方がどう変わるかは、[見本のページ](https://kohei25-gif.github.io/nijilingo-reply/comes-across/) で試せます。
 
 くわしくは [案内ページ](https://kohei25-gif.github.io/nijilingo-reply/) へ。
 
@@ -167,7 +167,7 @@ Any AI can write formal or casual, but that still isn't how you write. NijiLingo
 
 A draft starts from your usual style with that person. That starting point is a weighted blend of how you reply in this kind of situation and how you reply to them overall, and your AI gets it as numbers. The method is patented in Japan (Japanese Patent No. 7873950).
 
-When an email is in another language, you also see a translation of it, a back-translation of the draft, and “How it comes across” (from 0.3.46). You can read, in your own language, how your reply is likely to sound before you send it. Only the draft itself is sent. On the [sample page](https://kohei25-gif.github.io/nijilingo-reply/en/comes-across/) you can change a reply and see how it comes across.
+When an email is in another language, you also see a translation of it, a back-translation of the draft, and “How it comes across” (from 0.3.46). You can read, in your own language, how your reply is likely to sound before you send it. The cloud edition does this in other languages too (from 0.3.47): if you write to your AI in Spanish, the translation of an English email and “How it comes across” are in Spanish. Only the draft itself is sent. On the [sample page](https://kohei25-gif.github.io/nijilingo-reply/en/comes-across/) you can change a reply and see how it comes across.
 
 ### Install
 

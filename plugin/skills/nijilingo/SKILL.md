@@ -11,7 +11,7 @@ description: NijiLingo クラウド版を入れた本人に、届いたメール
 
 ## 返信を作る
 
-**Language** — Apply the same steps to every language. Use the language of the first start phrase for all notices, choices, confirmation, feedback, sync and weekly statistics messages. Use returned wording when available and translate any remaining fixed examples for the user. Never translate command names, codes or JSON keys, and always show the sender’s text as it is. Use the email language for the draft: read which one it is and pass it in targetLanguage, with the author’s own message in receivedStart. When the answer has startIn, the user and the sender write in different languages: follow 「本人と相手の言語が違う返信」 for every draft. “Send as is” requires the same explicit approval of the displayed draft and destination as 「このまま送信」. “Don’t send” stops sending.
+**Language** — Apply the same steps to every language. Use the language of the first start phrase for all notices, choices, confirmation, feedback, sync and weekly statistics messages. Use returned wording when available and translate any remaining fixed examples for the user. If the user writes to you in neither Japanese nor English, show all of this in their language instead, also returned wording this manual says to show as it is (only the `mark` line stays); give a choice back to the program in its returned wording (“Yes” for “Sí”). Never translate command names, codes or JSON keys, and always show the sender’s text as it is. Use the email language for the draft: read which one it is and pass it in targetLanguage, with the author’s own message in receivedStart. When the answer has startIn, the user and the sender write in different languages: follow 「本人と相手の言語が違う返信」 for every draft. “Send as is” requires the same explicit approval of the displayed draft and destination as 「このまま送信」. “Don’t send” stops sending.
 
 本人のメールやメッセージへの返信は、下書きを見せる前に必ず `brief` を呼び、返った材料で書く（こちらからメールの話を始めたときも、同じ会話の次の返信も、はじめての相手も。取り込みは先に要らない）。本人がどう返すかをもう言っているなら、メールを読むのと同じ手順で呼ぶ。以前「いいえ」を選んだ人には、その希望を引き継ぐ。
 
@@ -81,13 +81,14 @@ Casey
 
 1. `startIn` の言語（`Japanese`・`English`）で返信を書く。`lines`・`examples` は、その言語での本人の書き方。
 2. `startIn` が相手の言語なら、それが送る文。違えば、相手の言語にする（その言語でふつうに使う形で）：
+   - 敬語とタメ口の別がある言語（`tu`・`vous` など）では、受信文と間柄に合うほう（友だちのタメ口には、タメ口）。本人が頼んだら、そのとおりに。
    - 受信文に宛名・挨拶・結び・名前があれば、送る文にも付ける（`Dear Sora, … Best regards, Daniel` には `Dear Daniel, … Best regards, Sora`）。
    - 「！！」は「!」1つにする。改まった相手なら「.」にする。
-   - その言語での本人の書き方（`other`）があれば、上の2つより、そちらに合わせる。
+   - その言語での本人の書き方（`other`）があれば、上の3つより、そちらに合わせる。
 3. 送る文が決まったら（英語の最初の返信案は `polish.mjs` のあと）、逆翻訳を書く。送る文と1文ずつ同じ意味にそろえ（足さない・落とさない・強さを変えない。送る文に「!」が無ければ、「！」も付けない）、言葉づかいは本人のまま（`lines` か `other` の、本人の言語のほう）。宛名・挨拶・結び・名前は入れない。
 4. 相手への伝わり方を書く。相手が読むのは、いまの送る文だけ（変えたあとも、前の案は知らない）。その相手にどう伝わりそうかを、上の例のように、本人の言語の自然な文章で1〜3文、率直に。相手の気持ちは言い切らない。言葉を引くときは、送る文のまま引く（訳や逆翻訳からは引かない）。受信文の質問や不満で触れていない物、急な断り方、短すぎて冷たく見える所があれば、それも書く。
 
-変えるときは、先に `startIn` の言語の文を変え（頼まれていない文は残す）、2〜4 をもう一度する。`press` に渡す文と `shown`（`together` も）、`either` を選ぶときの文の数は、`startIn` の言語の文で。英語で使う人には英語で書く（相手は he・she ではなく名前で）：`📩 **New mail from …**`、`**Subject: …**`、`In English: …`、`To: …`、`**Back-translation**`、`**💭 How it comes across**`。
+変えるときは、先に `startIn` の言語の文を変え（頼まれていない文は残す）、2〜4 をもう一度する。`press` に渡す文と `shown`（`together` も）、`either` を選ぶときの文の数は、`startIn` の言語の文で（画面に無ければ、送る文で）。英語で使う人には英語で書く（相手は he・she ではなく名前で）：`📩 **New mail from …**`、`**Subject: …**`、`In English: …`、`To: …`、`**Back-translation**`、`**💭 How it comes across**`。
 
 ### 自由入力で同時に調整するとき
 
@@ -145,6 +146,7 @@ var p=load('nijilingo'), k=p?Function(p+';return nl')().decide(load,'191967-4821
 - 元の会話に送り先があるときは `"hasDestination":true`。Gmail では省略しても元のメールが送り先。送り先のない貼り付けは Gmail でも `"hasDestination":false`。
 - `responseActs`：この返信ですること（1つ以上）。`accept` 引き受ける／`decline` 断る／`answer` 答える／`acknowledge` 了解／`thank` お礼／`request` 頼む／`defer` 保留／`question` 聞き返す／`apology` 謝る／`greeting` 挨拶／`report` 報告／`other`。
 - `targetLanguage`：返信を書く言語の、英語での名前（`Japanese`・`English`・`Korean` など）。ふつうは受信文の言語。読んで判断し、毎回入れる。
+- `nativeLanguage`：本人があなたに書いてくる言語が日本語でも英語でもないときだけ、その言語の、英語での名前（`Spanish`・`Chinese` など）。受信文がその言語のときも、毎回入れる（`targetLanguage` と同じ名前で）。聞かずに判断する。
 - `receivedStart`：受信文のはじめ（保存されない）。はじめての相手の語体を決めるのに使う。本人が「タメ口で」「敬語で」と言ったときは `"register":"casual"`（または `"polite"`）も入れる。
 - 言葉での同時調整（warmer and shorter など）も同じ together に全文を渡す。
 - 裏のタスクだけ、そのメールのメッセージ ID を `mailId` に入れる。
@@ -160,8 +162,8 @@ var p=load('nijilingo'), k=p?Function(p+';return nl')().decide(load,'191967-4821
 - **本人が自分から「この人は〇〇さんと同じ人」と言ったとき**（NijiLingo が聞いていなくても。会社のアドレス、あだ名、表示名が違う、など）：`lab_personal_list`（「2. 道具の呼び方」）で〇〇さんの `id` を見て、同じ brief のファイルに `"confirmRecipientId":"その id"` を足して `brief` をやり直す（`recipient` はそのメールの `address` と `name` のまま）。返信案（かその材料）が返れば、その場で NijiLingo に残り、次のメールからは〇〇さんとして書く（そのアドレスが、もう別の人として確かめてあるときは変わらない）。自分の覚え書きに書くだけでは NijiLingo に伝わらない。本人が言っていないのに、自分の推測で入れない。
 - `newPerson`：はじめての相手。本人のほかの相手への書き方を使う。履歴がなければ届いた文の敬語・タメ口に合わせる。言葉は受信文と本人の頼みから書く。
 - `handled`（裏のタスク）：そのメールの知らせはもう出ている。そのメールは出さない。`latestSentAt` も裏のタスクだけが使う。
-- `question`（「同じ人？」の質問）：チャットでは、`question` と `choices` を書かれたとおりに出して、答えを待つ。裏のタスクでは、知らせとして1回だけ出して終わる（「〈表示名〉 からメールが届きました」、届いたメール〔差出人とアドレス・件名・本文〕、`question` と `choices`。返信案はまだ出さない）。本人が答えたら、チャットで、そのメールの `brief` のファイルを同じ中身で書き直し（`signed` も。`mailId` は入れない）、`"answer":"押された選択肢の言葉そのまま"`（言葉で答えたときは、それに当たる選択肢の言葉）を足して、`brief` をもう一度。
-- 番号（`no`）が無いほかの返事（相手がいない、`how` のある材料など）は、返事の `next`・`how` のとおりにする。`how` のある返事は、その先（変更・決定）も `how` のとおり `lab_brief`・`lab_keep` を「2. 道具の呼び方」で呼ぶ（番号が無いので `press`・`keep` は使わない。外国語の返信の逆翻訳と伝わり方もそこで渡す。返事に `newRecipient` があれば、それもそのまま入れる）。「同じ人？」の答え（`answer`・`confirmRecipientId`）は、番号が付いたあとの `press`・`keep` には要らない。
+- `question`（「同じ人？」の質問）：チャットでは、`question` と `choices` を書かれたとおりに出して、答えを待つ。裏のタスクでは、知らせとして1回だけ出して終わる（「〈表示名〉 からメールが届きました」、届いたメール〔差出人とアドレス・件名・本文〕、`question` と `choices`。返信案はまだ出さない）。本人が答えたら、チャットで、そのメールの `brief` のファイルを同じ中身で書き直し（`signed` も。`mailId` は入れない）、`"answer":"押された選択肢の、返ってきた言葉そのまま"`（言葉で答えたときは、それに当たる選択肢の言葉）を足して、`brief` をもう一度。
+- 番号（`no`）が無いほかの返事（相手がいない、`how` のある材料など）は、返事の `next`・`how` のとおりにする。`how` のある返事は、その先（変更・決定）も `how` のとおり `lab_brief`・`lab_keep` を「2. 道具の呼び方」で呼ぶ（番号が無いので `press`・`keep` は使わない）。「同じ人？」の答え（`answer`・`confirmRecipientId`）は、番号が付いたあとの `press`・`keep` には要らない。
 
 ### Gmail 以外の返信
 
@@ -180,12 +182,12 @@ var p=load('nijilingo'), k=p?Function(p+';return nl')().decide(load,'191967-4821
 3. 選択肢は `choices` の言葉をそのまま、この順で：`send`、（足すときは、4 のほかの返し方）、`changes` のそれぞれの `label`。`changes` の中の `either` は2つのうち1つだけ出す：いまの下書きが3文以上なら1つ目（短く）、2文以下なら2つ目（長く）。選択肢をたくさん出せる画面（MUSE など）では、`either` を2つとも出し、続けて `more` のそれぞれの `label` も出す。数に上限がある画面では、その数いっぱいまで前から出し、入りきらない分を後ろから省く（4つまでの画面なら、`send` と、そのあとのはじめの3つの、合わせて4つ）。`send` があり、空欄が開いていないときは必ず 1 番目に出す。選択肢のあとに、`note` を1行の文として出す（選択肢にはしない）。
    - **出し方**：押せる形がある画面では、選択肢は押せる形だけで出す（同じ言葉が二重に並ばないように、本文は受信文・`mark`・下書き・`note` だけにする）。押せる形が無い画面だけ、短い一覧を本文に書く。
    - **Claude Duet**：選択肢は、1枚のカード（`card`）に付けるボタンで出す（ボタンは4つまで、`suggested_replies` は3つまでのため）。カードの文は、返信案なら `note`（本文には書かない）、「同じ人？」などの質問ならその質問。
-4. **ほかの返し方（方向転換）は、文面から判断して足す。** 受信文が「受けるか断るか」を返すもの（誘い・頼み・提案など）で、本人がまだどう返すかを言っていないときは、`send` のすぐ次に、いまの下書きとは違う返し方を2つまで選択肢に足す。言葉は文面に合わせる（例：引き受ける／断る／聞き返す、行く／今回は見送る）。下書きが聞き返し・保留のときも足す。報告・お礼・質問への答えなど、受けるか断るかの話でないメールには足さない。押されたら、その返し方を1つだけ渡す：`node <NL>/mcp.mjs press <番号> acts decline </dev/null`（引き受ける・行く＝`accept`、断る・見送る＝`decline`、聞き返す＝`question`、保留＝`defer`）。返った材料で書き直すとき、お礼・了解など、下書きのほかの部分は文として残す。本人が一度選んだあとは足さない（選択肢をたくさん出せる画面では、戻せるように残りの返し方を後ろに出してよい）。
+4. **ほかの返し方（方向転換）は、文面から判断して足す。** 受信文に「受けるか断るか」を返す所があり（誘い・頼み・日程の相談など。ほかの質問と一緒でも）、本人がまだどう返すかを言っていないときは、`send` のすぐ次に、いまの下書きとは違う返し方を2つまで選択肢に足す。言葉は文面に合わせる（例：引き受ける／断る／聞き返す、行く／今回は見送る）。下書きが聞き返し・保留のときも足す。報告・お礼・質問への答えなど、受けるか断るかの話でないメールには足さない。押されたら、その返し方を1つだけ渡す：`node <NL>/mcp.mjs press <番号> acts decline </dev/null`（引き受ける・行く＝`accept`、断る・見送る＝`decline`、聞き返す＝`question`、保留＝`defer`）。返った材料で書き直すとき、お礼・了解など、下書きのほかの部分は文として残す。本人が一度選んだあとは足さない（選択肢をたくさん出せる画面では、戻せるように残りの返し方を後ろに出してよい）。
 5. 押されたものに `code` があれば、その `code` で `press`。「送らない」を押されたら、何も呼ばずに終える。送り先がないときは、どの画面でも送信・送らないの両方を省き、本文と修正の選択肢を出す。
 
 ### 空欄
 
-書けることは全部書く。本人にしか決められない事実（時刻・日付・場所・金額・数）だけを【時刻？】（英語の文なら【Time？】）のような空欄にして、質問は1つだけ（空欄がいくつあっても）。本人がもう言ったこと・メールで決まることは聞かない。相手が候補を出していたら選択肢にする。空欄を埋めても、送る承認にはならない。空欄が開いた文は送れないし残せない。空欄が開いている間は、下書きのあとに質問（と候補の選択肢）を出し、続けて、足すときは「見せ方」の 4 のほかの返し方、`changes` を出し、そのあとに `note` を1行の文として出す。
+書けることは全部書く。本人にしか決められない事実（時刻・日付・場所・金額・数）だけを【時刻？】（英語の文なら【Time？】）のような空欄にして、質問は1つだけ（空欄がいくつあっても）。本人がもう言ったこと・メールに書いてあることは聞かない。はい・いいえで答えられること（「120個で合っていますか」「水曜でもいいですか」）には、空欄を使わずに「はい」の返事を書き切る。相手が候補を出していたら選択肢にする。空欄を埋めても、送る承認にはならない。空欄が開いた文は送れないし残せない。空欄が開いている間は、下書きのあとに質問（と候補の選択肢）を出し、続けて、足すときは「見せ方」の 4 のほかの返し方、`changes` を出し、そのあとに `note` を1行の文として出す。
 
 ### keep のファイル
 
@@ -261,7 +263,7 @@ NIJILINGO_EDITION=cloud NIJILINGO_TOOLS=fast node <NL>/mcp.mjs --call <道具名
 
 ## 4. はじめて（同意と取り込み）
 
-「NijiLingo はじめる」か “Start NijiLingo”、または初回の返信依頼で相手がいないとき。For “Start NijiLingo” or another English start, prefix every command with NIJILINGO_OPENING=en until the person has answered the consent, including that lab_start. For a Japanese start use NIJILINGO_OPENING=ja. Never ask which language. Yes で同意、No thanks で中止。取り込みでは日英を混ぜてよい。言語判定はプログラムに任せる。
+「NijiLingo はじめる」か “Start NijiLingo”、または初回の返信依頼で相手がいないとき。For “Start NijiLingo” or a start in any language but Japanese, prefix every command with NIJILINGO_OPENING=en until the person has answered the consent, including that lab_start. For a Japanese start use NIJILINGO_OPENING=ja. Never ask which language. Yes で同意、No thanks で中止。取り込みでは日英を混ぜてよい。言語判定はプログラムに任せる。
 
 Gmail だけなら次の1〜4をそのまま使う。ほかの先もあるときは、1・2で同じ `sources` を添える。接続の一覧だけを見て、同意までは会話を開かない。Gmail もつながっていて、まだ Gmail に同意していないときは `sources.gmail:true` も渡し、同じ一覧から選んでもらう。Gmail を含めて変更するときも付ける。Gmail が接続済みで `gmail` が true のときだけ3に進む。接続が増えたときや本人が書き出しを渡したときも次の手順を使う。
 
@@ -280,8 +282,8 @@ Gmail だけなら次の1〜4をそのまま使う。ほかの先もあるとき
 
 本人に新着のメールやメッセージを知らせるとき（お知らせの仕事・アプリの通知・本人の依頼のどれでも、どのアプリでも）、返事が要る未返信の1対1の文には「返信を作る」のとおりに返信案を作り、お知らせと一緒に見せる。お知らせの仕事では元のメッセージの ID を `mailId` に渡し、`handled` ならその1通は出さない。裏では送らない。
 
-- 本人が頼んだお知らせの仕事：`lab_start` の `notice` の `rule` のとおり、指示文の終わりに `add` を足す。時刻・間隔・元の文はそのまま。
-- お知らせを新しく頼まれたとき：このエージェントのいつもの作り方で作り、指示文の終わりに同じ `add` を入れる（`lab_start` を `--args '{}'` で呼ぶと返る）。間隔は、本人が言わなければこのエージェントのいつものとおり。
+- 本人が頼んだお知らせの仕事：`lab_start` の `notice` の `rule` のとおり、指示文の終わりに `add` を足す。時刻・間隔・元の文はそのまま。本人の言語が日本語でも英語でもなければ、`add` のあとにその言語も書く（`nativeLanguage: Spanish`）。
+- お知らせを新しく頼まれたとき：このエージェントのいつもの作り方で作り、指示文の終わりに同じように `add` を足す（`lab_start` を `--args '{}'` で呼ぶと返る）。間隔は、本人が言わなければこのエージェントのいつものとおり。
 - 「返信案は付けないで」と言われたとき：足した文を「返信案は付けないで。」（英語で頼まれた仕事は “Don't add drafts.”）に置き換える。
 
 設定は `lab_start` の `next` と `aheadOffer` の `rule`・`syncTask` に従い、夜の仕事だけ聞かずに作る。既存の夜の仕事は重ねない。
