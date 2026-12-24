@@ -6,12 +6,12 @@
     "url": "https://github.com/Kohei25-gif/nijilingo-reply",
     "source": "github"
   },
-  "version": "0.3.47",
+  "version": "0.3.48",
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/Kohei25-gif/nijilingo-reply/releases/download/v0.3.47/nijilingo.mcpb",
-      "fileSha256": "780d5ecbab1c3da78713da2547efbf0423a05da7a55b9acc8791f26e74328361",
+      "identifier": "https://github.com/Kohei25-gif/nijilingo-reply/releases/download/v0.3.48/nijilingo.mcpb",
+      "fileSha256": "189af9bfb303e8fb918f656a3d54622a884a48580de6e51af77bef512656ce99",
       "transport": {
         "type": "stdio"
       }

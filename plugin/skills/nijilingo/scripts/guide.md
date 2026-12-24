@@ -139,7 +139,7 @@ var p=load('nijilingo'), k=p?Function(p+';return nl')().decide(load,'191967-4821
 - `signed`：相手が件名か本文で自分を呼んでいる名前。名前だけを入れる（「佐藤です」なら「佐藤」、「みっさんやで」なら「みっさん」。あだ名も）。表示名と同じか、名乗っていなければ書かない。NijiLingo は、覚えている相手と同じ人かどうかを、この名前でも調べる。チャットでも裏のタスクでも入れる。
 - `channel`：`gmail`・`line`・`discord`・`other`。文体を選ぶ区分で、送れるかとは別。
 - 元の会話に送り先があるときは `"hasDestination":true`。Gmail では省略しても元のメールが送り先。送り先のない貼り付けは Gmail でも `"hasDestination":false`。
-- `responseActs`：この返信ですること（1つ以上）。`accept` 引き受ける／`decline` 断る／`answer` 答える／`acknowledge` 了解／`thank` お礼／`request` 頼む／`defer` 保留／`question` 聞き返す／`apology` 謝る／`greeting` 挨拶／`report` 報告／`other`。
+- `responseActs`：この返信ですること（1つ以上）。`accept` 引き受ける／`decline` 断る／`answer` 答える／`acknowledge` 了解／`thank` お礼／`request` 頼む／`defer` 保留／`question` 聞き返す／`apology` 謝る／`greeting` 挨拶／`report` 報告／`other`。本人がどう返すかをまだ言っていなければ、頼み・誘い・日程の相談には `accept`、質問・確かめには `answer`（「はい」の返事）にし、断る・聞き返すは選択肢に出す。
 - `targetLanguage`：返信を書く言語の、英語での名前（`Japanese`・`English`・`Korean` など）。ふつうは受信文の言語。読んで判断し、毎回入れる。
 - `nativeLanguage`：本人があなたに書いてくる言語が日本語でも英語でもないときだけ、その言語の、英語での名前（`Spanish`・`Chinese` など）。受信文がその言語のときも、毎回入れる（`targetLanguage` と同じ名前で）。聞かずに判断する。
 - `receivedStart`：受信文のはじめ（保存されない）。はじめての相手の語体を決めるのに使う。本人が「タメ口で」「敬語で」と言ったときは `"register":"casual"`（または `"polite"`）も入れる。
