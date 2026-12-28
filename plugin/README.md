@@ -20,7 +20,8 @@ AI に Google ドライブと使いたいアプリをつなぎます。送った
 |---|---|
 | Gmail・Outlook・Teams・Slack・Google Chat など | 通知やいつもの確認、ご自身の依頼でAIが新着を読んだとき、返事が要る1対1のやりとりへ返信案を作ります。 |
 | LINE・WhatsApp | 1対1のトークを書き出したテキストから、いつもの書き方を覚えます。 |
-| Messenger・Instagram・Discord・Slack | 1対1の会話を書き出した JSON を使えます。Discord は送った文だけが対象です。 |
+| Messenger・Instagram | 書き出した ZIP をそのまま渡すと、1対1の会話から、いつもの書き方を覚えます。 |
+| Discord・Slack | 1対1の会話を書き出した JSON を使えます。Discord は送った文だけが対象です。 |
 
 アプリを問わず、「このまま送信」を押すか言葉で送信を頼んだときだけ、お使いのAIが元の会話へ送ります。
 
@@ -94,7 +95,7 @@ Each draft is marked “🌈 NijiLingo draft”. Under it you can press “Send 
 
 In the cloud edition, the first draft has a short opening and avoids repeating itself. In English drafts, stock phrases that AI tends to overuse are replaced before you see them, without changing a number or a name. Drafts you adjust with the buttons skip this check.
 
-NijiLingo can also learn from a one-to-one chat you export from LINE or WhatsApp (text) or from Messenger, Instagram, Discord or Slack (JSON). A Discord export holds only your own messages.
+NijiLingo can also learn from a one-to-one chat you export from LINE or WhatsApp (text) or from Discord or Slack (JSON), and from the whole ZIP you export from Instagram or Messenger. A Discord export holds only your own messages.
 
 Every night, your AI also reads what you sent that day. In the cloud edition, it sends usage numbers to the developer once a week. They include no text, names or email addresses.
 

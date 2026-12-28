@@ -270,13 +270,21 @@ Gmail だけなら次の1〜4をそのまま使う。ほかの先もあるとき
 - `lab_start` の `sources.list` に接続を並べる。各要素は `app`（接続の安定した識別名。どのアプリでも可。例 outlook、teams、googlechat、slack）、`mode`（connection）、`account`（本人ID）、`workspace`（組織ID。組織が無ければ省く。teams、googlechat、slack では必要）、`storage`（組織と取得元がともに保存を許す場合だけ permitted、ほかは temporary）。同じアプリが複数なら `label` で区別する。Slack Real-time Search は temporary。書き出しは app が line、whatsapp、messenger、instagram、discord、slack のいずれか、mode が export。本人指定のファイルだけを使う。
 - `choose-sources` の `message` と `explanation` に、接続名だけの複数選択と `actions` を添える。ファイル1件なら はい／いいえ。本人の答えを `sources.answer` に入れて再度呼ぶ。`selected` に選んだ key の配列を渡す。選ばないときは空配列。変更を頼まれたときだけ両方に `sources.change:true`。夜は既に許可された先だけを読み、新たな質問は次のチャットで出す。
 - `allowed` に入った番号（list の先頭が0）の接続だけ、1対1の本人の手書きの文を新しい順に相手ごとに最大300通。自動返信、グループ、共有箱、代理送信を除く。`lab_personal_import` の `channel` は chat、`contact` は `{source,peer,chat,direct:true}`（一覧の接続そのもの、相手ID、会話ID）、`person.name` は相手の表示名。`messages` は100件ずつ、Gmail と同じ形の各行に `author`（送信者ID）、`manual:true` を添える。
-- JSON の書き出しは messages の代わりに `file.text` に元の JSON を文字列で入れる。Messenger・Instagram は participants と messages がある1対1の会話だけ。表示名はファイルとそろえる。Discord は本人用の messages.json に同じ DM の channel.json（id・type・recipients）を `file.channel` として添える。Slack は許可済みの DM の日別配列に dms.json の該当行（id・members）を同じ形で添える。ID は文字列で渡す。
-- LINE・WhatsApp は messages の代わりに `file.text` に会話のテキスト、`file.offset` に時差（+09:00 など）、`file.order` に日付順（dmy、mdy、ymd）。題から相手が確かなら `file.titlePeer`。見出しなどで本人が分かるときは聞かない。`choose-self` だけ選択肢を見せ、選んだ名前を `file.self` にして再度呼ぶ。取り込まないときは終了。終わったら短く結果を伝え、Drive に同期する。Gmail を使わないときは Gmail の定期仕事を作らない。
+- Messenger・Instagram の書き出しは、ダウンロードした ZIP のまま、1回で全員分を渡す：`{"channel":"chat","source":<一覧の接続そのもの>,"archive":{"path":"<ZIP の場所>"}}`。ZIP の中はプログラムが読む（解いたフォルダ、1人分の JSON の場所でもよい）。`choose-self` では選んだ名前を `archive.self` にして再度呼ぶ。
+- Discord・Slack の書き出しは messages の代わりに `file.text` に元の JSON を文字列で入れる。Discord は本人用の messages.json に同じ DM の channel.json（id・type・recipients）を `file.channel` として添える。Slack は許可済みの DM の日別配列に dms.json の該当行（id・members）を同じ形で添える。ID は文字列で渡す。
+- LINE・WhatsApp は messages の代わりに `file.text` に会話のテキスト、`file.offset` に時差（+09:00 など）、`file.order` に日付順（dmy、mdy、ymd）。題から相手が確かなら `file.titlePeer`。見出しなどで本人が分かるときは聞かない。`choose-self` だけ選択肢を見せ、選んだ名前を `file.self` にして再度呼ぶ。取り込まないときは終了。
+- 書き出しを渡したあとは、返事の `message` をそのまま見せる（人数・件数・覚えられなかった理由はプログラムが数えて書く）。`imported` なら Drive に同期する。Gmail を使わないときは Gmail の定期仕事を作らない。
 
 1. 「1. 置き場所」のとおりにプログラムを入れ直してから、`lab_start` を上の環境変数と `--args '{}'` で呼ぶ。`sync` があれば、その `text` のとおりにする（データを探す `restore` は見せる前に、`save` は見せたあとに）。初回取り込みが必要なら `message` を書かれたとおりに見せ、続けて `choices` を押せる選択肢として出し（このアプリに無ければ短い一覧）、答えを待つ。
 2. 本人が「はい」を押すか言葉で同意したら、押した文字か本人の言葉そのままを `allow.words` に入れて `lab_start` をもう一度呼ぶ。「やめる」か断ったら止める（何も残らない）。
 3. `next` のとおり、このエージェントの Gmail で本人の送ったメールを読み、相手ごとに `lab_personal_import` を呼ぶ。Gmail を使わない場合はこの手順を飛ばす。双方がやりとりした送ったメールが1通も無ければ、`lab_start` を `import:{none:true}` で呼び、返事の `next` のとおりにする（夜のタスクを聞かずに作り、`notice` に従ってから、返ってきた `message` だけを見せる。タスクの指示文には「5」のとおり置き場所と呼び方などを書き込む）。
 4. 終わったら `lab_start` をもう一度。以後は返事のとおり。
+
+**MUSE で Instagram の過去の DM を覚えるとき（チャットでのみ）**
+- 本人には対象アカウントの確認、必要なサインイン、「エクスポートを開始」「ダウンロード」、同意の「はい」だけをお願いする。書き出し用の ZIP は同期後に消すと先に伝える。
+- 本人指定のファイルがなければ、MUSE が共有ブラウザのアカウントセンターでメッセージのみ・全期間・JSON・デバイスへ1回・メディア低画質に設定する。申請後は書き出し画面と、利用できれば通知メールも1分ごとに確認し、準備ができたらダウンロード画面を本人に渡す。
+- ダウンロードした ZIP を、上の `archive` で1回渡す。もう一度取り込むときも同じ。文字の復元と、前に崩れて入った記録の整理はプログラムが行う。
+- 本人には返事の `message` をそのまま見せる。同期と ZIP の片づけは `next` のとおり。
 
 ## 5. 新着のお知らせと夜の仕事
 
