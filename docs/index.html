@@ -626,8 +626,8 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
       <div class="say">
         <h2 id="h-arrive"><span class="nb">頼む前に、返信案が</span><span class="nb">もうできています。</span></h2>
         <p>GmailやSlack、Teamsなど、お使いのAIがつないで読めるアプリならどれでも使えます。届いたメッセージをAIが読んだとき、返事が必要な1対1のやりとりへ返信案を<span class="nb">作ります。</span></p>
-        <p>あなたがやるのは、選ぶだけ。勝手に送信されることはなく、送るかどうかは毎回自分で<span class="nb">決められます。</span></p>
-        <p class="fine">「◯◯さんからの最新メッセージに返信して」と頼めば、いつでもその場で<span class="nb">作ることもできます。</span></p>
+        <p>「今日返すメール見せて」と頼むと、既読も含めて今日中に返事が必要なメールを探し、急ぎのものから返信案を並べます。同じ人からでも別件なら、返信案は別々。日程の返事だけ先に送って、見積もりは後で<span class="nb">確認できます。</span></p>
+        <p class="fine">編集欄があるチャットでは、最初の返信案からその場で本文を書き換えられます。送るかどうかは1通ずつ自分で<span class="nb">決めます。</span></p>
       </div>
       <div class="say">
         <h3><span class="nb">「もう少し丁寧に」などの</span><span class="nb">ボタンを押すと、</span><span class="nb">AIが書く前に NijiLingo が</span><span class="nb">“ちょうどいい変化量”を</span><span class="nb">計算します。</span></h3>
@@ -679,7 +679,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
 <section class="grow" id="grow" aria-labelledby="h-grow">
   <div class="wrap">
     <h2 id="h-grow"><span class="nb">使えば使うほど、</span><span class="nb">あなたの分身に近づきます。</span></h2>
-    <p class="measure">送信した返信や、あなたが書き換えた文章が、次の返信のお手本として蓄積されます。導入したその日から、過去の送信メールもお手本として活用。最初の数通でぐっとあなたらしくなり、やりとりが増えるほど「いつもの書き方」の精度が<span class="nb">高まります。</span></p>
+    <p class="measure">これまでに送ったメールも、返信案を自分で直して送った文も、次のお手本になります。たとえば「木曜は難しいのですが、金曜はいかがですか？」と返すときは、その人に送ったメールから、希望日を断って別の日を提案した例を<span class="nb">探します。</span></p>
     <div class="growbox">
       <p class="recv"><b>友達から</b>来週のごはん、<span class="nb">木曜にずらせる？</span></p>
       <p class="plain"><b>ふつうのAI</b>木曜日で大丈夫だよ！<span class="nb">何時頃にする？</span></p>
@@ -732,6 +732,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
   <div class="wrap">
     <h2 id="h-install">入れ方<span class="nb">（導入手順）</span></h2>
     <p class="measure">NijiLingo は無料で、会員登録も不要です（お使いのAIサービスの利用料のみかかります）。現在は試験版として公開しており、導入・利用をもって<a href="https://github.com/Kohei25-gif/nijilingo-reply/blob/main/LICENSE.md">利用条件</a>に同意したものとみなします。</p>
+    <p class="fine">クラウド版を 0.3.52 に更新する方は、下でお使いのAIを選び、最新の zip ファイルのダウンロードから<span class="nb">始めてください。</span></p>
     <div class="tabs" role="tablist" aria-label="導入するAIを選択" id="tabs">
       <button role="tab" id="t-muse" aria-controls="p-muse" aria-selected="true">MUSE<small>Meta・無料あり</small></button>
       <button role="tab" id="t-dots" aria-controls="p-dots" aria-selected="false" tabindex="-1">ChatGPT dots<small>Pro・Businessなど</small></button>
@@ -743,7 +744,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
       <ol class="steps">
         <li><p><b>MUSE に Google ドライブと使いたい<span class="nb">アプリをつなぎます。</span></b></p><p>すでに連携済みなら次へ<span class="nb">進みます。</span></p></li>
         <li><p><b>プラグインの zip ファイルをダウンロー<span class="nb">ドします。</span></b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
-        <li><p><b>Google ドライブの「マイドライブ」直下に「NijiLingo」フォルダを作り、zip ファイルを解凍せずそのまま<span class="nb">入れます。</span></b></p><p>スマホの場合は、Google ドライブアプリの「＋」からフォルダを作成し、zip をアップロー<span class="nb">ドしてください。</span></p></li>
+        <li><p><b>Google ドライブの「マイドライブ」直下にある「NijiLingo」フォルダに、zip ファイルを解凍せずに<span class="nb">入れます。</span></b></p><p>フォルダがなければ作ります。スマホでは Google ドライブアプリの「＋」から<span class="nb">作成できます。</span></p></li>
         <li><p><b>MUSE のチャットに、下の文章をそのままコピーして<span class="nb">送ります。</span></b></p><p>面倒な設定作業は MUSE が自動で<span class="nb">行います。</span></p><div class="msg"><p id="m1">Google ドライブの「NijiLingo」フォルダ（マイドライブのいちばん上）の中を調べて、いちばん新しい nijilingo-cloud.zip を一時フォルダに取ってきて展開し、中の skills/nijilingo/SKILL.md を読んで、そのとおりに入れてください。スキルを入れる仕組みがあれば、これからの会話でも使えるように、そこに入れてください。出た文と選択肢は、書きかえずにそのまま<span class="nb">見せてください。</span></p><button type="button" class="copy" data-copy="m1"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>コピー</span></button></div></li>
         <li><p><b><span class="nb">「NijiLingo はじめる」</span>と<span class="nb">送ります。</span></b></p><p>データの扱いと保存場所の説明が表示されるので、確認して「はい」と答えてください。過去の送信メールから相手ごとの書き方を分析し始め、「準備ができました。」と表示されたら<span class="nb">完了です。</span></p></li>
       </ol>

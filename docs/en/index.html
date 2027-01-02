@@ -638,8 +638,8 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
       <div class="say">
         <h2 id="h-arrive">Your draft is ready <span class="nb">before you ask.</span></h2>
         <p>Works with Gmail, Slack, Teams, or any app your AI can connect to and read. Whenever your AI reads incoming messages, it drafts replies for 1-on-1 conversations that need a response.</p>
-        <p>All you do is choose. Nothing is sent on its own. You decide every time whether to send.</p>
-        <p class="fine">You can also ask anytime, like “Reply to the latest message from [Name].”</p>
+        <p>Ask “Which emails do I need to answer today?” Your AI checks read and unread mail and shows urgent replies first. If one person asks about a quote and a meeting in separate threads, you can reply about the meeting now and leave the quote for later.</p>
+        <p class="fine">If your chat shows a text box for the draft, you can edit the very first version right there. You decide which replies to send.</p>
       </div>
       <div class="say">
         <h3>Press a button such as “More polite”, and NijiLingo works out how far to go before the AI writes.</h3>
@@ -691,7 +691,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
 <section class="grow" id="grow" aria-labelledby="h-grow">
   <div class="wrap">
     <h2 id="h-grow">The more you use it, <span class="nb">the closer it gets to you.</span></h2>
-    <p class="measure">The replies you send, and the changes you make to a draft, are kept as examples for the next reply. From the first day it also uses the emails you have already sent. The first few replies bring it close, and the more you write, the sharper your usual way of writing to each person becomes.</p>
+    <p class="measure">NijiLingo learns from emails you’ve already sent, including drafts you edited before sending. Say you want to write “I can’t do Thursday. How about Friday?” It looks for emails where you turned down a date and suggested another one to that same person.</p>
     <div class="growbox">
       <p class="recv"><b>From a friend</b>Can we move dinner next week to Thursday?</p>
       <p class="plain"><b>A plain AI</b>Thursday works for me. See you then!</p>
@@ -744,6 +744,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
   <div class="wrap">
     <h2 id="h-install">How to install</h2>
     <p class="measure">NijiLingo is free and needs no sign-up (you pay only for the AI service you use). It is published as a beta; by installing or using it you agree to the <a href="https://github.com/Kohei25-gif/nijilingo-reply/blob/main/LICENSE.md#terms-of-use-english-translation-the-japanese-text-above-governs">Terms of use</a>.</p>
+    <p class="fine">To update the cloud edition to 0.3.52, choose your AI below and start at the step where you download the latest zip file.</p>
     <div class="tabs" role="tablist" aria-label="Choose your AI" id="tabs">
       <button role="tab" id="t-muse" aria-controls="p-muse" aria-selected="true">MUSE<small>Meta · free plan available</small></button>
       <button role="tab" id="t-dots" aria-controls="p-dots" aria-selected="false" tabindex="-1">ChatGPT dots<small>Pro, Business and others</small></button>
@@ -754,7 +755,7 @@ html:not(.js) :is(#stage,.turn,.dims,.cue,.space .can),.stage-off :is(#stage,.tu
       <ol class="steps">
         <li><p><b>Connect Google Drive and the apps you use to MUSE.</b></p><p>If they are already connected, go on to the next step.</p></li>
         <li><p><b>Download the plugin (a zip file).</b></p><p><a class="btn small" href="https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg>nijilingo-cloud.zip</a></p></li>
-        <li><p><b>In Google Drive, make a folder named “NijiLingo” at the top of My Drive and put the zip file in it, without unzipping.</b></p><p>On a phone: in the Google Drive app, tap “+” to make the folder, then upload the zip.</p></li>
+        <li><p><b>In Google Drive, put the zip file in the “NijiLingo” folder at the top of My Drive. Leave it zipped.</b></p><p>If the folder doesn’t exist yet, create it. On a phone, tap “+” in the Google Drive app to do this.</p></li>
         <li><p><b>Copy the text below and send it to MUSE as it is.</b></p><p>MUSE does the setup work for you.</p><div class="msg"><p id="m1">In my Google Drive there is a folder named “NijiLingo” at the top of My Drive. Look through it, fetch the newest nijilingo-cloud.zip into a temporary folder, unpack it, read skills/nijilingo/SKILL.md inside, and install it exactly as it says. If you have a way to install skills, install it there so that it also works in later conversations. Show me the messages and choices it produces exactly as they are, without rewording them.</p><button type="button" class="copy" data-copy="m1"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button></div></li>
         <li><p><b>Send <span class="nb">“Start NijiLingo”.</span></b></p><p>It explains how your data is handled and where it is kept. Read it and answer “Yes”. It then starts learning how you write to each person from the emails you have sent. When “You're all set.” appears, you are done.</p></li>
       </ol>

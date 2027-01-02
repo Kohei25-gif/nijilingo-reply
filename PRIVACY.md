@@ -1,6 +1,6 @@
 # プライバシーポリシー
 
-最終更新：2026年12月19日
+最終更新：2027年1月2日
 
 NijiLingo には、AI のクラウドの中で動く「クラウド版」（MUSE・ChatGPT の dots・Claude Duet など）と、Mac の中で動く「Mac 版」があります。違うところは、分けて書きます。
 
@@ -45,6 +45,8 @@ NijiLingoが担当するのは、下書きと調整、および本人が「覚�
 **Mac 版**
 
 - その Mac の `~/Library/Application Support/NijiLingoPlugin`。あなたのユーザーだけが読める設定で保存します。
+
+同じ相手に似た用件を伝えた文を探すため、用件の種類（お断り、別の日の提案など）と、その文を見分けるための値を保存することがあります。保存先は使っているAIの作業場所かMacの中だけです。
 
 **期間（どちらも）**
 
@@ -102,7 +104,7 @@ NijiLingo のプログラムは、自分でインターネットにつながり�
 
 ## English summary
 
-Last updated December 19, 2026
+Last updated January 2, 2027
 
 In the cloud edition you can choose apps such as Outlook, Teams, Google Chat or Slack alongside Gmail, or provide a LINE, WhatsApp, Messenger, Instagram, Discord or Slack export. We use one-to-one conversations where storage is permitted. Your sent messages, messages from those contacts, their names, the app name, your choices and identifiers derived from the connection and conversation stay in your Google Drive and this AI’s workspace. Weekly counts exclude app names, contacts and message text. Ask to change which apps NijiLingo learns from. Deselecting an app stops future imports. To erase stored messages, delete NijiLingo from Drive and nijilingo from each AI workspace.
 
@@ -115,6 +117,8 @@ For new messages in any app, replies are drafted for 1-on-1 messages that need o
 NijiLingo comes in two editions. The cloud edition runs inside your AI agent's own cloud workspace (MUSE, ChatGPT dots, Claude Duet); the Mac edition runs on your Mac. The operator (the developer of NijiLingo) runs no server, and no email text, names or email addresses ever reach the operator.
 
 NijiLingo stores the messages you wrote and sent (with the original when yours was a reply), the style measurements derived from them, the names and addresses of the people you exchanged mail with, the replies you decided on (with the received text they answered), and your consent words. Cloud edition: in the "NijiLingo" folder of your own Google Drive, with a copy in the agent's workspace; another AI connected to the same Google Drive uses the same data, with a copy in its own workspace, and does not ask again. Mac edition: in `~/Library/Application Support/NijiLingoPlugin`. It stays until you delete it.
+
+To find a past reply that served the same purposes, NijiLingo may store labels such as “decline” and “suggest another date” with a value identifying the example. This index stays in your AI’s workspace or on your Mac.
 
 Your AI service reads your mail, writes the text, and receives what NijiLingo returns to it (measurements, example sentences, the received texts behind them, names), under that service's own privacy policy.
 

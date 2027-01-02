@@ -18,7 +18,7 @@ AI でも敬語やタメ口は書けます。でも、それはあなたの書�
 
 返信案の真ん中は、その人へのいつもの書き方です。この真ん中は、いまの場面での返し方と、その人への返し方全体を重みで混ぜてつくり、数字のまま AI に渡します。この仕組みは特許です（特許第7873950号）。
 
-下書きのお手本は、その人に実際に送った文です。変えて使った文が、次のお手本になります。
+下書きのお手本は、その人に実際に送った文です。たとえば「木曜は難しいのですが、金曜はいかがですか？」と返すときは、その人に送ったメールから、希望日を断って別の日を提案した例を探します。自分で直して送った文も、次のお手本になります。
 
 英語のメールにも使えます（クラウド版は 0.3.29 から、Mac 版は 0.3.32 から）。英語では、短縮形（I'm / I am）、文頭の小文字、あいさつと結びの形、Please や Thank you の使い方などを、相手ごとに数えます。
 
@@ -52,9 +52,11 @@ AI に Google ドライブと使いたいアプリをつなぎます。送った
 
 NijiLingoの担当は、下書きと調整、そして「覚える」と決めた先の文の記録までです。
 
-1. [nijilingo-cloud.zip](https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip) をダウンロードします。
+クラウド版を **0.3.52** に更新する場合も、次の手順で進めてください。
+
+1. 最新の [nijilingo-cloud.zip](https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip) をダウンロードします。
 2. AI に渡します。
-   - **MUSE**：Google ドライブの「マイドライブ」のいちばん上に「NijiLingo」フォルダを作り、zip を開かずに入れて、こう送ります。「Google ドライブの「NijiLingo」フォルダ（マイドライブのいちばん上）の中を調べて、いちばん新しい nijilingo-cloud.zip を一時フォルダに取ってきて展開し、中の skills/nijilingo/SKILL.md を読んで、そのとおりに入れてください。スキルを入れる仕組みがあれば、これからの会話でも使えるように、そこに入れてください。出た文と選択肢は、書きかえずにそのまま見せてください。」
+   - **MUSE**　Google ドライブの「マイドライブ」のいちばん上に「NijiLingo」フォルダがなければ作ります。そこに zip を開かずに入れて、こう送ります。「Google ドライブの「NijiLingo」フォルダ（マイドライブのいちばん上）の中を調べて、いちばん新しい nijilingo-cloud.zip を一時フォルダに取ってきて展開し、中の skills/nijilingo/SKILL.md を読んで、そのとおりに入れてください。スキルを入れる仕組みがあれば、これからの会話でも使えるように、そこに入れてください。出た文と選択肢は、書きかえずにそのまま見せてください。」
    - **ChatGPT の dots**：チャットに zip を添付して、こう送ります。「添付した nijilingo-cloud.zip を、一時フォルダに展開し、中の skills/nijilingo/SKILL.md を読んで、そのとおりに入れてください。スキルを入れる仕組みがあれば、これからの会話でも使えるように、そこに入れてください。出た文と選択肢は、書きかえずにそのまま見せてください。」
    - **Claude Duet**：claude.ai の「プラグイン」を開き、「追加」から「プラグインをアップロード」で zip を選びます（Duet は Claude の Pro・Max・Ultra・Team プランで使えます）。
 3. 「**NijiLingo はじめる**」と送ります。
@@ -88,8 +90,9 @@ Node.js などは要りません。ChatGPT アプリに入っているものを�
 
 毎晩、その日に送った文を取り込んで保存します。クラウド版だけは週に1回、利用回数などの数字だけを送ります（文・名前・アドレスは入りません）。
 
+「**今日返すメール見せて**」と頼むと、昨日以前に届いたものや既読のものも含めて、今日中に返事が必要な1対1のメールを探します。急ぎのものから返信案が並びます。同じ人からでも別件なら、返信案は別々です。日程の返事だけ先に送って、見積もりは後で確認できます。
 
-返信案には「🌈 NijiLingo の返信案」と付きます。その下に選択肢が出ます。
+「🌈 NijiLingo の返信案」の下に編集欄が出たら、最初の案から本文を直接書き換えられます。自動保存が済んだら、その案の下で次の操作を選びます。「カスタム」で変更点を伝えたり、「自分で書く」で全文を入力したりできます。
 
 - このまま送信
 - もう少し丁寧に
@@ -97,7 +100,7 @@ Node.js などは要りません。ChatGPT アプリに入っているものを�
 - もう少し短く／もっと長く
 - もう少し暖かく
 
-押すと、先に NijiLingo が、あなたがその人に書いてきた文から行き先を計算します。その数字を見て AI が書き換えます。意味も立場もそのまま、動くのは言い方だけです。ほかに変えたいことは、チャットに書いて頼みます。
+「もう少し丁寧に」を押すと、NijiLingo がその人に書いてきた文から、どれくらい丁寧にするかを計算します。AI はその分だけ言い方を変えます。自分で直した場合は、保存された最新の文から調整します。
 
 「◯◯さんからの最新のメールに返信して」と頼むこともできます。時刻のように、あなたにしか決められないことは、空欄にして聞いてきます。知っている名前の人が知らないアドレスから送ってきたときは、「同じ人？」と聞きます。
 
@@ -168,6 +171,8 @@ Any AI can write formal or casual, but that still isn't how you write. NijiLingo
 
 A draft starts from your usual style with that person. That starting point is a weighted blend of how you reply in this kind of situation and how you reply to them overall, and your AI gets it as numbers. The method is patented in Japan (Japanese Patent No. 7873950).
 
+Suppose you want to say “I can’t do Thursday. How about Friday?” NijiLingo looks for examples in your emails to that person where you declined the proposed date and suggested another one.
+
 When an email is in another language, you also see a translation of it, a back-translation of the draft, and “How it comes across” (from 0.3.46). You can read, in your own language, how your reply is likely to sound before you send it. The cloud edition does this in other languages too (from 0.3.47): if you write to your AI in Spanish, the translation of an English email and “How it comes across” are in Spanish. Only the draft itself is sent. On the [sample page](https://kohei25-gif.github.io/nijilingo-reply/en/comes-across/) you can change a reply and see how it comes across.
 
 ### Install
@@ -180,8 +185,10 @@ When an email is in another language, you also see a translation of it, a back-t
 
 **Cloud edition**
 
+To update to **0.3.52**, start at step 2. For MUSE, use your existing “NijiLingo” folder.
+
 1. Connect Google Drive and the apps you use to your AI.
-2. Download [nijilingo-cloud.zip](https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip).
+2. Download the latest [nijilingo-cloud.zip](https://github.com/Kohei25-gif/nijilingo-reply/releases/latest/download/nijilingo-cloud.zip).
 3. Give it to your AI. For MUSE and ChatGPT dots, the [guide page](https://kohei25-gif.github.io/nijilingo-reply/en/#install) has the text to send. For Claude Duet, open Plugins on claude.ai, choose Add, then Upload plugin, and pick the zip file.
 4. Send “Start NijiLingo”.
 
@@ -208,7 +215,9 @@ When an email is in another language, you also see a translation of it, a back-t
 
 From then on, when your AI tells you about a message that needs a reply, a draft comes with it. It works with any app your AI can connect to and read: Gmail, Outlook, Teams, Slack, Google Chat and others. You can also say “Reply to the latest email from [name].”
 
-Each draft is marked “🌈 NijiLingo draft”. Under it you can press “Send as is”, “More polite”, “More casual”, “Shorter”, “Longer”, “Warmer” or “Cooler”. NijiLingo sets the size of each step from what you have written to that person, and your AI rewrites the draft to match. The meaning stays the same. Your AI sends a reply only when you press “Send as is” or tell it to.
+Ask **“Which emails do I need to answer today?”** Your AI checks one-to-one emails, including older messages and ones you’ve already read. Urgent replies come first. If one person asks about a quote and a meeting in separate threads, you can reply about the meeting now and leave the quote for later.
+
+If a text box appears under “🌈 NijiLingo draft”, you can edit the first draft right there. Once it saves, choose “Custom” to describe a change or “Write my own” to write the whole reply. Each draft has its own choices below it, including “Send as is”, “More polite”, “More casual”, “Shorter”, “Longer”, “Warmer” and “Cooler”. Adjustments start from your latest saved text. NijiLingo sets the size of each step from what you have written to that person. Your AI sends a reply only when you press “Send as is” or tell it to.
 
 In the cloud edition, the first draft has a short opening and avoids repeating itself. In English drafts, stock phrases that AI tends to overuse are replaced before you see them, without changing a number or a name. Drafts you adjust with the buttons skip this check.
 

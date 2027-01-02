@@ -31,9 +31,9 @@ NijiLingoの担当は、下書きと調整、そして「覚える」と決め�
 
 「NijiLingo はじめる」と送ると、何のデータを作ってどこに置くかの説明が出ます。いいと思ったらそう答えてください。AI があなたの送った文を読んで、相手ごとに数えます。
 
-「◯◯さんからの最新メッセージに返信して」と頼めば、いつでもその場で作ることもできます。
+「**今日返すメール見せて**」と頼むと、昨日以前に届いたものや既読のものも含めて、今日中に返事が必要な1対1のメールを探します。急ぎのものから返信案が並びます。同じ人からでも別件なら、返信案は別々です。日程の返事だけ先に送って、見積もりは後で確認できます。
 
-返信案には「🌈 NijiLingo の返信案」と付きます。その下に選択肢が出ます。
+「🌈 NijiLingo の返信案」の下に編集欄が出たら、最初の案から本文を直接書き換えられます。自動保存が済んだら、その案の下で次の操作を選びます。「カスタム」で変更点を伝えたり、「自分で書く」で全文を入力したりできます。
 
 - このまま送信
 - もう少し丁寧に
@@ -41,7 +41,7 @@ NijiLingoの担当は、下書きと調整、そして「覚える」と決め�
 - もう少し短く／もっと長く
 - もう少し暖かく
 
-押すと、先に NijiLingo が、あなたがその人に書いてきた文から行き先を計算します。その数字を見て AI が書き換えます。意味も立場もそのまま、動くのは言い方だけです。ほかに変えたいことは、チャットに書いて頼みます。
+「もう少し丁寧に」を押すと、NijiLingo がその人に書いてきた文から、どれくらい丁寧にするかを計算します。AI はその分だけ言い方を変えます。自分で直した場合は、保存された最新の文から調整します。
 
 「◯◯さんからの最新のメールに返信して」と頼むこともできます。時刻のように、あなたにしか決められないことは、空欄にして聞いてきます。知っている名前の人が知らないアドレスから送ってきたときは、「同じ人？」と聞きます。
 
@@ -91,7 +91,9 @@ Your data is kept in the “NijiLingo” folder in your Google Drive, with a cop
 
 From then on, when your AI tells you about a message that needs a reply, a draft comes with it. It works with any app your AI can connect to and read: Gmail, Outlook, Teams, Slack, Google Chat and others. You can also say “Reply to the latest email from [name].”
 
-Each draft is marked “🌈 NijiLingo draft”. Under it you can press “Send as is”, “More polite”, “More casual”, “Shorter”, “Longer”, “Warmer” or “Cooler”. NijiLingo sets the size of each step from what you have written to that person, and your AI rewrites the draft to match. The meaning stays the same. Your AI sends a reply only when you press “Send as is” or tell it to.
+Ask **“Which emails do I need to answer today?”** Your AI checks one-to-one emails, including older messages and ones you’ve already read. Urgent replies come first. If one person asks about a quote and a meeting in separate threads, you can reply about the meeting now and leave the quote for later.
+
+If a text box appears under “🌈 NijiLingo draft”, you can edit the first draft right there. Once it saves, choose “Custom” to describe a change or “Write my own” to write the whole reply. Each draft has its own choices below it, including “Send as is”, “More polite”, “More casual”, “Shorter”, “Longer”, “Warmer” and “Cooler”. Adjustments start from your latest saved text. NijiLingo sets the size of each step from what you have written to that person. Your AI sends a reply only when you press “Send as is” or tell it to.
 
 In the cloud edition, the first draft has a short opening and avoids repeating itself. In English drafts, stock phrases that AI tends to overuse are replaced before you see them, without changing a number or a name. Drafts you adjust with the buttons skip this check.
 
